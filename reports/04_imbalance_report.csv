@@ -1,0 +1,4 @@
+task,number_of_classes,majority_class,majority_count,minority_class,minority_count,imbalance_ratio,majority_baseline_accuracy
+Binary Classification,2,Attack,43967861,Benign,1051373,41.81946939858642,0.9766461375153562
+Multiclass Classification,8,DDoS,32536197,Brute Force,12522,2598.322712026833,0.7227176943970215
+Fine-grained Classification,34,DDOS-ICMP_FLOOD,6893259,UPLOADING_ATTACK,1196,5763.594481605352,0.15311808726021417
