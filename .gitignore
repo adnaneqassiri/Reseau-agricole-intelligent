@@ -1,2 +1,42 @@
-*.csv
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Raw and processed datasets
+data/raw/*
+data/preprocess/*
+
+
+# Large files
 *.zip
+*.parquet
+*.pcap
+*.pcapng
+
+# Trained models
+models/*
+
+
+# Environment variables
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
+
+
+said 
+adnane
