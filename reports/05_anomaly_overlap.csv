@@ -1,0 +1,4 @@
+missing_std,missing_variance,infinite_rate,negative_iat,record_count
+True,True,True,False,670
+False,False,True,False,321
+False,False,False,True,2

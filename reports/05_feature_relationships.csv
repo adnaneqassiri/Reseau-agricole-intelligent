@@ -1,0 +1,8 @@
+feature_a,feature_b,relationship,compared_records,matching_records,matching_percentage,mismatching_records,pair
+IPv,LLC,Exact equality,45018241,45018241,100.0,0,IPv / LLC
+AVG,Tot size,Exact equality,45018241,45018241,100.0,0,AVG / Tot size
+ack_flag_number,ack_count,Non-zero presence,45018241,45018241,100.0,0,ack_flag_number / ack_count
+syn_flag_number,syn_count,Non-zero presence,45018241,45018241,100.0,0,syn_flag_number / syn_count
+fin_flag_number,fin_count,Non-zero presence,45018241,45018241,100.0,0,fin_flag_number / fin_count
+rst_flag_number,rst_count,Non-zero presence,45018241,45018241,100.0,0,rst_flag_number / rst_count
+Std,Variance,Squared relationship,45018241,45018241,100.0,0,Std / Variance
