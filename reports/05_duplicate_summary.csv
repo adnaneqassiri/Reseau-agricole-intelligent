@@ -1,0 +1,8 @@
+metric,count
+total_records,45018241
+unique_labeled_rows,21005238
+exact_duplicate_groups,1982006
+exact_duplicate_excess,24013003
+unique_feature_patterns,20382518
+conflicting_feature_groups,529808
+conflicting_records,13776104
