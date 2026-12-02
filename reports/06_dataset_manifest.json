@@ -64,5 +64,20 @@
     "csv_size_bytes": 9300139459,
     "parquet_size_bytes": 1976921850,
     "compression_ratio": 4.704353618733083,
-    "storage_reduction_percentage": 78.74309456631988
+    "storage_reduction_percentage": 78.74309456631988,
+    "integrity_validation": {
+        "status": "passed",
+        "validated_at": "2026-12-02T01:24:52.111947+00:00",
+        "validated_files": 63,
+        "validated_records": 45018241,
+        "validated_classes": 34,
+        "schema_valid": true,
+        "numerical_integrity": true,
+        "feature_integrity": true,
+        "label_integrity": true,
+        "group_id_integrity": true,
+        "source_record_integrity": true,
+        "checksum_algorithm": "SHA-256",
+        "checksum_report": "07_file_checksums.csv"
+    }
 }
