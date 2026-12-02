@@ -1,0 +1,15 @@
+sample,feature_a,feature_b,relationship,records,matching_records,mismatching_records,match_percentage,pearson,spearman
+Representative,IPv,LLC,Exact equality,300000,300000,0,100.0,1.0,0.9999999999999999
+Representative,AVG,Tot size,Exact equality,300000,300000,0,100.0,0.9999999999999998,0.9999999999999998
+Representative,Std,Variance,Quadratic relationship,300000,300000,0,100.0,0.7721988243597665,0.9999997851437934
+Representative,ack_flag_number,ack_count,Nonzero correspondence,300000,300000,0,100.0,0.8804420248724186,0.9984608870891591
+Representative,syn_flag_number,syn_count,Nonzero correspondence,300000,300000,0,100.0,0.996745689793778,0.9998510307900998
+Representative,fin_flag_number,fin_count,Nonzero correspondence,300000,300000,0,100.0,0.9991884342858076,0.9999783126919864
+Representative,rst_flag_number,rst_count,Nonzero correspondence,300000,300000,0,100.0,0.9963201652314734,0.9999656995434022
+Stratified,IPv,LLC,Exact equality,286978,286978,0,100.0,1.0,1.0
+Stratified,AVG,Tot size,Exact equality,286978,286978,0,100.0,1.0,0.9999999999999998
+Stratified,Std,Variance,Quadratic relationship,286978,286978,0,100.0,0.7781678962554184,0.9999999836117962
+Stratified,ack_flag_number,ack_count,Nonzero correspondence,286978,286978,0,100.0,0.6066619316300339,0.9424868958954966
+Stratified,syn_flag_number,syn_count,Nonzero correspondence,286978,286978,0,100.0,0.9371714130265136,0.9926635436036232
+Stratified,fin_flag_number,fin_count,Nonzero correspondence,286978,286978,0,100.0,0.983924567190491,0.996284412192078
+Stratified,rst_flag_number,rst_count,Nonzero correspondence,286978,286978,0,100.0,0.9100647719024719,0.9976602417401584

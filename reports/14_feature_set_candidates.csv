@@ -1,0 +1,5 @@
+feature_set,feature_count,excluded_features,status
+FS39,39,,Candidate
+FS36,36,"LLC, Tot size, Variance",Candidate
+FS38,38,Number,Candidate
+FS35,35,"LLC, Tot size, Number, Variance",Candidate

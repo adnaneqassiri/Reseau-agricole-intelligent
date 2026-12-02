@@ -1,0 +1,9 @@
+attack_category,Number <= 10,10 < Number < 100,Number = 100,Number > 100
+Benign,736555,0,0,0
+DDoS,2007,20838,22744501,0
+DoS,361,4464,5413203,0
+Mirai,912,9148,1755658,0
+Recon,462598,0,0,0
+Spoofing,328587,0,0,0
+Web-based,16705,0,0,0
+Brute Force,8767,0,0,0

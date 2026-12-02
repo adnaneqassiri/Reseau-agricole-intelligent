@@ -1,0 +1,40 @@
+feature,absolute_effect,effect_level,recommendation,justification
+Header_Length,0.8176120203335125,Large,Retain,Evaluate during model training
+Protocol Type,,,Categorical encoding candidate,Nominal protocol identifier
+Time_To_Live,0.6508850950814967,Large,Retain,Evaluate during model training
+Rate,0.9283618210092679,Large,Retain,Evaluate during model training
+fin_flag_number,0.032419136172851415,Negligible,Retain,Evaluate during model training
+syn_flag_number,0.17132335007342103,Small,Retain,Evaluate during model training
+rst_flag_number,0.1165261763374128,Negligible,Retain,Evaluate during model training
+psh_flag_number,0.5267255836821464,Large,Retain,Evaluate during model training
+ack_flag_number,0.8405670161588694,Large,Retain,Evaluate during model training
+ece_flag_number,0.0038299422811162165,Negligible,Retain,Evaluate during model training
+cwr_flag_number,0.0019424913568035773,Negligible,Retain,Evaluate during model training
+ack_count,0.7524852412487394,Large,Retain,Evaluate during model training
+syn_count,0.17647948064067953,Small,Retain,Evaluate during model training
+fin_count,0.03444137068643771,Negligible,Retain,Evaluate during model training
+rst_count,0.11685537870348361,Negligible,Retain,Evaluate during model training
+HTTP,0.06369267222931074,Negligible,Retain,Evaluate during model training
+HTTPS,0.8796439469503999,Large,Retain,Evaluate during model training
+DNS,0.10520121492481405,Negligible,Retain,Evaluate during model training
+Telnet,0.0008666605249778581,Negligible,Retain,Evaluate during model training
+SMTP,0.00084277617980133,Negligible,Retain,Evaluate during model training
+SSH,0.021551896664369408,Negligible,Retain,Evaluate during model training
+IRC,0.000514694401519078,Negligible,Retain,Evaluate during model training
+TCP,0.13227676438508196,Negligible,Retain,Evaluate during model training
+UDP,0.15541552773375178,Small,Retain,Evaluate during model training
+DHCP,0.007098193014525966,Negligible,Retain,Evaluate during model training
+ARP,0.08572729375876442,Negligible,Retain,Evaluate during model training
+ICMP,0.15179465962458716,Small,Retain,Evaluate during model training
+IGMP,0.002569677883697774,Negligible,Retain,Evaluate during model training
+IPv,0.08572729375876453,Negligible,Retain,Evaluate during model training
+LLC,0.08572729375876453,Negligible,Redundancy removal candidate,Validated deterministic or approximate relationship
+Tot sum,0.2849806515876241,Small,Retain,Evaluate during model training
+Min,0.49874684588739393,Large,Retain,Evaluate during model training
+Max,0.8376620000377353,Large,Retain,Evaluate during model training
+AVG,0.8540148845482091,Large,Retain,Evaluate during model training
+Std,0.8462591194776414,Large,Retain,Evaluate during model training
+Tot size,0.8540148845482091,Large,Redundancy removal candidate,Validated deterministic or approximate relationship
+IAT,0.935668558714318,Large,Retain,Evaluate during model training
+Number,0.9736643165317986,Large,Shortcut risk exclusion candidate,Class-dependent packet aggregation window
+Variance,0.8462587280360647,Large,Redundancy removal candidate,Validated deterministic or approximate relationship
