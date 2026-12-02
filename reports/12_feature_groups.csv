@@ -1,0 +1,7 @@
+feature_group,feature_count,features
+Header and Protocol Information,3,"Header_Length, Protocol Type, Time_To_Live"
+Traffic Rate and Timing,2,"Rate, IAT"
+TCP Flags,7,"fin_flag_number, syn_flag_number, rst_flag_number, psh_flag_number, ack_flag_number, ece_flag_number, cwr_flag_number"
+TCP Flag Counters,4,"ack_count, syn_count, fin_count, rst_count"
+Network Protocols,15,"HTTP, HTTPS, DNS, Telnet, SMTP, SSH, IRC, TCP, UDP, DHCP, ARP, ICMP, IGMP, IPv, LLC"
+Packet and Aggregation Statistics,8,"Tot sum, Min, Max, AVG, Std, Tot size, Number, Variance"
