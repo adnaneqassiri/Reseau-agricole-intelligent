@@ -1,0 +1,9 @@
+attack_category,sample_count
+Benign,6921
+DDoS,216694
+DoS,51897
+Mirai,16821
+Recon,4297
+Spoofing,3121
+Web-based,152
+Brute Force,97
