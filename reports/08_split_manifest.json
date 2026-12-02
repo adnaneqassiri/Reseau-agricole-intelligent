@@ -1,0 +1,28 @@
+{
+    "dataset_name": "CICIoT2023",
+    "dataset_version": "1.0",
+    "total_records": 45018241,
+    "group_column": "feature_group_id",
+    "method": "Seeded SplitMix64 modulo partitioning",
+    "method_version": "1.0",
+    "seed": 42,
+    "modulo": 10000,
+    "thresholds": {
+        "train_upper_exclusive": 7000,
+        "validation_upper_exclusive": 8500
+    },
+    "target_ratios": {
+        "Train": 0.7,
+        "Validation": 0.15,
+        "Test": 0.15
+    },
+    "actual_counts": {
+        "Train": 31504304,
+        "Validation": 6722918,
+        "Test": 6791019
+    },
+    "dataset_checksum_report_sha256": "ca9bcb84728d063b5588b0bb1b58db2b21823719b2c4fe944e87a7c01312ba5f",
+    "class_count": 34,
+    "eda_split": "Train",
+    "status": "pending_review"
+}
