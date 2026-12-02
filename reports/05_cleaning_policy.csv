@@ -1,0 +1,13 @@
+quality_issue,decision,justification
+Incomplete CSV records,Exclude,Invalid structural integrity
+Missing target labels,Exclude,Supervised learning requires valid labels
+Missing numerical values,Exclude affected records,Negligible impact on class distribution
+Infinite numerical values,Exclude affected records,Incompatible with numerical processing
+Negative IAT,Exclude affected records,Potentially invalid time intervals
+Zero values,Preserve,Potentially meaningful network information
+Extreme finite values,Preserve for EDA,Require statistical investigation
+Highly sparse features,Preserve,May contain rare attack information
+Redundant features,Preserve for baseline,Evaluate feature reduction experimentally
+Exact duplicates,Preserve in master dataset,Compare deduplicated training experiments
+Conflicting labels,Preserve and document,Avoid artificially simplifying the task
+Data leakage,Group-based splitting,Keep identical feature patterns together

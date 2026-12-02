@@ -1,0 +1,22 @@
+metric,value
+Raw records,45019243
+Raw CSV files,63
+Numerical features,39
+Structural exclusions,9
+Numerical exclusions,993
+Missing feature values,1340
+Non-numeric values,0
+Positive infinity values,991
+Negative infinity values,0
+Negative finite values,2
+Constant features,0
+Highly sparse features,8
+Expected clean records,45018241
+Unique labeled rows,21005238
+Exact duplicate excess,24013003
+Unique feature patterns,20382518
+Conflicting feature groups,529808
+Conflicting records,13776104
+Binary classes,2
+Attack categories,8
+Fine-grained classes,34
