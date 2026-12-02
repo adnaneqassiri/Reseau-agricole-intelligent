@@ -1,0 +1,17 @@
+feature,median,mad,lower_bound,upper_bound,applicable,sample_outlier_count,sample_outlier_percentage
+Header_Length,20.0,0.23999999999999844,18.754614136093256,21.245385863906744,True,140232.0,46.744
+Time_To_Live,64.0,0.0,,,False,,
+Rate,24564.00585651537,13287.30720187286,-44385.26313764653,93513.27485067728,True,8643.0,2.881
+ack_count,0.0,0.0,,,False,,
+syn_count,0.0,0.0,,,False,,
+fin_count,0.0,0.0,,,False,,
+rst_count,0.0,0.0,,,False,,
+Tot sum,6000.0,0.0,,,False,,
+Min,60.0,0.0,,,False,,
+Max,60.0,0.0,,,False,,
+AVG,60.0,0.0,,,False,,
+Std,0.0,0.0,,,False,,
+Tot size,60.0,0.0,,,False,,
+IAT,4.1229724884033205e-05,1.9268989562988286e-05,-5.875913850560169e-05,0.0001412185882736681,True,50487.0,16.829
+Number,100.0,0.0,,,False,,
+Variance,0.0,0.0,,,False,,

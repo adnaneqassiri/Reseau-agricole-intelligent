@@ -1,0 +1,2 @@
+relationship,training_records,exact_matches,approximate_matches,approximate_mismatches,exact_match_percentage,approximate_match_percentage,maximum_absolute_error,absolute_tolerance
+ARP + IPv = 1,31504304,31502844,31504304,0,99.99536571257057,100.0,2.220446049250313e-16,1e-12
