@@ -1,0 +1,15 @@
+topic,eda_finding,initial_decision,phase_3_action
+Missing and infinite values,Invalid records excluded during Phase 1,Do not impute automatically,Retain validated cleaning policy
+Finite extreme values,Extreme IAT and other numerical tails,Preserve original observations,Evaluate log transformations and optional clipping
+Highly skewed quantitative features,37 features with high absolute skewness,Avoid universal logarithmic transformation,Evaluate feature-specific transformations
+Zero-IQR features,23 features with zero interquartile range,Avoid blanket RobustScaler application,Use model-specific scaling
+Sparse features,Rare features may discriminate minority attacks,Retain initially,Evaluate through multiclass experiments
+Bounded features,22 features contain intermediate values,Preserve fractional values,Do not convert to binary integers
+Protocol Type,Five nominal values observed in representative sample,Preserve original representation,Verify full training vocabulary and test one-hot encoding
+Redundant features,Exact and approximate feature relationships,Preserve master dataset,Compare candidate feature sets
+Number,Class-dependent aggregation bias,Treat as shortcut-risk feature,Compare models with and without Number
+Exact duplicates,High duplicate frequency,Preserve original master records,Compare full and deduplicated training
+Conflicting labels,Identical vectors with different targets,Do not relabel arbitrarily,Quantify ambiguity at all classification levels
+Class imbalance,Severe natural class imbalance,Keep evaluation distributions unchanged,Evaluate class weighting and training-only sampling
+Numerical precision,Float64 source representation,Preserve master precision,Audit feature overlaps before using float32
+Data leakage,Reduced representations may introduce new duplicates,Audit actual model input representations,Resolve cross-split overlaps before training

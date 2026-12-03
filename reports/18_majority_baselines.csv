@@ -1,0 +1,4 @@
+classification_level,number_of_classes,majority_class,majority_count,training_records,majority_accuracy_percentage,oracle_accuracy_percentage
+Binary,2,Attack,30767749,31504304,97.66204960439691,99.99374688613975
+Family,8,DDoS,22767346,31504304,72.26741463642556,92.87673519148368
+Fine-grained,34,DDOS-ICMP_FLOOD,4822552,31504304,15.307597336541697,89.88131272476294

@@ -1,0 +1,74 @@
+step,filename,exists,size_bytes,valid
+2.2 - Sampling,08_split_summary.csv,True,251,True
+2.2 - Sampling,08_fine_class_split.csv,True,6277,True
+2.2 - Sampling,08_category_split.csv,True,837,True
+2.2 - Sampling,08_binary_split.csv,True,295,True
+2.2 - Sampling,08_split_manifest.json,True,788,True
+2.2 - Sampling,09_representative_distribution.csv,True,3538,True
+2.2 - Sampling,09_representative_category_distribution.csv,True,694,True
+2.2 - Sampling,09_representative_sampling_by_file.csv,True,1931,True
+2.2 - Sampling,09_representative_manifest.json,True,2655,True
+2.2 - Sampling,10_stratified_sampling_plan.csv,True,2287,True
+2.2 - Sampling,10_stratified_distribution.csv,True,3129,True
+2.2 - Sampling,10_stratified_sampling_by_file.csv,True,1931,True
+2.2 - Sampling,10_eda_samples_comparison.csv,True,1858,True
+2.2 - Sampling,10_stratified_group_diversity.csv,True,1345,True
+2.2 - Sampling,10_stratified_manifest.json,True,3864,True
+2.3 - Descriptive Statistics,11_population_statistics.csv,True,4693,True
+2.3 - Descriptive Statistics,11_sample_descriptive_statistics.csv,True,9470,True
+2.3 - Descriptive Statistics,11_statistical_comparison.csv,True,8871,True
+2.3 - Descriptive Statistics,11_statistical_review.csv,True,4985,True
+2.4 - Univariate Analysis,12_feature_groups.csv,True,559,True
+2.4 - Univariate Analysis,12_univariate_summary.csv,True,4066,True
+2.4 - Univariate Analysis,12_bounded_feature_analysis.csv,True,1570,True
+2.4 - Univariate Analysis,12_histogram_report.csv,True,961,True
+2.4 - Univariate Analysis,12_log_distribution_analysis.csv,True,576,True
+2.4 - Univariate Analysis,12_protocol_distribution.csv,True,144,True
+2.5 - Bivariate Analysis,13_binary_statistics.csv,True,9598,True
+2.5 - Bivariate Analysis,13_binary_comparison.csv,True,14223,True
+2.5 - Bivariate Analysis,13_binary_feature_effect_sizes.csv,True,3712,True
+2.5 - Bivariate Analysis,13_protocol_binary_distribution.csv,True,229,True
+2.5 - Bivariate Analysis,13_protocol_association.csv,True,123,True
+2.5 - Bivariate Analysis,13_fine_class_statistics.csv,True,139423,True
+2.5 - Bivariate Analysis,13_attack_protocol_profiles.csv,True,7671,True
+2.5 - Bivariate Analysis,13_category_statistics.csv,True,2138,True
+2.5 - Bivariate Analysis,13_category_support.csv,True,138,True
+2.6 - Multivariate Analysis,14_pearson_correlation_matrix.csv,True,30118,True
+2.6 - Multivariate Analysis,14_spearman_correlation_matrix.csv,True,29700,True
+2.6 - Multivariate Analysis,14_stratified_correlation_matrix.csv,True,29474,True
+2.6 - Multivariate Analysis,14_correlation_pairs.csv,True,140805,True
+2.6 - Multivariate Analysis,14_high_correlation_pairs.csv,True,3798,True
+2.6 - Multivariate Analysis,14_nonlinear_candidates.csv,True,1487,True
+2.6 - Multivariate Analysis,14_redundancy_analysis.csv,True,1659,True
+2.6 - Multivariate Analysis,14_number_distribution.csv,True,140814,True
+2.6 - Multivariate Analysis,14_number_category_counts.csv,True,263,True
+2.6 - Multivariate Analysis,14_number_category_percentages.csv,True,418,True
+2.6 - Multivariate Analysis,14_number_correlations.csv,True,2676,True
+2.6 - Multivariate Analysis,14_feature_set_candidates.csv,True,196,True
+2.6 - Multivariate Analysis,14_feature_selection_review.csv,True,3171,True
+2.6 - Multivariate Analysis,14_feature_selection_manifest.json,True,4195,True
+2.7 - Outlier Analysis,15_iqr_outlier_analysis.csv,True,1283,True
+2.7 - Outlier Analysis,15_zscore_outlier_analysis.csv,True,1842,True
+2.7 - Outlier Analysis,15_modified_zscore_analysis.csv,True,773,True
+2.7 - Outlier Analysis,15_percentile_analysis.csv,True,993,True
+2.7 - Outlier Analysis,15_outlier_thresholds.csv,True,2401,True
+2.7 - Outlier Analysis,15_population_outlier_analysis.csv,True,1447,True
+2.7 - Outlier Analysis,15_iat_threshold_analysis.csv,True,229,True
+2.7 - Outlier Analysis,15_iat_class_analysis.csv,True,5534,True
+2.7 - Outlier Analysis,15_top_iat_records.csv,True,6912,True
+2.7 - Outlier Analysis,15_arp_ipv_relationship.csv,True,278,True
+2.8 - Behavioral Analysis,16_fine_behavior_profiles.csv,True,71950,True
+2.8 - Behavioral Analysis,16_family_behavior_profiles.csv,True,14752,True
+2.8 - Behavioral Analysis,16_window_behavior_profiles.csv,True,165435,True
+2.8 - Behavioral Analysis,16_family_window_profiles.csv,True,33422,True
+2.8 - Behavioral Analysis,16_cohort_support.csv,True,3965,True
+2.8 - Behavioral Analysis,16_family_cohort_support.csv,True,224,True
+2.8 - Behavioral Analysis,16_traffic_behavior_profiles.csv,True,17730,True
+2.8 - Behavioral Analysis,16_sparse_feature_behavior.csv,True,37728,True
+2.9 - Label Ambiguity,17_ambiguity_summary.csv,True,713,True
+2.9 - Label Ambiguity,17_class_ambiguity.csv,True,2772,True
+2.9 - Label Ambiguity,17_conflicting_class_pairs.csv,True,28153,True
+2.9 - Label Ambiguity,17_ambiguity_bucket_report.csv,True,9498,True
+2.9 - Label Ambiguity,17_classification_mapping.csv,True,1364,True
+2.9 - Label Ambiguity,17_fine_conflict_matrix.csv,True,3590,True
+2.9 - Label Ambiguity,17_ambiguity_manifest.json,True,2311,True

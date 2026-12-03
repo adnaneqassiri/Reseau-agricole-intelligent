@@ -1,0 +1,50 @@
+{
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "primary_selection_metric": "Macro F1-score",
+    "evaluation_metrics": [
+        "Accuracy",
+        "Balanced Accuracy",
+        "Macro F1-score",
+        "Weighted F1-score",
+        "Per-class Precision",
+        "Per-class Recall",
+        "Per-class F1-score",
+        "Binary False Positive Rate",
+        "Average Precision",
+        "Confusion Matrix",
+        "Training Time",
+        "Inference Time"
+    ],
+    "candidate_models": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost",
+        "MLP Neural Network"
+    ],
+    "training_strategies": [
+        "Original training distribution",
+        "Training-only exact deduplication",
+        "Class weighting",
+        "Training-only stratified sampling"
+    ],
+    "feature_sets": [
+        "FS39",
+        "FS36",
+        "FS38",
+        "FS35",
+        "FS35-R",
+        "FS34"
+    ],
+    "preprocessing_fit_partition": "Train",
+    "model_selection_partition": "Validation",
+    "final_evaluation_partition": "Test",
+    "preserve_original_evaluation_distribution": true,
+    "representation_overlap_audit_required": true,
+    "test_set_used_for_model_selection": false,
+    "status": "Proposed for Phase 3"
+}

@@ -1,0 +1,10 @@
+limitation,description,mitigation
+Class imbalance,Majority classes dominate natural traffic distribution,Use macro metrics and minority-class evaluation
+Exact duplicates,Repeated feature vectors may distort model evaluation,Group-based splitting and deduplication experiments
+Label ambiguity,Identical features can have different class labels,Report empirical oracle accuracy
+Aggregation bias,Packet aggregation depends on attack categories,Perform Number ablation and document residual bias
+Missing contextual information,Aggregated features may not distinguish distributed attacks,Interpret DDoS and DoS classification errors carefully
+Capture independence,Exact-feature grouping does not guarantee capture independence,Avoid claiming capture-independent generalization
+Domain generalization,CICIoT2023 is not agricultural network traffic,Require external agricultural IoT validation for deployment claims
+Extreme observations,Some finite extreme values have uncertain origin,Preserve and investigate rather than delete automatically
+Sample limitations,Representative sampling may miss rare numerical extremes,Complement sample analysis with full population statistics

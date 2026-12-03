@@ -1,0 +1,7 @@
+feature_set,feature_count,removed_features,reduction_percentage,objective,status
+FS39,39,,0.0,Full benchmark,Candidate
+FS36,36,"LLC, Tot size, Variance",7.692307692307687,Initial redundancy reduction,Candidate
+FS38,38,Number,2.564102564102566,Number shortcut ablation,Candidate
+FS35,35,"LLC, Tot size, Variance, Number",10.256410256410254,Initial redundancy reduction without Number,Candidate
+FS35-R,35,"LLC, ARP, Tot size, Variance",10.256410256410254,Extended redundancy reduction,Candidate
+FS34,34,"LLC, ARP, Tot size, Variance, Number",12.82051282051282,Extended redundancy reduction without Number,Candidate
