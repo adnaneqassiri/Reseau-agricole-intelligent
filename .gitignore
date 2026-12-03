@@ -38,5 +38,6 @@ models/*
 Thumbs.db
 
 
-said 
-adnane
+# LaTeX report
+docs/rapport/*
+!docs/rapport/main.pdf
