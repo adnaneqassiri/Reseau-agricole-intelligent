@@ -1,0 +1,8 @@
+id,limitation,description
+L01,Capture-level independence,Feature-level overlap prevention does not establish independence between network captures.
+L02,Aggregation shortcut risk,Number and other aggregation-related features may encode dataset-specific collection procedures.
+L03,Conflicting target labels,Identical feature vectors may have different target labels and remain ambiguous.
+L04,Evaluation distribution changes,Evaluation exclusions slightly alter the original class distributions.
+L05,External generalization,CICIoT2023 results do not establish performance on real agricultural network traffic.
+L06,Experimental configuration selection,"The optimal model, feature set, preprocessing pipeline and training strategy remain unknown."
+L07,Deterministic loading order,The data engine provides deterministic batches. Training-time shuffling must be implemented during model development.

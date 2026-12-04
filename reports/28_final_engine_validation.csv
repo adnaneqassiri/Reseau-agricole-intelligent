@@ -1,0 +1,6 @@
+split,task,strategy,pipeline,records,features,represented_classes,feature_memory_mib,loading_time_seconds,status
+Train,Binary,DEDUP_CAP,LOG_STD32,500000,39,2,74.3865966796875,5.321791399997892,Passed
+Train,Family,DEDUP_CAP,LOG_STD32,625388,39,8,93.04096984863281,4.939026099978946,Passed
+Train,Fine-grained,DEDUP_CAP,LOG_STD32,1260121,39,34,187.47222518920898,6.11361030000262,Passed
+Validation,Fine-grained,FULL,LOG_STD32,6642520,39,34,,8.120785600011004,Passed
+Test,Fine-grained,FULL,LOG_STD32,6701751,39,34,,7.680038599995896,Passed
