@@ -1,0 +1,7 @@
+experiment,baseline,candidate,objective,primary_metric,selection_partition,status
+ABL01,FS39,FS38,Number influence without redundancy reduction,Macro F1-score,Validation,Pending
+ABL02,FS36,FS35,Number influence after initial redundancy reduction,Macro F1-score,Validation,Pending
+ABL03,FS35-R,FS34,Number influence after extended redundancy reduction,Macro F1-score,Validation,Pending
+ABL04,FS39,FS35-R,Redundancy reduction with Number,Macro F1-score,Validation,Pending
+ABL05,FS38,FS34,Redundancy reduction without Number,Macro F1-score,Validation,Pending
+ABL06,FS36,FS35-R,Additional ARP redundancy removal,Macro F1-score,Validation,Pending

@@ -1,0 +1,7 @@
+feature_set,feature_count,excluded_count,excluded_features,number_retained,reduction_percentage,status
+FS39,39,0,,True,0.0,Candidate
+FS36,36,3,"LLC, Tot size, Variance",True,7.6923076923076925,Candidate
+FS38,38,1,Number,False,2.564102564102564,Candidate
+FS35,35,4,"LLC, Tot size, Variance, Number",False,10.256410256410255,Candidate
+FS35-R,35,4,"LLC, ARP, Tot size, Variance",True,10.256410256410255,Candidate
+FS34,34,5,"LLC, ARP, Tot size, Variance, Number",False,12.82051282051282,Candidate

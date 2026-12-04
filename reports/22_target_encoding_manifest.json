@@ -33,7 +33,7 @@
     "unknown_label_policy": "raise_error",
     "master_dataset_modified": false,
     "modeling_dataset_materialized": false,
-    "processing_time_seconds": 14.891941999987466,
-    "completed_at": "2026-12-04T01:06:05.420625+00:00",
+    "processing_time_seconds": 13.555005000001984,
+    "completed_at": "2026-12-04T01:11:39.426008+00:00",
     "status": "validated"
 }

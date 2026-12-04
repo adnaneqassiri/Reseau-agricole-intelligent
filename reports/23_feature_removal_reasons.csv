@@ -1,0 +1,6 @@
+feature,type,reference_feature
+LLC,Exact redundancy,IPv
+ARP,Approximate complementary relationship,IPv
+Tot size,Exact redundancy,AVG
+Variance,Approximate quadratic relationship,Std
+Number,Aggregation shortcut risk,
