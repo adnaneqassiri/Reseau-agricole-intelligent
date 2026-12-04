@@ -1,0 +1,4 @@
+classification_task,total_variation_distance,represented_classes,minimum_class_retention
+Binary,0.028033157075411368,2,43.98721206416498
+Family,0.1408510120145053,8,37.264721149316216
+Fine-grained,0.16707108465594359,34,27.672920893336144
