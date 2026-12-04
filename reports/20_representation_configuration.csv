@@ -1,0 +1,13 @@
+representation,feature_set,feature_count,dtype
+FS39_float64,FS39,39,float64
+FS39_float32,FS39,39,float32
+FS36_float64,FS36,36,float64
+FS36_float32,FS36,36,float32
+FS38_float64,FS38,38,float64
+FS38_float32,FS38,38,float32
+FS35_float64,FS35,35,float64
+FS35_float32,FS35,35,float32
+FS35-R_float64,FS35-R,35,float64
+FS35-R_float32,FS35-R,35,float32
+FS34_float64,FS34,34,float64
+FS34_float32,FS34,34,float32

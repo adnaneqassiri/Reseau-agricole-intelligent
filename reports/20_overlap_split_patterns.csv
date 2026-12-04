@@ -1,0 +1,85 @@
+representation,pattern_code,split_pattern,hash_groups,train_records,validation_records,test_records,total_records
+FS39_float64,1,Train only,14266805,31504304,0,0,31504304
+FS39_float64,2,Validation only,3058310,0,6722918,0,6722918
+FS39_float64,3,Train + Validation,0,0,0,0,0
+FS39_float64,4,Test only,3057403,0,0,6791019,6791019
+FS39_float64,5,Train + Test,0,0,0,0,0
+FS39_float64,6,Validation + Test,0,0,0,0,0
+FS39_float64,7,Train + Validation + Test,0,0,0,0,0
+FS39_float32,1,Train only,13944488,31269293,0,0,31269293
+FS39_float32,2,Validation only,2973469,0,6634137,0,6634137
+FS39_float32,3,Train + Validation,48787,85565,56864,0,142429
+FS39_float32,4,Test only,2972158,0,0,6701751,6701751
+FS39_float32,5,Train + Test,48848,85657,0,57165,142822
+FS39_float32,6,Validation + Test,7767,0,8383,8415,16798
+FS39_float32,7,Train + Validation + Test,13388,63789,23534,23688,111011
+FS36_float64,1,Train only,14221271,31477143,0,0,31477143
+FS36_float64,2,Validation only,3044789,0,6707670,0,6707670
+FS36_float64,3,Train + Validation,9886,13094,12169,0,25263
+FS36_float64,4,Test only,3043707,0,0,6775566,6775566
+FS36_float64,5,Train + Test,10080,13488,0,12415,25903
+FS36_float64,6,Validation + Test,2043,0,2540,2480,5020
+FS36_float64,7,Train + Validation + Test,371,579,539,558,1676
+FS36_float32,1,Train only,13944488,31269293,0,0,31269293
+FS36_float32,2,Validation only,2973469,0,6634137,0,6634137
+FS36_float32,3,Train + Validation,48787,85565,56864,0,142429
+FS36_float32,4,Test only,2972158,0,0,6701751,6701751
+FS36_float32,5,Train + Test,48848,85657,0,57165,142822
+FS36_float32,6,Validation + Test,7767,0,8383,8415,16798
+FS36_float32,7,Train + Validation + Test,13388,63789,23534,23688,111011
+FS38_float64,1,Train only,14266805,31504304,0,0,31504304
+FS38_float64,2,Validation only,3058310,0,6722918,0,6722918
+FS38_float64,3,Train + Validation,0,0,0,0,0
+FS38_float64,4,Test only,3057403,0,0,6791019,6791019
+FS38_float64,5,Train + Test,0,0,0,0,0
+FS38_float64,6,Validation + Test,0,0,0,0,0
+FS38_float64,7,Train + Validation + Test,0,0,0,0,0
+FS38_float32,1,Train only,13944488,31269293,0,0,31269293
+FS38_float32,2,Validation only,2973469,0,6634137,0,6634137
+FS38_float32,3,Train + Validation,48787,85565,56864,0,142429
+FS38_float32,4,Test only,2972158,0,0,6701751,6701751
+FS38_float32,5,Train + Test,48848,85657,0,57165,142822
+FS38_float32,6,Validation + Test,7767,0,8383,8415,16798
+FS38_float32,7,Train + Validation + Test,13388,63789,23534,23688,111011
+FS35_float64,1,Train only,14221271,31477143,0,0,31477143
+FS35_float64,2,Validation only,3044789,0,6707670,0,6707670
+FS35_float64,3,Train + Validation,9886,13094,12169,0,25263
+FS35_float64,4,Test only,3043707,0,0,6775566,6775566
+FS35_float64,5,Train + Test,10080,13488,0,12415,25903
+FS35_float64,6,Validation + Test,2043,0,2540,2480,5020
+FS35_float64,7,Train + Validation + Test,371,579,539,558,1676
+FS35_float32,1,Train only,13944488,31269293,0,0,31269293
+FS35_float32,2,Validation only,2973469,0,6634137,0,6634137
+FS35_float32,3,Train + Validation,48787,85565,56864,0,142429
+FS35_float32,4,Test only,2972158,0,0,6701751,6701751
+FS35_float32,5,Train + Test,48848,85657,0,57165,142822
+FS35_float32,6,Validation + Test,7767,0,8383,8415,16798
+FS35_float32,7,Train + Validation + Test,13388,63789,23534,23688,111011
+FS35-R_float64,1,Train only,14221271,31477143,0,0,31477143
+FS35-R_float64,2,Validation only,3044789,0,6707670,0,6707670
+FS35-R_float64,3,Train + Validation,9886,13094,12169,0,25263
+FS35-R_float64,4,Test only,3043707,0,0,6775566,6775566
+FS35-R_float64,5,Train + Test,10080,13488,0,12415,25903
+FS35-R_float64,6,Validation + Test,2043,0,2540,2480,5020
+FS35-R_float64,7,Train + Validation + Test,371,579,539,558,1676
+FS35-R_float32,1,Train only,13944488,31269293,0,0,31269293
+FS35-R_float32,2,Validation only,2973469,0,6634137,0,6634137
+FS35-R_float32,3,Train + Validation,48787,85565,56864,0,142429
+FS35-R_float32,4,Test only,2972158,0,0,6701751,6701751
+FS35-R_float32,5,Train + Test,48848,85657,0,57165,142822
+FS35-R_float32,6,Validation + Test,7767,0,8383,8415,16798
+FS35-R_float32,7,Train + Validation + Test,13388,63789,23534,23688,111011
+FS34_float64,1,Train only,14221271,31477143,0,0,31477143
+FS34_float64,2,Validation only,3044789,0,6707670,0,6707670
+FS34_float64,3,Train + Validation,9886,13094,12169,0,25263
+FS34_float64,4,Test only,3043707,0,0,6775566,6775566
+FS34_float64,5,Train + Test,10080,13488,0,12415,25903
+FS34_float64,6,Validation + Test,2043,0,2540,2480,5020
+FS34_float64,7,Train + Validation + Test,371,579,539,558,1676
+FS34_float32,1,Train only,13944488,31269293,0,0,31269293
+FS34_float32,2,Validation only,2973469,0,6634137,0,6634137
+FS34_float32,3,Train + Validation,48787,85565,56864,0,142429
+FS34_float32,4,Test only,2972158,0,0,6701751,6701751
+FS34_float32,5,Train + Test,48848,85657,0,57165,142822
+FS34_float32,6,Validation + Test,7767,0,8383,8415,16798
+FS34_float32,7,Train + Validation + Test,13388,63789,23534,23688,111011
