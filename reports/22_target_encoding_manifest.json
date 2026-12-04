@@ -1,0 +1,39 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 3,
+    "step": "3.4",
+    "step_name": "Target Encoding",
+    "dataset_version": "1.0",
+    "scanned_records": 45018241,
+    "encoded_records": 44848575,
+    "excluded_records": 169666,
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "target_columns": [
+        "binary_target",
+        "family_target",
+        "fine_target"
+    ],
+    "target_dtype": "int8",
+    "final_split_counts": {
+        "Train": 31504304,
+        "Validation": 6642520,
+        "Test": 6701751
+    },
+    "final_split_manifest_sha256": "e543a26eda5555b4f1a392562352d2252adca3a7cfabf0af79746209e8d901d7",
+    "encoder_file": "models\\preprocessors\\target_encoders.json",
+    "encoder_sha256": "dad6b1bf3b848cb411de18d57ed366efde247a20f87dbb96a695553894f6c550",
+    "eda_mapping_consistency": "passed",
+    "encoding_validation": "passed",
+    "decoding_validation": "passed",
+    "distribution_validation": "passed",
+    "unknown_label_policy": "raise_error",
+    "master_dataset_modified": false,
+    "modeling_dataset_materialized": false,
+    "processing_time_seconds": 14.891941999987466,
+    "completed_at": "2026-12-04T01:06:05.420625+00:00",
+    "status": "validated"
+}
