@@ -1,0 +1,7 @@
+split,binary_label,original_records,excluded_records,final_records,retention_percentage
+Test,Attack,6633682,89240,6544442,98.65474407727112
+Test,Benign,157337,28,157309,99.98220380457235
+Train,Attack,30767749,0,30767749,100.0
+Train,Benign,736555,0,736555,100.0
+Validation,Attack,6565497,80376,6485121,98.77578194004201
+Validation,Benign,157421,22,157399,99.98602473621689

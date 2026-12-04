@@ -1,0 +1,4 @@
+split,total_variation_distance,maximum_class_deviation_pp,minimum_class_retention_percentage,represented_classes
+Train,0.0,0.0,100.0,34
+Validation,0.005946036585044034,0.39291878448829837,93.27230607171091,34
+Test,0.006289714002423629,0.4156666166267087,92.92438587565715,34
