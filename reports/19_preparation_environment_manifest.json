@@ -1,0 +1,46 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 3,
+    "step": "3.1",
+    "step_name": "Data Preparation Environment Setup",
+    "dataset_name": "CICIoT2023",
+    "dataset_version": "1.0",
+    "master_records": 45018241,
+    "master_files": 63,
+    "original_features": 39,
+    "candidate_feature_sets": [
+        "FS39",
+        "FS36",
+        "FS38",
+        "FS35",
+        "FS35-R",
+        "FS34"
+    ],
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "original_split_counts": {
+        "Train": 31504304,
+        "Validation": 6722918,
+        "Test": 6791019
+    },
+    "split_seed": 42,
+    "split_manifest_sha256": "d93c57161d3f5734947129131f5f82b22e1f548fccca4a9162dbc41f2b996d41",
+    "eda_manifest_sha256": "3311c817e458a64a80845b36f5c07ec8ee788f23fb3b58f2bb5f727cb7c1b6c3",
+    "master_checksum_validation": "passed",
+    "master_schema_validation": "passed",
+    "original_split_reproducibility": "passed",
+    "representation_overlap_audit": "pending",
+    "final_modeling_split": "pending",
+    "master_dataset_modified": false,
+    "python_version": "3.11.9",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.4.6",
+    "pyarrow_version": "26.0.1",
+    "sklearn_version": "1.9.1",
+    "joblib_version": "1.6.0",
+    "completed_at": "2026-12-04T00:34:51.422480+00:00",
+    "status": "validated"
+}
