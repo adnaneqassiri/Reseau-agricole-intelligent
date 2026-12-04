@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false}
 \usepackage{lmodern}
 \usepackage{geometry}
 \usepackage{graphicx}
@@ -15,6 +16,11 @@
 \usepackage{hyperref}
 \usepackage{microtype}
 \usepackage{caption}
+\usepackage{tabularx}
+\renewcommand{\arraystretch}{1.3}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
 
 
 \geometry{margin=2.5cm}
@@ -25,7 +31,7 @@
 \graphicspath{{./images/}}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
 \lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{gray!8},
-  frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+    frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
 
 % ===== Informations a personnaliser =====
 \newcommand{\titre}{Conception, simulation et sécurisation\\d'un réseau agricole intelligent}
@@ -728,7 +734,11 @@ Cette analyse a porté sur l'ensemble des fichiers et des
     \caption{Synthèse des anomalies détectées}
     \label{tab:data_quality_anomalies}
     \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|p{5.5cm}|r|p{4.5cm}|}
+    \begin{tabular}{
+        |>{\raggedright\arraybackslash}p{5.5cm}
+        |r
+        |>{\raggedright\arraybackslash}p{4.5cm}|
+    }
         \hline
         \textbf{Anomalie} &
         \textbf{Effectif} &
@@ -1556,6 +1566,808 @@ assimilées à des performances sur un réseau agricole
 réel. Une validation sur des données spécifiques à
 ce domaine resterait nécessaire.
 
+
+
+
+
+% =========================================================
+% PHASE 3 — DATA PREPARATION
+% =========================================================
+
+\section{Préparation des données pour la modélisation}
+
+À la suite de l'analyse exploratoire, une chaîne de
+préparation des données a été mise en place afin de rendre
+le jeu de données CICIoT2023 directement exploitable par
+les algorithmes de Machine Learning et de Deep Learning.
+
+Cette préparation vise à garantir la cohérence des
+représentations numériques, la reproductibilité des
+expérimentations et la maîtrise des risques de fuite
+de données entre les ensembles d'apprentissage et
+d'évaluation.
+
+\subsection{Prévention des fuites de données}
+
+La séparation initiale du jeu de données repose sur
+un regroupement des observations possédant des vecteurs
+de caractéristiques identiques. Cette approche limite
+la présence d'observations identiques dans plusieurs
+partitions.
+
+Cependant, la réduction du nombre de caractéristiques
+et la conversion des données du format Float64 vers
+Float32 peuvent produire de nouvelles égalités entre
+des vecteurs initialement distincts.
+
+Afin d'évaluer ce risque, un audit exhaustif a été
+réalisé sur douze représentations, correspondant à
+six configurations de caractéristiques et deux
+précisions numériques.
+
+La représentation commune FS34 en Float32 a révélé
+118\,790 groupes de hachage partagés entre plusieurs
+partitions, impliquant 413\,060 observations.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/53_representation_overlap.png}
+    \caption{Chevauchements entre partitions selon
+    les représentations numériques}
+    \label{fig:representation_overlap}
+\end{figure}
+
+Une politique de priorité des partitions a donc été
+adoptée selon l'ordre suivant :
+
+\[
+\text{Train} \succ \text{Validation} \succ \text{Test}
+\]
+
+Cette politique conserve intégralement l'ensemble
+d'apprentissage et exclut des ensembles d'évaluation
+les observations appartenant à des groupes déjà
+présents dans une partition prioritaire.
+
+Aucune observation n'a été transférée entre les
+partitions.
+
+\subsection{Construction de la séparation finale}
+
+L'application de cette politique a conduit à
+l'exclusion de 169\,666 observations, soit environ
+0,377\,\% du jeu de données nettoyé.
+
+La répartition finale est présentée dans le
+tableau~\ref{tab:final_modeling_split}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Répartition finale du jeu de données}
+    \label{tab:final_modeling_split}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Partition} &
+        \textbf{Initial} &
+        \textbf{Exclusions} &
+        \textbf{Final} \\
+        \hline
+        Train
+        & 31\,504\,304 & 0 & 31\,504\,304 \\
+        Validation
+        & 6\,722\,918 & 80\,398 & 6\,642\,520 \\
+        Test
+        & 6\,791\,019 & 89\,268 & 6\,701\,751 \\
+        \hline
+        \textbf{Total}
+        & \textbf{45\,018\,241}
+        & \textbf{169\,666}
+        & \textbf{44\,848\,575} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La conservation des distributions de classes a été
+évaluée à l'aide de la distance de variation totale
+(\textit{Total Variation Distance}, TVD), définie par :
+
+\[
+D_{\mathrm{TV}}(P,Q)
+=
+\frac{1}{2}
+\sum_{c=1}^{K}
+\left|P(c)-Q(c)\right|
+\]
+
+où $P$ et $Q$ représentent respectivement les
+distributions des classes avant et après correction,
+et $K$ le nombre de classes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Validation de la conservation des distributions}
+    \label{tab:split_distribution_validation}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Indicateur} &
+        \textbf{Validation} &
+        \textbf{Test} \\
+        \hline
+        Distance TVD
+        & 0,005946 & 0,006290 \\
+        Conservation minimale par classe
+        & 93,27\,\% & 92,92\,\% \\
+        Classes représentées
+        & 34/34 & 34/34 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les résultats respectent les seuils d'acceptation
+préalablement définis : une conservation minimale
+de 90\,\% pour chaque classe et une distance TVD
+inférieure ou égale à 0,01.
+
+L'audit final de la représentation commune n'a
+identifié aucun groupe de hachage partagé entre
+les partitions conservées.
+
+\subsection{Encodage des variables cibles}
+
+Afin de couvrir plusieurs niveaux de détection
+d'intrusions, trois variables cibles numériques
+ont été construites à partir du label original.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Niveaux de classification retenus}
+    \label{tab:target_encoding}
+    \small
+    \begin{tabular}{lcl}
+        \hline
+        \textbf{Classification} &
+        \textbf{Classes} &
+        \textbf{Variable cible} \\
+        \hline
+        Binaire & 2 & \texttt{binary\_target} \\
+        Par famille & 8 & \texttt{family\_target} \\
+        Détaillée & 34 & \texttt{fine\_target} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La classification binaire distingue le trafic
+légitime du trafic malveillant. La classification
+par famille identifie la catégorie générale de
+l'attaque, tandis que la classification détaillée
+permet d'identifier son type spécifique.
+
+Les labels sont encodés sous forme d'indices entiers
+contigus, stockés au format Int8. Les correspondances
+sont sauvegardées dans un fichier JSON afin de garantir
+un encodage et un décodage cohérents pendant
+l'apprentissage, l'évaluation et le déploiement.
+
+L'encodage a été validé sur l'ensemble des
+44\,848\,575 observations retenues.
+
+% =========================================================
+
+\section{Sélection et transformation des caractéristiques}
+
+\subsection{Construction des configurations expérimentales}
+
+Les résultats de l'analyse exploratoire ont permis
+d'identifier plusieurs caractéristiques redondantes,
+ainsi que des variables susceptibles d'introduire
+des biais liés au processus d'agrégation des paquets.
+
+Six configurations expérimentales ont été définies
+afin d'évaluer l'influence de ces caractéristiques
+sur les performances des futurs modèles.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Configurations expérimentales de caractéristiques}
+    \label{tab:feature_configurations}
+    \small
+    \begin{tabular}{lcp{8cm}}
+        \hline
+        \textbf{Configuration} &
+        \textbf{Dimension} &
+        \textbf{Caractéristiques exclues} \\
+        \hline
+        FS39 & 39 & Aucune \\
+        FS36 & 36 & LLC, Tot size, Variance \\
+        FS38 & 38 & Number \\
+        FS35 & 35 & LLC, Tot size, Variance, Number \\
+        FS35-R & 35 & LLC, ARP, Tot size, Variance \\
+        FS34 & 34 & LLC, ARP, Tot size, Variance, Number \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ces configurations permettent de réaliser une
+étude d'ablation visant à mesurer séparément
+l'influence des redondances et celle de la variable
+\texttt{Number}.
+
+La sélection définitive des caractéristiques sera
+effectuée à partir des performances obtenues sur
+l'ensemble de validation.
+
+\subsection{Encodage des protocoles réseau}
+
+La variable \texttt{Protocol Type} représente un
+identifiant de protocole et ne possède pas de
+signification ordinale.
+
+Un audit exhaustif des 31\,504\,304 observations
+d'apprentissage a identifié six valeurs distinctes :
+
+\[
+\mathcal{P}=\{0,1,2,6,17,47\}
+\]
+
+Le code 2, associé au protocole IGMP dans la
+numérotation des protocoles IP, apparaît seulement
+trois fois dans l'ensemble d'apprentissage.
+
+Ce résultat souligne l'intérêt d'une analyse
+exhaustive pour détecter des catégories très rares
+qui peuvent être absentes des échantillons.
+
+Un encodage de type \textit{One-Hot Encoding}
+a été construit à partir du vocabulaire de
+l'ensemble d'apprentissage.
+
+Cette transformation remplace la caractéristique
+originale par six variables indicatrices, sans
+introduire de relation d'ordre artificielle entre
+les catégories de protocoles.
+
+\subsection{Transformation logarithmique}
+
+L'analyse statistique a révélé une forte asymétrie
+pour plusieurs caractéristiques quantitatives.
+
+Une transformation logarithmique a donc été
+expérimentée sur les variables Rate, IAT,
+Tot sum, Max, Std et Variance.
+
+La transformation utilisée est définie par :
+
+\[
+x_{\mathrm{log}}
+=
+\ln\left(1+\frac{x}{s}\right)
+\]
+
+où $s$ représente un facteur d'échelle positif.
+La valeur $s=1$ est utilisée pour la majorité des
+caractéristiques, tandis que $s=10^{-4}$ est
+retenue expérimentalement pour IAT.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=0.95\textwidth,
+        height=0.72\textheight,
+        keepaspectratio
+    ]{G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/59_log_transformation_comparison.png}
+    \caption{Comparaison des distributions avant et
+    après transformation logarithmique}
+    \label{fig:log_transformation_comparison}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Évolution du coefficient d'asymétrie}
+    \label{tab:log_skewness}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Caractéristique} &
+        \textbf{Avant transformation} &
+        \textbf{Après transformation} \\
+        \hline
+        Rate     & 14,777 & -2,024 \\
+        IAT      & 10,738 & 3,509 \\
+        Tot sum  & 3,560  & 1,596 \\
+        Max      & 8,719  & 2,136 \\
+        Std      & 8,404  & 2,125 \\
+        Variance & 47,294 & 2,183 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les résultats obtenus sur l'échantillon représentatif
+d'apprentissage montrent une réduction de
+l'asymétrie absolue pour les six caractéristiques.
+
+Cette amélioration statistique justifie
+l'expérimentation de la transformation logarithmique,
+sans toutefois garantir une amélioration des
+performances prédictives.
+
+\subsection{Standardisation des caractéristiques}
+
+Les modèles sensibles à l'échelle des variables,
+notamment la régression logistique et les réseaux
+de neurones, nécessitent une mise à l'échelle
+appropriée des caractéristiques quantitatives.
+
+La standardisation est définie par :
+
+\[
+z=\frac{x-\mu_{\mathrm{train}}}
+{\sigma_{\mathrm{train}}}
+\]
+
+où $\mu_{\mathrm{train}}$ et
+$\sigma_{\mathrm{train}}$ représentent respectivement
+la moyenne et l'écart-type calculés exclusivement
+sur l'ensemble d'apprentissage.
+
+Deux objets \texttt{StandardScaler} ont été ajustés :
+le premier sur les caractéristiques quantitatives
+originales et le second après application des
+transformations logarithmiques.
+
+Compte tenu du volume des données, la méthode
+\texttt{partial\_fit()} a été utilisée afin de
+calculer progressivement les paramètres de
+standardisation par lots.
+
+Les 22 caractéristiques initialement bornées
+entre 0 et 1 ont été conservées sans
+standardisation systématique.
+
+Aucune observation des ensembles de validation
+et de test n'a été utilisée pour l'ajustement
+des paramètres.
+
+\subsection{Pipelines de prétraitement}
+
+Quatre pipelines expérimentaux ont été construits
+afin d'adapter les représentations numériques
+aux besoins des différents algorithmes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Pipelines de prétraitement des caractéristiques}
+    \label{tab:preprocessing_pipelines}
+    \small
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash}p{2.8cm}
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}p{4cm}|
+    }
+        \hline
+        \textbf{Pipeline} &
+        \textbf{Transformations} &
+        \textbf{Modèles envisagés} \\
+        \hline
+        RAW32 &
+        Conversion vers Float32 &
+        Arbres, RF, XGBoost \\
+
+        OHE32 &
+        One-Hot Encoding et conversion Float32 &
+        Arbres, RF, XGBoost \\
+
+        STD32 &
+        One-Hot Encoding et standardisation &
+        LR, MLP \\
+
+        LOG\_STD32 &
+        One-Hot Encoding, transformation logarithmique
+        et standardisation &
+        LR, MLP \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+La combinaison des six configurations de
+caractéristiques avec les quatre pipelines
+permet d'obtenir 24 configurations numériques
+expérimentales.
+
+Un nouvel audit exhaustif des chevauchements
+a été effectué après transformation sur la
+représentation commune FS34.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Audit des représentations communes après transformation}
+    \label{tab:post_transform_overlap}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Pipeline} &
+        \textbf{Groupes distincts} &
+        \textbf{Groupes partagés} \\
+        \hline
+        RAW32      & 20\,008\,905 & 0 \\
+        OHE32      & 20\,008\,905 & 0 \\
+        STD32      & 20\,008\,904 & 0 \\
+        LOG\_STD32 & 20\,008\,905 & 0 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Aucun chevauchement entre partitions n'a été
+détecté dans les représentations auditées.
+La séparation finale a donc été conservée
+sans exclusion supplémentaire.
+
+% =========================================================
+
+\section{Gestion des doublons et du déséquilibre des classes}
+
+\subsection{Stratégie de déduplication}
+
+La présence importante de répétitions exactes
+dans CICIoT2023 peut influencer les performances
+des modèles et augmenter leur coût d'apprentissage.
+
+Une stratégie de déduplication spécifique à
+chaque tâche de classification a été mise en
+place exclusivement sur l'ensemble d'apprentissage.
+
+Deux observations sont considérées comme des
+doublons lorsqu'elles possèdent simultanément :
+
+\begin{itemize}
+    \item les mêmes valeurs pour les 39 caractéristiques
+    originales en Float64 ;
+    \item la même cible pour la tâche de classification
+    considérée.
+\end{itemize}
+
+Cette définition permet de conserver les
+observations possédant des vecteurs identiques
+mais associées à des cibles contradictoires,
+sans effectuer de correction arbitraire
+des labels.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Résultats de la déduplication du Training Set}
+    \label{tab:training_deduplication}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Tâche} &
+        \textbf{Observations} &
+        \textbf{Après DEDUP} &
+        \textbf{Réduction} \\
+        \hline
+        Binaire
+        & 31\,504\,304 & 14\,267\,400 & 54,71\,\% \\
+        Par famille
+        & 31\,504\,304 & 14\,582\,074 & 53,71\,\% \\
+        Détaillée
+        & 31\,504\,304 & 14\,702\,217 & 53,33\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La déduplication permet de réduire de plus
+de moitié les volumes d'apprentissage tout
+en préservant l'ensemble des classes.
+
+Les ensembles de validation et de test restent
+inchangés par rapport à la séparation finale
+précédemment approuvée.
+
+\subsection{Sous-échantillonnage stratifié}
+
+Malgré la déduplication, un déséquilibre
+important subsiste entre les différentes
+classes de trafic.
+
+Un sous-échantillonnage aléatoire stratifié,
+sans remise, a donc été préparé afin de
+limiter les effectifs des classes majoritaires.
+
+Les plafonds expérimentaux retenus sont de
+250\,000 observations par classe pour la
+classification binaire, 100\,000 pour la
+classification par famille et 50\,000 pour
+la classification détaillée.
+
+Les classes dont les effectifs sont inférieurs
+à ces plafonds sont intégralement conservées.
+
+Quatre stratégies d'apprentissage sont ainsi
+disponibles :
+
+\begin{itemize}
+    \item \textbf{FULL :} population originale
+    d'apprentissage ;
+    \item \textbf{DEDUP :} population dédupliquée ;
+    \item \textbf{FULL\_CAP :} population originale
+    après plafonnement par classe ;
+    \item \textbf{DEDUP\_CAP :} population dédupliquée
+    après plafonnement par classe.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparaison des populations d'apprentissage}
+    \label{tab:training_strategies}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Stratégie} &
+        \textbf{Binaire} &
+        \textbf{Famille} &
+        \textbf{Détaillée} \\
+        \hline
+        FULL
+        & 31\,504\,304 & 31\,504\,304 & 31\,504\,304 \\
+        DEDUP
+        & 14\,267\,400 & 14\,582\,074 & 14\,702\,217 \\
+        FULL\_CAP
+        & 500\,000 & 625\,472 & 1\,260\,462 \\
+        DEDUP\_CAP
+        & 500\,000 & 625\,388 & 1\,260\,121 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/64_imbalance_ratio_comparison.png}
+    \caption{Comparaison des ratios de déséquilibre
+    selon les stratégies d'apprentissage}
+    \label{fig:imbalance_ratio_comparison}
+\end{figure}
+
+Pour la classification détaillée, le ratio
+entre les effectifs de la classe majoritaire
+et de la classe minoritaire passe de
+5\,754,84:1 dans la population FULL à
+59,67:1 après plafonnement.
+
+Aucune observation synthétique n'a été générée.
+Cette décision vise notamment à préserver
+la cohérence des caractéristiques du trafic réseau.
+
+\subsection{Pondération des classes}
+
+En complément du sous-échantillonnage,
+plusieurs stratégies de pondération ont été
+préparées afin de renforcer la contribution
+des classes minoritaires à la fonction de coût.
+
+La pondération équilibrée est définie par :
+
+\[
+w_c=\frac{N}{K\,N_c}
+\]
+
+où $N$ représente le nombre total d'observations,
+$K$ le nombre de classes et $N_c$ l'effectif
+de la classe $c$.
+
+Une variante plus modérée est également
+obtenue à partir de la racine carrée de
+ces poids :
+
+\[
+w_c^{\mathrm{sqrt}}
+=
+\frac{\sqrt{w_c}}
+{\displaystyle
+\frac{1}{N}\sum_{j=1}^{K}N_j\sqrt{w_j}}
+\]
+
+Trois stratégies sont ainsi retenues :
+
+\begin{itemize}
+    \item \texttt{UNIFORM} : poids identiques ;
+    \item \texttt{BALANCED} : pondération équilibrée ;
+    \item \texttt{SQRT\_BALANCED} : pondération modérée.
+\end{itemize}
+
+Les poids sont calculés séparément pour
+chaque tâche et chaque population
+d'apprentissage.
+
+Le choix de la stratégie définitive sera
+réalisé pendant la phase de modélisation
+à partir des performances de validation.
+
+% =========================================================
+
+\section{Construction et validation du jeu de données final}
+
+\subsection{Architecture du dataset canonique}
+
+Afin d'éviter la duplication systématique des
+données pour chaque configuration expérimentale,
+un dataset canonique a été construit au
+format Parquet.
+
+Il conserve les caractéristiques originales
+en Float64, les trois variables cibles
+numériques ainsi que les métadonnées
+nécessaires à la traçabilité des observations.
+
+Des masques binaires de sélection permettent
+de représenter les différentes populations
+d'apprentissage sans dupliquer les vecteurs
+de caractéristiques.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Structure du dataset canonique}
+    \label{tab:canonical_dataset_structure}
+    \small
+    \begin{tabular}{lc}
+        \hline
+        \textbf{Type de données} &
+        \textbf{Nombre de colonnes} \\
+        \hline
+        Caractéristiques originales & 39 \\
+        Variables cibles & 3 \\
+        Métadonnées de traçabilité & 3 \\
+        Masques de sélection & 3 \\
+        \hline
+        \textbf{Total} & \textbf{48} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/65_model_ready_dataset.png}
+    \caption{Répartition et stockage du dataset
+    prêt pour la modélisation}
+    \label{fig:model_ready_dataset}
+\end{figure}
+
+Le dataset final comprend 189 fichiers Parquet
+répartis entre les trois partitions et occupe
+environ 1,961 Gio grâce à la compression Snappy.
+
+\subsection{Développement d'un moteur de chargement}
+
+Un module Python réutilisable, nommé
+\texttt{model\_data.py}, a été développé afin
+de centraliser le chargement et le prétraitement
+des données.
+
+Ce module permet de sélectionner dynamiquement
+la tâche de classification, la configuration
+des caractéristiques, le pipeline de
+transformation, la population d'apprentissage
+et la stratégie de pondération.
+
+Il fournit directement aux modèles les
+éléments suivants :
+
+\[
+X \in \mathbb{R}^{N \times d},
+\qquad
+y \in \{0,\ldots,K-1\}^{N},
+\qquad
+w \in \mathbb{R}_{+}^{N}
+\]
+
+où $X$ représente la matrice des caractéristiques,
+$y$ le vecteur des cibles et $w$ le vecteur
+des poids individuels.
+
+Les caractéristiques sont fournies au format
+Float32, tandis que les cibles utilisent
+des indices entiers de type Int64.
+
+Le moteur prend en charge le chargement
+complet en mémoire pour les populations
+de taille raisonnable ainsi que le
+chargement progressif par lots pour
+les populations volumineuses.
+
+\subsection{Validation de l'intégrité et de la reproductibilité}
+
+Une procédure de validation finale a été
+mise en place afin de garantir la cohérence
+entre le dataset maître, les données
+canoniques et les artefacts de préparation.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Résultats de la validation finale des données}
+    \label{tab:final_preparation_validation}
+    \small
+    \begin{tabular}{p{8cm}r}
+        \hline
+        \textbf{Contrôle} &
+        \textbf{Résultat} \\
+        \hline
+        Étapes de préparation contrôlées & 9/9 \\
+        Dépendances entre manifests & 17/17 \\
+        Artefacts vérifiés par SHA-256 & 269/269 \\
+        Fichiers canoniques vérifiés & 189/189 \\
+        Observations comparées avec le master
+        & 44\,848\,575 \\
+        Configurations de prétraitement testées & 24/24 \\
+        Populations d'apprentissage validées & 12/12 \\
+        Tests indépendants de chargement & 5/5 \\
+        Groupes de hachage partagés résiduels & 0 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La comparaison exhaustive a confirmé la
+concordance des caractéristiques numériques,
+des identifiants sources et des variables
+cibles des observations conservées avec
+le dataset maître.
+
+Les empreintes SHA-256 permettent également
+de vérifier que les artefacts correspondent
+aux versions de référence enregistrées
+pendant la préparation.
+
+\subsection{Limites méthodologiques}
+
+Malgré les contrôles réalisés, plusieurs
+limites doivent être prises en considération.
+
+L'absence de vecteurs identiques entre les
+partitions auditées ne garantit pas
+l'indépendance entre les captures réseau
+d'origine.
+
+De plus, certaines caractéristiques peuvent
+refléter les méthodes de collecte et
+d'agrégation propres à CICIoT2023.
+Les contradictions entre labels associées
+à des vecteurs identiques constituent
+également une limite intrinsèque à
+la classification.
+
+Les exclusions réalisées dans les ensembles
+d'évaluation ont légèrement modifié leurs
+distributions initiales. Les performances
+obtenues devront donc être interprétées
+dans le cadre de ce protocole expérimental.
+
+Enfin, une évaluation sur CICIoT2023 ne
+suffit pas à démontrer la capacité de
+généralisation du système sur un réseau
+agricole réel. Une validation sur du trafic
+représentatif de cet environnement serait
+nécessaire.
+
+\subsection{Bilan de la préparation des données}
+
+La chaîne de préparation mise en place a
+permis d'obtenir un jeu de données de
+44\,848\,575 observations, structuré et
+validé pour trois niveaux de classification.
+
+Les différentes configurations de
+caractéristiques, transformations numériques,
+stratégies de déduplication, d'échantillonnage
+et de pondération constituent désormais
+une base expérimentale reproductible.
+
+La prochaine étape consiste à entraîner
+plusieurs modèles supervisés et à comparer
+leurs performances, notamment à travers
+le Macro F1-score, les métriques par classe,
+le taux de faux positifs et les coûts
+computationnels.
 
 
 
