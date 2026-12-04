@@ -1,0 +1,1566 @@
+\documentclass[a4paper,12pt]{report}
+
+% ===== Packages : mise en page proche du modele fourni =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+
+
+\geometry{margin=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\emergencystretch=4em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{./images/}}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{gray!8},
+  frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+
+% ===== Informations a personnaliser =====
+\newcommand{\titre}{Conception, simulation et sécurisation\\d'un réseau agricole intelligent}
+\newcommand{\enseignant}{Pr. Ikhlass BOUKROUH}
+\newcommand{\eleves}{
+Adnane QASSIRI\\
+Said JADLI\\
+Yasser NADI
+}
+\newcommand{\modulecours}{Réseaux et protocoles de communication}
+
+% ===== Captures : si le fichier manque, un cadre apparait =====
+\newcommand{\preuve}[2]{%
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/#1}{%
+        \includegraphics[width=0.91\textwidth,height=0.38\textheight,keepaspectratio]{images/#1}%
+    }{%
+        \fbox{\parbox[c][3cm][c]{0.85\textwidth}{\centering
+        Capture à ajouter : \texttt{\detokenize{#1}}}}%
+    }
+    \caption{#2}
+\end{figure}}
+
+\begin{document}
+
+% ===== PAGE DE GARDE =====
+\begin{titlepage}
+\centering
+\IfFileExists{logos/logo-ensa-long.png}{%
+    \includegraphics[width=0.8\textwidth]{logos/logo-ensa-long.png}}{}
+\vspace{1.5cm}
+
+\vspace{1.5cm}
+{\LARGE\textsc{Rapport de projet}\par}
+\vspace{1.1cm}
+\hrule\vspace{0.55cm}
+{\huge\bfseries \titre\par}
+\vspace{0.55cm}\hrule
+\vspace{1cm}
+{\Large Module : \modulecours\par}
+\vspace{1.8cm}
+\begin{minipage}{0.52\textwidth}
+\raggedright\large
+\textbf{Réalisé par :}\\[0.3cm]
+\eleves
+\end{minipage}\hfill
+\begin{minipage}{0.4\textwidth}
+\raggedleft\large
+\textbf{Encadré par :}\\[0.3cm]
+\enseignant
+\end{minipage}
+\vfill
+{\large Année universitaire 2026--2027\par}
+{\large ENSA Tétouan\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+
+
+
+\chapter{Conception  et  simulation  réseau}
+
+
+
+
+% ===== 1 =====
+\section{Introduction}
+Le présent rapport décrit la première partie du projet de fin de module : la conception,
+la configuration et la validation d'un réseau agricole intelligent sous Cisco Packet Tracer.
+L'infrastructure relie trois zones de culture, un serveur de supervision IoT et un poste
+administratif. L'objectif est d'assurer la connectivité des objets, la centralisation des
+mesures, le contrôle des dispositifs d'irrigation et la protection des communications.
+
+Le document présente les besoins, les choix d'architecture, les configurations principales,
+les tests réalisés et les limites de la simulation. La partie consacrée à l'intelligence
+artificielle fait l'objet d'un travail distinct.
+
+% ===== 2 =====
+\section{Analyse des besoins et cahier des charges}
+\subsection{Contexte et organisation de l'exploitation}
+L'exploitation simulée comporte trois zones de culture : tomates (Zone A),
+pommes de terre (Zone B) et fraises (Zone C). Chaque zone utilise un capteur de température,
+un moniteur d'humidité et un dispositif d'irrigation. L'administration et la
+supervision sont centralisées dans une zone dédiée.
+
+\subsection{Besoins fonctionnels}
+\begin{itemize}
+\item Relier les objets connectés de chaque zone à l'infrastructure centrale.
+\item Attribuer les paramètres IPv4 nécessaires aux appareils agricoles.
+\item Centraliser les mesures et les états des équipements sur un serveur IoT.
+\item Permettre à l'administrateur de consulter les appareils et de commander l'irrigation.
+\item Isoler les zones agricoles et restreindre les accès administratifs.
+\end{itemize}
+
+\subsection{Contraintes non fonctionnelles}
+La solution doit rester lisible, maintenable, sécurisée et suffisamment évolutive pour
+permettre l'ajout d'équipements. Dans la simulation, la disponibilité et la cohérence
+des communications sont évaluées par des tests de connectivité et de fonctionnement IoT.
+
+% ===== 3 =====
+\section{Conception de l'architecture réseau}
+\subsection{Topologie générale et choix des équipements}
+L'architecture repose sur un routeur Cisco 2911 (\texttt{AGRI-R1}), un switch
+Cisco 2960-24TT (\texttt{AGRI-SW-CORE}), trois points d'accès
+(\texttt{AGRI-AP-A}, \texttt{AGRI-AP-B}, \texttt{AGRI-AP-C}),
+un serveur \texttt{AGRI-SRV-IOT} et un PC \texttt{AGRI-PC-ADMIN}.
+Les zones agricoles comportent chacune trois équipements IoT, soit neuf au total.
+
+\preuve{01_topologie_complete.jpeg}{Topologie générale de l'infrastructure agricole dans Packet Tracer}
+
+
+\subsection{Segmentation logique et plan d'adressage IPv4}
+La segmentation sépare les usages agricoles, la supervision et l'administration.
+Chaque VLAN dispose d'un sous-réseau distinct et d'une passerelle sur le routeur.
+
+\begin{table}[H]
+\centering
+\caption{Plan VLAN et adressage IPv4}
+\small
+\begin{tabular}{clll}
+\toprule
+\textbf{VLAN} & \textbf{Usage} & \textbf{Sous-réseau} & \textbf{Passerelle} \\
+\midrule
+10 & Zone A -- Tomates & 192.168.10.0/24 & 192.168.10.1 \\
+20 & Zone B -- Pommes de terre & 192.168.20.0/24 & 192.168.20.1 \\
+30 & Zone C -- Fraises & 192.168.30.0/24 & 192.168.30.1 \\
+40 & Serveur IoT & 192.168.40.0/24 & 192.168.40.1 \\
+50 & Administration & 192.168.50.0/24 & 192.168.50.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Adresses fixes principales}
+\begin{tabular}{lll}
+\toprule
+\textbf{Équipement} & \textbf{Adresse IPv4} & \textbf{Rôle} \\
+\midrule
+AGRI-SRV-IOT & 192.168.40.10 & Supervision IoT \\
+AGRI-PC-ADMIN & 192.168.50.10 & Administration \\
+AGRI-SW-CORE & 192.168.50.2 & Gestion du switch \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===== 4 =====
+\section{Configuration de l'infrastructure filaire}
+\subsection{Création des VLAN et affectation des ports}
+Les VLAN 10, 20, 30, 40 et 50 ont été créés sur le switch. Les ports Access ont été
+affectés selon la fonction de chaque équipement. Les vérifications ont été réalisées
+à l'aide de \texttt{show vlan brief}.
+
+\preuve{03_vlan_brief.png}{Vérification de la création des VLAN et des ports Access}
+
+\subsection{Liaison trunk 802.1Q et vérification STP}
+Le trunk permet le transport des VLAN entre le switch et le routeur. Les commandes
+\texttt{show interfaces trunk} et les vérifications STP permettent de contrôler la
+liaison et l'absence de blocage inattendu.
+
+\preuve{04_trunk.png}{Vérification de la liaison trunk 802.1Q}
+
+\subsection{Routage inter-VLAN : Router-on-a-Stick}
+Sur \texttt{AGRI-R1}, une sous-interface logique est associée à chaque VLAN.
+Le marquage 802.1Q est configuré sur ces sous-interfaces, qui portent les
+adresses des passerelles définies dans le plan IPv4.
+
+\preuve{05_routage.png}{Sous-interfaces et vérification du routage inter-VLAN}
+
+\subsection{Configuration du serveur et du PC administrateur}
+Le serveur IoT et le PC administrateur utilisent des adresses statiques dans leurs
+VLAN respectifs. Leur connectivité initiale a été vérifiée par des requêtes ICMP.
+
+\preuve{06_ping_initial.png}{Test de communication entre le poste administratif et le serveur IoT}
+
+% ===== 5 =====
+\section{Services réseau et intégration des objets IoT}
+\subsection{Attribution automatique des adresses par DHCP}
+Le routeur joue le rôle de serveur DHCP pour les zones agricoles. Chaque pool
+est lié au sous-réseau de sa zone et communique aux clients leur passerelle IPv4.
+Les adresses réservées aux équipements d'infrastructure sont exclues de l'attribution.
+
+\preuve{07_dhcp.png}{Configuration et vérification des pools DHCP}
+
+\subsection{Configuration Wi-Fi des trois zones}
+Chaque point d'accès dessert les appareils IoT de son VLAN. La connexion sans fil
+utilise un SSID et un mécanisme d'authentification configurés dans Packet Tracer.
+Les clés Wi-Fi ne sont pas reproduites dans ce rapport.
+
+\preuve{08_wifi.png}{Exemple de configuration Wi-Fi d'un point d'accès}
+
+\subsection{Connexion et enregistrement des neuf équipements IoT}
+Chaque zone comporte un moniteur de température, un moniteur d'humidité et un
+arroseur. Après association Wi-Fi et configuration IPv4, ces équipements ont été
+enregistrés sur \texttt{AGRI-SRV-IOT}.
+
+\preuve{09_enregistrement_iot.png}{Enregistrement des équipements sur le serveur IoT}
+
+\subsection{Supervision et commande manuelle de l'irrigation}
+L'interface Web du serveur permet de consulter les valeurs des capteurs et l'état
+des trois dispositifs d'irrigation. Les essais de mise en marche et d'arrêt
+(ON/OFF) ont été confirmés pour les trois zones.
+
+
+\preuve{11_arroseurs.png}{Vérification de la commande ON/OFF des arroseurs}
+
+La simulation permet de visualiser l'activation des dispositifs d'irrigation dans les différentes zones agricoles. La figure présente l'arroseur AGRI-IRR-A de la zone des tomates en fonctionnement, aux côtés des capteurs de température et d'humidité. Les commandes ON/OFF ont également été testées depuis l'interface Web du serveur IoT afin de vérifier le contrôle à distance des actionneurs.
+
+
+\subsection{Automatisation de l'irrigation par règles IoT}
+
+Afin de compléter la supervision manuelle, un mécanisme
+d'automatisation basé sur des seuils de température a
+été configuré sur le serveur AGRI-SRV-IOT.
+
+Six règles ont été définies pour les trois zones agricoles :
+deux règles par zone, permettant l'activation et l'arrêt
+automatiques des arroseurs.
+
+\begin{itemize}
+    \item Si la température dépasse 30~$^\circ$C,
+    l'arroseur correspondant est activé.
+    \item Si la température descend sous 28~$^\circ$C,
+    l'arroseur correspondant est désactivé.
+\end{itemize}
+
+L'utilisation de deux seuils distincts permet de
+limiter les changements d'état répétés lorsque
+la température fluctue près de la limite.
+
+\preuve{20_regles_irrigation.png}
+{Configuration des six règles d'automatisation
+de l'irrigation sur le serveur IoT}
+
+Cette configuration illustre une automatisation
+à base de règles prédéfinies, sans utilisation
+d'un modèle d'intelligence artificielle.
+
+
+% ===== 6 =====
+\section{Sécurisation du réseau}
+\subsection{Risques identifiés et politique de communication}
+Sans filtrage, le routage inter-VLAN permettrait des échanges directs entre
+les réseaux agricoles et le réseau administratif. La politique adoptée vise
+à isoler les trois zones agricoles, tout en maintenant l'accès au serveur IoT.
+
+\begin{table}[H]
+\centering
+\caption{Politique de communication depuis les zones agricoles}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Source} & \textbf{Zones agricoles distinctes} & \textbf{Serveur VLAN 40} & \textbf{Admin VLAN 50} \\
+\midrule
+VLAN 10 & Bloqué & Autorisé & Bloqué \\
+VLAN 20 & Bloqué & Autorisé & Bloqué \\
+VLAN 30 & Bloqué & Autorisé & Bloqué \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ACL étendues : isolation des VLAN}
+Trois ACL étendues nommées \texttt{ACL\_ZONE\_A\_IN},
+\texttt{ACL\_ZONE\_B\_IN} et \texttt{ACL\_ZONE\_C\_IN} sont appliquées
+respectivement en entrée des sous-interfaces des VLAN 10, 20 et 30.
+Elles refusent les destinations agricoles non autorisées et le VLAN 50.
+Une règle finale \texttt{permit ip any any} conserve les autres communications
+pendant cette phase de simulation.
+
+\preuve{12_acls_zones.png}{Règles ACL de segmentation sur le routeur}
+
+
+\subsection{Validation des ACL par tests ICMP}
+Des PC temporaires ont été placés dans les trois zones pour vérifier les
+communications permises et refusées. Les compteurs \texttt{match(es)}
+ont permis de confirmer l'activation des règles de filtrage.
+
+\preuve{13_tests_acl.png}{Tests de communication autorisée et interdite entre VLAN}
+
+\subsection{Administration du routeur avec SSH}
+Le routeur a été configuré avec SSH version 2, une clé RSA de 2048 bits,
+un compte local et des lignes VTY autorisant uniquement SSH.
+Une ACL standard \texttt{SSH\_ADMIN\_ONLY} restreint l'accès VTY
+à l'adresse source \texttt{192.168.50.10}.
+
+\preuve{14_ssh_routeur.png}{Connexion SSH réussie à AGRI-R1 depuis le PC administrateur}
+
+\subsection{Administration du switch avec SSH}
+Le switch possède l'interface de gestion VLAN 50 à l'adresse
+\texttt{192.168.50.2/24}, avec \texttt{192.168.50.1} comme passerelle.
+SSH version 2 et une restriction VTY analogue à celle du routeur
+ont été mis en place.
+
+\preuve{15_ssh_switch.png}{Connexion SSH réussie à AGRI-SW-CORE}
+
+\subsection{Vérification des restrictions d'administration}
+Un essai SSH depuis une adresse source non autorisée a été refusé.
+Pour le switch, la connectivité ICMP était conservée avec l'adresse de test
+\texttt{192.168.50.20}, alors que la connexion SSH était rejetée.
+Le PC d'administration a ensuite retrouvé son adresse \texttt{192.168.50.10}.
+
+\preuve{16_ssh_refus.png}{Refus de connexion SSH depuis une adresse source non autorisée}
+
+
+
+\subsection{Désactivation des ports inutilisés}
+
+Afin de réduire les possibilités de connexion
+non autorisée au réseau, les ports du switch
+AGRI-SW-CORE ont été audités à l'aide des commandes
+\texttt{show interfaces status} et
+\texttt{show vlan brief}.
+
+Les interfaces FastEthernet0/9 à
+FastEthernet0/24, identifiées comme inutilisées,
+ont été désactivées administrativement.
+
+Les interfaces utilisées par les points d'accès,
+les postes de test, le serveur IoT et le PC
+administrateur ont été conservées.
+
+\preuve{18_ports_inutilises.png}
+{Désactivation administrative des ports inutilisés
+sur AGRI-SW-CORE}
+
+\subsection{Sécurisation des ports avec Port Security}
+
+Le mécanisme Port Security a été mis en place
+sur les ports filaires du switch dédiés aux
+postes de test, au serveur IoT et au PC
+administrateur.
+
+La configuration repose sur trois paramètres :
+
+\begin{itemize}
+    \item Une seule adresse MAC autorisée par port.
+    \item Apprentissage dynamique sécurisé
+    avec la méthode Sticky.
+    \item Mode de violation \texttt{restrict},
+    permettant de rejeter les trames non autorisées.
+\end{itemize}
+
+La configuration a été vérifiée à l'aide
+des commandes \texttt{show port-security interface}
+et \texttt{show port-security address}.
+
+\preuve{19_port_security.png}
+{Vérification de Port Security et des
+adresses MAC sécurisées sur le switch}
+
+Ce mécanisme complète la segmentation VLAN
+et les restrictions d'administration SSH
+en renforçant la sécurité des accès physiques.
+
+
+% ===== 7 =====
+\section{Tests, résultats et validation globale}
+\subsection{Synthèse des tests réalisés}
+\begin{table}[H]
+\centering
+\caption{Matrice de validation de la simulation}
+\small
+\begin{tabular}{p{0.48\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Test} & \textbf{Résultat observé} \\
+\midrule
+PC administrateur vers serveur IoT & Communication réussie \\
+Accès des zones A, B, C au serveur IoT & Communication réussie \\
+Communication entre zones agricoles & Refus conforme aux ACL \\
+Accès direct des zones agricoles au VLAN 50 & Refus conforme aux ACL \\
+Enregistrement des neuf équipements IoT & Neuf équipements visibles \\
+Commande ON/OFF des trois arroseurs & Fonctionnement confirmé \\
+SSH administrateur vers routeur et switch & Connexions réussies \\
+SSH non autorisé vers le switch & Connexion refusée \\
+
+
+Désactivation des ports inutilisés &
+Fa0/9 à Fa0/24 désactivés \\
+
+Configuration de Port Security &
+Limite d'une adresse MAC et mode restrict \\
+
+Automatisation de l'irrigation &
+Six règles IoT configurées et activées \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tests de non-régression IoT après sécurisation}
+
+Après la mise en place des ACL et des mécanismes
+de sécurisation du switch, une vérification
+finale a été effectuée depuis AGRI-PC-ADMIN.
+
+Les neuf équipements IoT restent accessibles
+depuis le serveur central, permettant de
+consulter les mesures de température et
+d'humidité ainsi que les états des arroseurs.
+
+Les essais de commande ON/OFF confirment
+également que les mécanismes de sécurité
+n'ont pas perturbé les fonctionnalités
+de supervision et de contrôle à distance.
+
+\preuve{09_enregistrement_iot.png}
+{Validation finale de la disponibilité
+des neuf équipements IoT après sécurisation}
+\section{Limites et améliorations envisageables}
+
+Malgré les résultats obtenus, certaines limites
+subsistent. L'infrastructure a été développée
+dans Cisco Packet Tracer, ce qui ne permet pas
+de reproduire toutes les contraintes d'une
+exploitation agricole réelle.
+
+La politique ACL utilise encore certaines
+règles permissives, notamment
+\texttt{permit ip any any}. De plus, la
+tolérance aux pannes et les performances
+à grande échelle n'ont pas été évaluées.
+
+Des améliorations peuvent être envisagées :
+un filtrage plus restrictif, une supervision
+centralisée des événements de sécurité,
+une infrastructure redondante et
+l'intégration de capteurs physiques réels.
+
+Enfin, l'automatisation actuelle repose sur
+des seuils prédéfinis. Une évolution
+pourrait intégrer des modèles d'intelligence
+artificielle afin d'adapter les décisions
+d'irrigation aux conditions agricoles.
+
+\section{Conclusion}
+
+Ce projet a permis de concevoir, configurer
+et simuler un réseau agricole intelligent
+à l'aide de Cisco Packet Tracer.
+
+L'architecture réalisée repose sur cinq VLAN
+assurant la séparation des trois zones de
+culture, du serveur IoT et de l'administration.
+Le routage inter-VLAN, le service DHCP et
+les connexions Wi-Fi permettent la
+communication des équipements.
+
+Les neuf objets IoT ont été intégrés au
+serveur de supervision, permettant la
+consultation des mesures et la commande
+des dispositifs d'irrigation.
+
+La sécurité a été renforcée par les ACL,
+l'administration SSH, la désactivation
+des ports inutilisés et Port Security.
+
+Enfin, six règles d'automatisation ont été
+configurées afin de piloter les arroseurs
+selon des seuils de température.
+
+Cette première partie constitue une base
+réseau structurée pour le développement
+ultérieur de fonctionnalités agricoles
+plus avancées.
+
+
+\chapter{Intelligence artificielle appliquée aux réseaux informatiques}
+
+
+\section{Présentation de l'approche intelligente}
+
+\subsection{Contexte et problématique}
+
+Le développement des réseaux agricoles intelligents repose sur
+l'interconnexion de nombreux équipements IoT permettant la
+surveillance des conditions environnementales et l'automatisation
+des opérations agricoles. Toutefois, cette interconnexion augmente
+la surface d'exposition aux cyberattaques et introduit de nouveaux
+risques pour la disponibilité, l'intégrité et la fiabilité des
+communications.
+
+Dans le prolongement de l'infrastructure réseau présentée dans le
+chapitre précédent, nous proposons une solution intelligente de
+détection d'intrusions, nommée \textbf{AgriShield AI}, reposant sur
+l'exploitation des caractéristiques du trafic réseau par des
+algorithmes d'apprentissage automatique.
+
+L'objectif est de compléter les mécanismes de communication du
+réseau agricole par une capacité d'analyse et d'identification
+automatique des comportements malveillants.
+
+\subsection{Objectifs de la solution}
+
+La solution proposée s'articule autour des objectifs suivants :
+
+\begin{itemize}
+    \item Détecter les communications réseau malveillantes ;
+    \item Identifier les différentes familles de cyberattaques ;
+    \item Comparer les performances de plusieurs modèles
+    d'apprentissage automatique ;
+    \item Évaluer leur capacité de généralisation sur des
+    observations non rencontrées pendant l'entraînement ;
+    \item Préparer une solution de détection exploitable dans
+    un environnement IoT.
+\end{itemize}
+
+L'approche retenue repose sur trois niveaux de classification :
+la classification binaire, permettant de distinguer le trafic
+normal du trafic malveillant, la classification multiclasse,
+visant à identifier les familles d'attaques, et la classification
+détaillée, permettant de reconnaître les différents types
+d'attaques.
+
+\section{Environnement technique et organisation du projet}
+
+\subsection{Technologies utilisées}
+
+La mise en œuvre de la solution repose sur un environnement
+Python modulaire, adapté au traitement de données volumineuses
+et au développement de modèles d'intelligence artificielle.
+
+Le tableau \ref{tab:ai_technologies} présente les principales
+technologies mobilisées durant les premières phases du projet.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Principales technologies utilisées}
+    \label{tab:ai_technologies}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|p{9cm}|}
+        \hline
+        \textbf{Technologie} & \textbf{Utilisation} \\
+        \hline
+        Python & Développement du pipeline de traitement
+        et d'analyse des données. \\
+        \hline
+        Pandas & Manipulation, nettoyage et agrégation
+        des données. \\
+        \hline
+        NumPy & Calcul numérique et validation des
+        caractéristiques réseau. \\
+        \hline
+        Matplotlib et Seaborn & Analyse graphique et
+        visualisation des données. \\
+        \hline
+        PyArrow & Conversion et manipulation des
+        fichiers Parquet. \\
+        \hline
+        Jupyter Notebook & Développement expérimental
+        et documentation des traitements. \\
+        \hline
+        Git & Gestion des versions du projet. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Organisation du pipeline}
+
+Afin de garantir la modularité et la reproductibilité des
+expérimentations, le projet est organisé selon une architecture
+séparant les données brutes, les données prétraitées, les notebooks
+d'analyse, les modèles et les rapports générés.
+
+Le pipeline global comprend l'acquisition des données, leur
+validation, le nettoyage, l'analyse exploratoire, la préparation
+des ensembles d'apprentissage, la modélisation et l'évaluation
+des performances.
+
+Cette organisation permet de préserver les données originales,
+de contrôler les transformations appliquées et de faciliter la
+reproduction des résultats expérimentaux.
+
+\section{Acquisition et préparation du jeu de données}
+
+\subsection{Présentation du dataset CICIoT2023}
+
+Le jeu de données CICIoT2023 a été retenu comme support
+expérimental pour le développement de la solution de détection
+d'intrusions. Il contient des observations de trafic réseau
+issues d'un environnement IoT, couvrant des communications
+légitimes ainsi que plusieurs catégories de cyberattaques.
+
+Son utilisation permet d'étudier des comportements réseau
+pertinents pour la sécurisation des infrastructures agricoles
+intelligentes. Les données exploitées proviennent cependant
+de CICIoT2023 et non directement de l'infrastructure simulée
+sous Cisco Packet Tracer.
+
+Les principales caractéristiques du corpus acquis sont
+présentées dans le tableau \ref{tab:dataset_characteristics}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Caractéristiques du corpus CICIoT2023 exploité}
+    \label{tab:dataset_characteristics}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Caractéristique} & \textbf{Valeur} \\
+        \hline
+        Nombre de fichiers CSV & 63 \\
+        Nombre d'observations brutes & 45\,019\,243 \\
+        Volume initial & 8,661 Gio \\
+        Variables explicatives & 39 \\
+        Variable cible & \texttt{Label} \\
+        Types d'attaques & 33 \\
+        Familles d'attaques & 7 \\
+        Classes détaillées, trafic normal inclus & 34 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les caractéristiques disponibles décrivent notamment les
+protocoles de communication, les indicateurs TCP, le débit,
+les tailles de paquets, les intervalles temporels entre les
+paquets ainsi que différentes mesures statistiques du trafic.
+
+Compte tenu du volume du corpus, les traitements ont été
+réalisés progressivement par blocs de données, évitant ainsi
+le chargement simultané de l'ensemble des observations en
+mémoire.
+
+\subsection{Distribution des classes}
+
+L'analyse de la variable cible met en évidence un déséquilibre
+important entre le trafic légitime et le trafic malveillant.
+Parmi les 45\,019\,234 observations disposant d'un label valide
+avant le nettoyage numérique, 97,66\,\% correspondent à des
+attaques, contre seulement 2,34\,\% de trafic normal.
+
+Le regroupement des types d'attaques permet d'obtenir huit
+classes, incluant la catégorie du trafic normal.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Distribution des observations par famille
+    d'attaques avant le nettoyage numérique}
+    \label{tab:attack_distribution}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|l|r|r|}
+        \hline
+        \textbf{Catégorie} &
+        \textbf{Effectif} &
+        \textbf{Proportion (\%)} \\
+        \hline
+        DDoS        & 32\,536\,197 & 72,2718 \\
+        DoS         & 7\,746\,554  & 17,2072 \\
+        Mirai       & 2\,521\,731  & 5,6015 \\
+        Benign      & 1\,051\,373  & 2,3354 \\
+        Recon       & 661\,121     & 1,4685 \\
+        Spoofing    & 465\,937     & 1,0350 \\
+        Web-based   & 23\,799      & 0,0529 \\
+        Brute Force & 12\,522      & 0,0278 \\
+        \hline
+        \textbf{Total} & \textbf{45\,019\,234}
+        & \textbf{100} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/08_multiclass_distribution.png}
+    \caption{Distribution des classes de CICIoT2023
+    à l'échelle logarithmique}
+    \label{fig:attack_distribution}
+\end{figure}
+
+La figure \ref{fig:attack_distribution} illustre la prédominance
+des attaques DDoS et DoS. Dans la classification détaillée,
+le rapport entre la classe majoritaire et la classe minoritaire
+atteint environ 5\,764.
+
+Ce déséquilibre constitue un enjeu majeur pour la modélisation.
+En effet, un classificateur attribuant systématiquement la classe
+malveillante à toutes les observations pourrait atteindre une
+accuracy de 97,66\,\%, tout en étant incapable de reconnaître
+le trafic normal.
+
+L'évaluation des futurs modèles devra donc privilégier des
+métriques complémentaires telles que la précision, le rappel,
+le Macro F1-score et les matrices de confusion.
+
+\subsection{Évaluation de la qualité des données}
+
+Avant toute exploitation du corpus, une analyse exhaustive
+de sa qualité a été réalisée afin d'identifier les anomalies
+structurelles, les valeurs manquantes et les incohérences
+numériques susceptibles d'affecter l'apprentissage.
+
+Cette analyse a porté sur l'ensemble des fichiers et des
+39 variables explicatives.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Synthèse des anomalies détectées}
+    \label{tab:data_quality_anomalies}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{5.5cm}|r|p{4.5cm}|}
+        \hline
+        \textbf{Anomalie} &
+        \textbf{Effectif} &
+        \textbf{Traitement retenu} \\
+        \hline
+        Lignes CSV incomplètes & 9 &
+        Exclusion des observations \\
+        \hline
+        Valeurs manquantes dans \texttt{Std} & 670 &
+        Exclusion des lignes affectées \\
+        \hline
+        Valeurs manquantes dans \texttt{Variance} & 670 &
+        Exclusion des lignes affectées \\
+        \hline
+        Valeurs infinies dans \texttt{Rate} & 991 &
+        Exclusion des lignes affectées \\
+        \hline
+        Valeurs négatives dans \texttt{IAT} & 2 &
+        Exclusion par précaution \\
+        \hline
+        Valeurs non numériques & 0 &
+        Aucun traitement nécessaire \\
+        \hline
+    \end{tabular}
+\end{table}
+
+L'analyse du chevauchement des anomalies a montré que les
+670 observations contenant des valeurs manquantes dans les
+variables \texttt{Std} et \texttt{Variance} présentent également
+une valeur infinie dans la variable \texttt{Rate}.
+
+Ainsi, seules 993 observations distinctes présentent des
+anomalies numériques, auxquelles s'ajoutent les neuf lignes
+structurellement incomplètes.
+
+L'exclusion de ces observations a été retenue plutôt qu'une
+imputation artificielle, compte tenu de leur faible proportion
+et de leur impact négligeable sur la distribution des classes.
+La classe la plus affectée conserve plus de 99,98\,\% de ses
+observations initiales.
+
+\subsection{Analyse de la pertinence et de la redondance
+des caractéristiques}
+
+L'étude des caractéristiques réseau n'a révélé aucune variable
+strictement constante. En revanche, huit variables présentent
+une proportion de valeurs égales à zéro supérieure à 99\,\%.
+
+Ces caractéristiques ont été conservées, car leur faible
+fréquence d'activation ne signifie pas nécessairement une
+absence de pouvoir discriminant. Elles peuvent notamment
+contribuer à l'identification de certaines attaques rares.
+
+Une analyse complémentaire des relations entre les variables
+a permis d'identifier plusieurs redondances.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Relations identifiées entre les caractéristiques
+    réseau}
+    \label{tab:feature_relationships}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|p{6.5cm}|}
+        \hline
+        \textbf{Caractéristiques} &
+        \textbf{Relation observée} \\
+        \hline
+        \texttt{IPv} et \texttt{LLC} &
+        Égalité exacte sur les observations valides \\
+        \hline
+        \texttt{AVG} et \texttt{Tot size} &
+        Égalité exacte sur les observations valides \\
+        \hline
+        \texttt{Std} et \texttt{Variance} &
+        Relation quadratique approchée \\
+        \hline
+        Flags et compteurs ACK, SYN, FIN, RST &
+        Correspondance de la présence de valeurs non nulles \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/13_feature_relationships.png}
+    \caption{Analyse des relations entre les caractéristiques
+    réseau}
+    \label{fig:feature_relationships}
+\end{figure}
+
+Ces résultats constituent une première base pour la sélection
+des caractéristiques. Néanmoins, les 39 variables ont été
+conservées dans le dataset principal afin de disposer d'une
+référence complète.
+
+L'intérêt d'une réduction du nombre de variables sera évalué
+ultérieurement à travers des expérimentations comparatives,
+en tenant compte des performances prédictives et du coût
+computationnel des modèles.
+
+\subsection{Analyse des doublons et prévention des fuites
+de données}
+
+L'analyse des observations dupliquées représente une étape
+essentielle dans la construction d'un système de détection
+d'intrusions fiable.
+
+Compte tenu du volume du dataset, une méthode de partitionnement
+par hachage (\textit{Hash-Based Partitioning}) a été mise en
+œuvre. Les observations ont été réparties dans 64 partitions
+à partir de leurs caractéristiques numériques, puis comparées
+exactement au sein de chaque partition.
+
+Les résultats de cette analyse sont présentés dans le
+tableau \ref{tab:duplicate_analysis}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Résultats de l'analyse des doublons}
+    \label{tab:duplicate_analysis}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{9cm}|r|}
+        \hline
+        \textbf{Indicateur} & \textbf{Valeur} \\
+        \hline
+        Observations valides & 45\,018\,241 \\
+        Doublons excédentaires & 24\,013\,003 \\
+        Combinaisons caractéristiques-label uniques &
+        21\,005\,238 \\
+        Vecteurs de caractéristiques uniques &
+        20\,382\,518 \\
+        Groupes de caractéristiques associés à plusieurs
+        labels & 529\,808 \\
+        Observations appartenant à ces groupes &
+        13\,776\,104 \\
+        Proportion de doublons excédentaires & 53,34\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/15_duplicate_distribution.png}
+    \caption{Répartition des observations uniques et des
+    doublons excédentaires}
+    \label{fig:duplicate_distribution}
+\end{figure}
+
+Les résultats montrent que 53,34\,\% des observations constituent
+des doublons excédentaires. Par ailleurs, 30,60\,\% des observations
+appartiennent à des groupes présentant des caractéristiques
+identiques mais des labels détaillés différents.
+
+Cette seconde situation révèle une limite du pouvoir discriminant
+des caractéristiques disponibles. En effet, un modèle utilisant
+uniquement ces variables ne peut pas attribuer simultanément
+des prédictions différentes à deux vecteurs d'entrée strictement
+identiques.
+
+Ces observations ne constituent toutefois pas nécessairement
+des erreurs d'étiquetage ou de collecte. Elles peuvent résulter
+de communications réseau distinctes produisant les mêmes
+caractéristiques.
+
+Afin de préserver la distribution originale du trafic, les
+doublons et les observations associées à des labels différents
+ont été conservés dans le dataset principal.
+
+Pour limiter le risque de fuite de données
+(\textit{Data Leakage}), une stratégie de séparation par groupes
+de caractéristiques identiques sera adoptée lors de la
+constitution des ensembles d'entraînement, de validation
+et de test.
+
+Cette stratégie permettra d'empêcher la présence de vecteurs
+strictement identiques dans plusieurs ensembles. Elle ne garantit
+cependant pas une indépendance complète entre les sessions
+de capture ou les équipements IoT.
+
+\section{Construction et validation du dataset final}
+
+\subsection{Nettoyage et transformation des données}
+
+À l'issue de l'évaluation de la qualité, le pipeline de nettoyage
+a été appliqué à l'ensemble du corpus.
+
+Le traitement a permis d'exclure 1\,002 observations invalides,
+sans modifier les fichiers sources, et de conserver
+45\,018\,241 observations exploitables.
+
+Les données nettoyées ont ensuite été converties au format
+Apache Parquet avec une compression Snappy. Ce format de stockage
+orienté colonnes facilite la lecture sélective des variables,
+la conservation des types numériques et le traitement de
+données volumineuses.
+
+Le tableau \ref{tab:parquet_comparison} présente les résultats
+de cette transformation.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparaison du stockage CSV et Parquet}
+    \label{tab:parquet_comparison}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Indicateur} & \textbf{Résultat} \\
+        \hline
+        Volume initial des fichiers CSV & 8,661 Gio \\
+        Volume du dataset Parquet & 1,841 Gio \\
+        Espace de stockage économisé & 6,820 Gio \\
+        Réduction du volume & 78,74\,\% \\
+        Rapport des volumes CSV/Parquet & 4,70 \\
+        Nombre de fichiers Parquet générés & 63 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/18_csv_parquet_comparison.png}
+    \caption{Optimisation du stockage par conversion
+    au format Parquet}
+    \label{fig:parquet_compression}
+\end{figure}
+
+Cette transformation a permis de réduire considérablement
+le volume de stockage tout en préservant la précision numérique
+des caractéristiques exploitables.
+
+\subsection{Structure du dataset consolidé}
+
+Le dataset consolidé conserve les 39 caractéristiques originales
+ainsi que la variable cible. Deux colonnes techniques ont été
+ajoutées afin d'améliorer la traçabilité et de faciliter la
+prévention des fuites de données.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Structure du dataset consolidé}
+    \label{tab:master_dataset_schema}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|l|p{6.5cm}|}
+        \hline
+        \textbf{Colonnes} &
+        \textbf{Type} &
+        \textbf{Description} \\
+        \hline
+        39 caractéristiques & Float64 &
+        Variables explicatives du trafic réseau \\
+        \hline
+        \texttt{Label} & String &
+        Classe originale de l'observation \\
+        \hline
+        \texttt{feature\_group\_id} & UInt64 &
+        Identifiant calculé à partir des caractéristiques,
+        indépendamment du label \\
+        \hline
+        \texttt{source\_record} & Int64 &
+        Position de l'observation dans son fichier CSV
+        d'origine \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les colonnes techniques ne seront pas utilisées comme variables
+d'entrée des modèles. Elles sont exclusivement destinées
+à la gestion des groupes d'observations et à la traçabilité
+du pipeline de traitement.
+
+\subsection{Validation de l'intégrité des données}
+
+Une validation exhaustive des fichiers Parquet a été réalisée
+après leur génération. Elle repose sur la comparaison des
+observations nettoyées avec les données sources, le contrôle
+des types numériques, la vérification des labels et le recalcul
+des identifiants de groupes.
+
+Les résultats obtenus sont synthétisés dans le
+tableau \ref{tab:final_integrity}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Résultats de la validation finale du dataset}
+    \label{tab:final_integrity}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Indicateur de validation} &
+        \textbf{Résultat} \\
+        \hline
+        Fichiers Parquet validés & 63/63 \\
+        Observations validées & 45\,018\,241 \\
+        Caractéristiques conservées & 39/39 \\
+        Classes préservées & 34/34 \\
+        Taux de conservation des observations & 99,99777\,\% \\
+        Valeurs numériques invalides & 0 \\
+        Divergences numériques CSV--Parquet & 0 \\
+        Divergences de labels & 0 \\
+        Divergences des positions sources & 0 \\
+        Divergences des identifiants de groupes & 0 \\
+        \hline
+        \textbf{Statut global} & \textbf{Validé} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Des empreintes cryptographiques SHA-256 ont également été
+générées pour chacun des fichiers Parquet. Associées à un
+manifest décrivant la version, la structure et les
+caractéristiques du dataset, elles permettent de contrôler
+son intégrité lors des futures expérimentations.
+
+\subsection{Bilan de la préparation des données}
+
+Le pipeline mis en œuvre a permis de construire un dataset
+consolidé, nettoyé et validé, composé de plus de 45 millions
+d'observations et couvrant l'ensemble des 34 classes initiales.
+
+Au-delà du nettoyage des anomalies structurelles et numériques,
+cette phase a mis en évidence trois difficultés majeures :
+le déséquilibre des classes, la redondance de certaines
+caractéristiques et l'importante proportion d'observations
+dupliquées ou associées à des labels différents.
+
+La prise en compte de ces difficultés constitue un élément
+déterminant pour la fiabilité des futures expérimentations.
+
+Le dataset obtenu représente ainsi une base de travail
+structurée et reproductible pour l'analyse exploratoire,
+la préparation des ensembles d'apprentissage et le
+développement des modèles intelligents de détection
+d'intrusions.
+
+
+
+% ============================================================
+% PHASE 2 — EXPLORATORY DATA ANALYSIS
+% ============================================================
+
+\section{Analyse exploratoire des données}
+
+L'analyse exploratoire des données (EDA) constitue une étape
+essentielle dans la conception du système intelligent de
+détection d'intrusions AgriShield AI. Elle vise à comprendre
+les propriétés statistiques du trafic réseau, à identifier
+les caractéristiques discriminantes et à mettre en évidence
+les éventuelles limites du jeu de données CICIoT2023.
+
+\subsection{Stratégie de séparation des données}
+
+Compte tenu de la présence importante de doublons dans le
+jeu de données, une séparation aléatoire classique pourrait
+introduire une fuite de données entre les ensembles
+d'entraînement et d'évaluation.
+
+Une stratégie de séparation par groupes de caractéristiques
+identiques a donc été adoptée. Chaque groupe est affecté
+de manière déterministe à un seul ensemble à l'aide d'une
+fonction de mélange SplitMix64, initialisée avec une graine
+aléatoire égale à 42.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Répartition des données après séparation par groupes}
+    \label{tab:eda_split}
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Ensemble} &
+        \textbf{Observations} &
+        \textbf{Proportion} \\
+        \hline
+        Entraînement & 31\,504\,304 & 69,98\,\% \\
+        Validation   & 6\,722\,918  & 14,93\,\% \\
+        Test         & 6\,791\,019  & 15,09\,\% \\
+        \hline
+        \textbf{Total} & \textbf{45\,018\,241} &
+        \textbf{100\,\%} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les 34 classes sont représentées dans chacun des trois
+ensembles. Cette stratégie empêche le chevauchement des
+vecteurs originaux identiques entre les partitions.
+
+Les analyses destinées à orienter la modélisation sont
+réalisées exclusivement sur l'ensemble d'entraînement.
+
+\subsection{Stratégie d'échantillonnage}
+
+Afin de concilier la représentativité statistique et
+l'efficacité computationnelle, deux échantillons
+complémentaires ont été construits à partir de l'ensemble
+d'entraînement :
+
+\begin{itemize}
+    \item \textbf{Échantillon représentatif :}
+    300\,000 observations sélectionnées aléatoirement
+    sans remise, permettant de préserver approximativement
+    la distribution naturelle des classes.
+
+    \item \textbf{Échantillon stratifié :}
+    286\,978 observations obtenues en sélectionnant au
+    maximum 10\,000 observations par classe détaillée,
+    afin d'améliorer la représentation des attaques rares.
+\end{itemize}
+
+La distance de variation totale entre les distributions
+des labels de l'échantillon représentatif et de la
+population d'entraînement est de 0,002598, ce qui indique
+une forte proximité entre ces distributions.
+
+L'échantillonnage stratifié réduit le ratio de déséquilibre
+de 5\,754,84:1 à 11,93:1, sans génération d'observations
+artificielles.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/23_eda_samples_comparison.png}
+    \caption{Comparaison des distributions des classes dans
+    les échantillons représentatif et stratifié}
+    \label{fig:eda_samples_comparison}
+\end{figure}
+
+Les deux échantillons répondent ainsi à des objectifs
+distincts : l'analyse des distributions générales et
+l'étude comparative des comportements des différentes
+classes d'attaques.
+
+\subsection{Analyse statistique des caractéristiques}
+
+Les statistiques de tendance centrale et de dispersion
+ont été calculées sur l'ensemble de la population
+d'entraînement. Les quantiles, l'asymétrie et les
+distributions détaillées ont été estimés à partir de
+l'échantillon représentatif.
+
+Les principaux résultats sont synthétisés dans le
+tableau suivant.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Synthèse des propriétés statistiques des features}
+    \label{tab:eda_statistics}
+    \begin{tabular}{lr}
+        \hline
+        \textbf{Propriété} & \textbf{Nombre de features} \\
+        \hline
+        Caractéristiques étudiées & 39 \\
+        Forte asymétrie & 37 \\
+        Intervalle interquartile nul & 23 \\
+        Plus de 99\,\% de valeurs nulles & 8 \\
+        Variables bornées entre 0 et 1 & 22 \\
+        Variables bornées avec valeurs fractionnaires & 22 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La forte asymétrie des distributions et les différences
+d'échelle numérique justifient l'étude de transformations
+adaptées aux différents modèles de Machine Learning.
+
+Par ailleurs, les 22 caractéristiques bornées entre 0 et 1
+contiennent des valeurs intermédiaires. Leur conversion
+en variables binaires entraînerait donc une perte
+d'information.
+
+\subsection{Analyse des corrélations et des redondances}
+
+Les coefficients de Pearson et de Spearman ont été
+utilisés conjointement afin d'identifier les relations
+linéaires et monotones entre les caractéristiques
+numériques.
+
+L'analyse de 703 paires de variables a permis d'identifier
+21 paires présentant une corrélation absolue supérieure
+ou égale à 0,90 selon au moins l'une des deux méthodes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/37_spearman_correlation_matrix.png}
+    \caption{Matrice de corrélation de Spearman des
+    caractéristiques réseau}
+    \label{fig:eda_spearman}
+\end{figure}
+
+Plusieurs relations exactes ou approximatives ont été
+confirmées :
+
+\begin{equation}
+    IPv = LLC
+\end{equation}
+
+\begin{equation}
+    AVG = Tot\,size
+\end{equation}
+
+\begin{equation}
+    Variance \approx Std^2
+\end{equation}
+
+\begin{equation}
+    ARP + IPv \approx 1
+\end{equation}
+
+Cette dernière relation a été vérifiée sur l'intégralité
+de la population d'entraînement, avec une correspondance
+de 100\,\% pour une tolérance absolue de $10^{-12}$.
+
+Une forte relation monotone décroissante a également été
+observée entre \texttt{Rate} et \texttt{IAT}, avec une
+corrélation de Spearman proche de $-0,994$.
+
+Ces résultats permettent de définir des configurations
+de réduction des caractéristiques, sans procéder à leur
+suppression définitive avant l'évaluation expérimentale.
+
+\subsection{Analyse des valeurs extrêmes}
+
+Les méthodes IQR, Z-score, Modified Z-score et les
+percentiles ont été utilisées pour identifier les
+observations statistiquement extrêmes.
+
+L'analyse exhaustive a notamment révélé une valeur
+maximale de \texttt{IAT} de 78\,612,003899, alors que
+le maximum observé dans l'échantillon représentatif
+était de 0,109238.
+
+Seulement 634 observations d'entraînement présentent
+une valeur de \texttt{IAT} supérieure à 1.
+
+Les différences importantes entre les méthodes de
+détection démontrent qu'une suppression systématique
+des valeurs extrêmes serait inadaptée au contexte
+de la cybersécurité.
+
+En effet, certaines observations rares peuvent
+caractériser des comportements malveillants.
+Les valeurs extrêmes finies ont donc été conservées,
+leur origine exacte ne pouvant pas être établie à
+partir des seules caractéristiques agrégées.
+
+
+% ============================================================
+% NETWORK TRAFFIC BEHAVIOR
+% ============================================================
+
+\section{Analyse comportementale du trafic réseau}
+
+\subsection{Identification des caractéristiques discriminantes}
+
+Les distributions du trafic normal et malveillant ont
+été comparées à l'aide de la corrélation bisérielle
+de rang, une mesure non paramétrique adaptée aux
+distributions fortement asymétriques.
+
+Sur les 38 caractéristiques évaluées par cette méthode,
+15 présentent une taille d'effet considérée comme forte
+selon les seuils descriptifs retenus.
+
+Les résultats mettent notamment en évidence le
+potentiel discriminant des variables \texttt{Number},
+\texttt{IAT}, \texttt{Rate}, \texttt{HTTPS} et des
+statistiques relatives aux tailles de paquets.
+
+\subsection{Profils comportementaux des familles d'attaques}
+
+L'analyse comportementale a porté sur les sept familles
+d'attaques ainsi que sur le trafic normal.
+
+Les valeurs moyennes et les taux d'activation de
+22 caractéristiques bornées ont été calculés sur les
+31\,504\,304 observations d'entraînement.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/44_attack_family_behavior.png}
+    \caption{Profils comportementaux des différentes
+    familles d'attaques et du trafic normal}
+    \label{fig:attack_behavior_profiles}
+\end{figure}
+
+Les attaques volumétriques de type DDoS et DoS présentent
+généralement des intensités de trafic élevées, tandis que
+certaines attaques applicatives peuvent posséder un
+débit médian inférieur à celui du trafic normal.
+
+Ces observations soulignent les limites d'un détecteur
+reposant uniquement sur des seuils de débit et justifient
+l'utilisation d'une approche multivariée de Machine Learning.
+
+L'analyse des variables creuses a également montré que
+certaines caractéristiques rarement activées peuvent
+contenir une information pertinente pour les classes
+minoritaires. À titre d'exemple, la caractéristique
+\texttt{SSH} présente un taux d'activation de 32,55\,\%
+pour la classe \texttt{DICTIONARYBRUTEFORCE}, contre
+2,37\,\% pour le trafic normal.
+
+La suppression systématique des variables creuses
+n'est donc pas retenue à ce stade.
+
+
+% ============================================================
+% SCIENTIFIC LIMITATIONS
+% ============================================================
+
+\section{Analyse critique du jeu de données}
+
+\subsection{Biais lié à l'agrégation des paquets}
+
+L'analyse exploratoire a mis en évidence une dépendance
+importante entre la variable \texttt{Number} et les
+catégories d'attaques.
+
+La méthodologie de construction de CICIoT2023 repose
+sur des fenêtres d'agrégation dont la taille varie selon
+les catégories de trafic.\footnote{Article original :
+CICIoT2023: A Real-Time Dataset and Benchmark for
+Large-Scale Attacks in IoT Environment, Sensors, 2023.
+DOI : 10.3390/s23135941.}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/40_number_aggregation_analysis.png}
+    \caption{Distribution de la variable Number selon
+    les familles de trafic}
+    \label{fig:number_aggregation_bias}
+\end{figure}
+
+Les résultats montrent que plus de 99\,\% des observations
+des familles DDoS, DoS et Mirai possèdent une valeur
+de \texttt{Number} égale à 100, contrairement au trafic
+normal et aux autres familles, pour lesquelles cette
+variable ne dépasse pas 10.
+
+Cette particularité introduit un risque de
+\textit{shortcut learning}, dans lequel le modèle apprend
+une propriété liée à la construction du jeu de données
+plutôt qu'une signature intrinsèque du trafic malveillant.
+
+Des expérimentations avec et sans cette variable seront
+donc réalisées. Toutefois, sa suppression ne garantit pas
+l'élimination complète du biais, puisque d'autres
+caractéristiques peuvent également être influencées par
+la taille des fenêtres d'agrégation.
+
+\subsection{Ambiguïté des labels et séparabilité des classes}
+
+Une analyse exhaustive des 31\,504\,304 observations
+d'entraînement a permis d'identifier 14\,266\,805 vecteurs
+de caractéristiques distincts.
+
+Certains vecteurs identiques sont associés à plusieurs
+labels, ce qui introduit une ambiguïté de classification.
+
+Afin de quantifier cette limitation, une précision
+maximale empirique, appelée \textit{Empirical Oracle
+Accuracy}, a été calculée :
+
+\begin{equation}
+    A_{\mathrm{oracle}} =
+    \frac{1}{N}
+    \sum_{g=1}^{G}
+    \max_{c} \left(n_{g,c}\right)
+\end{equation}
+
+où $N$ représente le nombre total d'observations,
+$G$ le nombre de groupes de caractéristiques identiques,
+et $n_{g,c}$ le nombre d'observations de classe $c$
+appartenant au groupe $g$.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ambiguïté et limites empiriques de classification}
+    \label{tab:classification_limits}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Indicateur} &
+        \textbf{2 classes} &
+        \textbf{8 classes} &
+        \textbf{34 classes} \\
+        \hline
+        Groupes ambigus
+        & 595 & 315\,036 & 370\,425 \\
+
+        Observations concernées
+        & 20\,018 & 9\,279\,887 & 9\,629\,546 \\
+
+        Proportion concernée
+        & 0,0635\,\% & 29,4559\,\% & 30,5658\,\% \\
+
+        Erreur minimale
+        & 0,0063\,\% & 7,1233\,\% & 10,1187\,\% \\
+
+        Oracle Accuracy
+        & 99,9937\,\% & 92,8767\,\% & 89,8813\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/49_empirical_classification_limits.png}
+    \caption{Taux d'erreur minimal empirique selon le
+    niveau de classification}
+    \label{fig:empirical_classification_limits}
+\end{figure}
+
+La principale source d'ambiguïté concerne les familles
+DDoS et DoS, qui partagent 314\,224 groupes de
+caractéristiques identiques.
+
+Ces résultats montrent que la difficulté de classification
+augmente avec la granularité des labels.
+
+Les limites calculées concernent uniquement la population
+d'entraînement analysée et les 39 caractéristiques
+originales. Elles ne constituent ni des performances
+mesurées sur le jeu de test, ni des garanties de
+généralisation sur de nouvelles données.
+
+
+% ============================================================
+% TRANSITION TO DATA PREPARATION
+% ============================================================
+
+\section{Orientations pour la préparation des données}
+
+\subsection{Configurations expérimentales des caractéristiques}
+
+À partir des redondances identifiées et du risque
+de biais associé à la variable \texttt{Number}, six
+configurations expérimentales ont été définies.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Configurations candidates de sélection des features}
+    \label{tab:feature_set_candidates}
+    \small
+    \begin{tabular}{lp{8cm}c}
+        \hline
+        \textbf{Configuration} &
+        \textbf{Variables exclues} &
+        \textbf{Features} \\
+        \hline
+        FS39   & Aucune & 39 \\
+        FS36   & LLC, Tot size, Variance & 36 \\
+        FS38   & Number & 38 \\
+        FS35   & LLC, Tot size, Variance, Number & 35 \\
+        FS35-R & LLC, ARP, Tot size, Variance & 35 \\
+        FS34   & LLC, ARP, Tot size, Variance, Number & 34 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ces configurations permettront d'étudier l'influence
+de la réduction dimensionnelle et du retrait de la
+variable \texttt{Number} sur les performances des modèles.
+
+Une vérification du chevauchement des vecteurs entre
+les ensembles sera nécessaire après la réduction des
+caractéristiques et les conversions numériques.
+
+\subsection{Stratégie de prétraitement et d'évaluation}
+
+Les résultats de l'analyse exploratoire conduisent aux
+orientations méthodologiques suivantes :
+
+\begin{itemize}
+    \item conservation du jeu de données principal et
+    des valeurs extrêmes finies ;
+
+    \item application de transformations numériques
+    adaptées à chaque famille de modèles ;
+
+    \item expérimentation de stratégies de pondération
+    des classes et de déduplication de l'entraînement ;
+
+    \item apprentissage des paramètres de prétraitement
+    exclusivement sur les données d'entraînement ;
+
+    \item utilisation de l'ensemble de validation pour
+    la sélection des modèles et de l'ensemble de test
+    pour leur évaluation finale.
+\end{itemize}
+
+Compte tenu du déséquilibre important des classes,
+l'accuracy seule ne constitue pas un indicateur suffisant.
+
+En effet, un classificateur prédisant systématiquement
+la classe majoritaire obtiendrait une accuracy de
+97,66\,\% sur la population d'entraînement binaire.
+
+Le Macro F1-score est donc retenu comme métrique
+principale de comparaison, complété par la Balanced
+Accuracy, les métriques par classe, le taux de faux
+positifs et les matrices de confusion.
+
+\subsection{Bilan de l'analyse exploratoire}
+
+L'analyse exploratoire a permis de caractériser les
+propriétés statistiques et comportementales du trafic,
+d'identifier les redondances entre les caractéristiques
+et de mettre en évidence les principales limites
+scientifiques du jeu de données.
+
+Cette démarche fournit une base méthodologique pour
+la préparation des données et le développement des
+modèles intelligents de détection d'intrusions.
+
+Cependant, les performances obtenues ultérieurement
+sur CICIoT2023 ne pourront pas être directement
+assimilées à des performances sur un réseau agricole
+réel. Une validation sur des données spécifiques à
+ce domaine resterait nécessaire.
+
+
+
+
+
+
+
+
+\end{document}

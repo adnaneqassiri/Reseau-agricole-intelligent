@@ -1,0 +1,322 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 3,
+    "step": "3.8",
+    "step_name": "Class Imbalance Handling",
+    "dataset_version": "1.0",
+    "source_partition": "Train",
+    "training_strategies": [
+        "FULL",
+        "DEDUP",
+        "FULL_CAP",
+        "DEDUP_CAP"
+    ],
+    "weighting_strategies": [
+        "UNIFORM",
+        "BALANCED",
+        "SQRT_BALANCED"
+    ],
+    "sampling_seed": 44,
+    "class_caps": {
+        "Binary": 250000,
+        "Family": 100000,
+        "Fine-grained": 50000
+    },
+    "sampling_method": "Stratified random undersampling without replacement",
+    "training_counts": {
+        "FULL": {
+            "Binary": 31504304,
+            "Family": 31504304,
+            "Fine-grained": 31504304
+        },
+        "DEDUP": {
+            "Binary": 14267400,
+            "Family": 14582074,
+            "Fine-grained": 14702217
+        },
+        "FULL_CAP": {
+            "Binary": 500000,
+            "Family": 625472,
+            "Fine-grained": 1260462
+        },
+        "DEDUP_CAP": {
+            "Binary": 500000,
+            "Family": 625388,
+            "Fine-grained": 1260121
+        }
+    },
+    "training_class_counts": {
+        "FULL": {
+            "Binary": [
+                736555,
+                30767749
+            ],
+            "Family": [
+                736555,
+                22767346,
+                5418028,
+                1765718,
+                462598,
+                328587,
+                16705,
+                8767
+            ],
+            "Fine-grained": [
+                2166,
+                736555,
+                3888,
+                3709,
+                190797,
+                19476,
+                4822552,
+                302842,
+                2743275,
+                2719860,
+                15705,
+                2412312,
+                2709696,
+                3014207,
+                3624063,
+                192561,
+                8767,
+                120429,
+                48303,
+                1355372,
+                1792482,
+                2221871,
+                664664,
+                503766,
+                597288,
+                208158,
+                90273,
+                65728,
+                1506,
+                55122,
+                3506,
+                838,
+                249969,
+                2598
+            ]
+        },
+        "DEDUP": {
+            "Binary": [
+                733525,
+                13533875
+            ],
+            "Family": [
+                733525,
+                8484188,
+                2924125,
+                1651994,
+                457793,
+                305061,
+                16623,
+                8765
+            ],
+            "Fine-grained": [
+                2164,
+                733525,
+                3826,
+                3698,
+                189931,
+                19476,
+                1334541,
+                301447,
+                1148920,
+                879301,
+                15705,
+                820236,
+                1234452,
+                1092400,
+                1375050,
+                191550,
+                8765,
+                116972,
+                48039,
+                796415,
+                783551,
+                1296139,
+                628535,
+                486020,
+                537439,
+                188388,
+                89561,
+                64679,
+                1506,
+                53853,
+                3506,
+                838,
+                249191,
+                2598
+            ]
+        },
+        "FULL_CAP": {
+            "Binary": [
+                250000,
+                250000
+            ],
+            "Family": [
+                100000,
+                100000,
+                100000,
+                100000,
+                100000,
+                100000,
+                16705,
+                8767
+            ],
+            "Fine-grained": [
+                2166,
+                50000,
+                3888,
+                3709,
+                50000,
+                19476,
+                50000,
+                50000,
+                50000,
+                50000,
+                15705,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                8767,
+                50000,
+                48303,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                1506,
+                50000,
+                3506,
+                838,
+                50000,
+                2598
+            ]
+        },
+        "DEDUP_CAP": {
+            "Binary": [
+                250000,
+                250000
+            ],
+            "Family": [
+                100000,
+                100000,
+                100000,
+                100000,
+                100000,
+                100000,
+                16623,
+                8765
+            ],
+            "Fine-grained": [
+                2164,
+                50000,
+                3826,
+                3698,
+                50000,
+                19476,
+                50000,
+                50000,
+                50000,
+                50000,
+                15705,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                8765,
+                50000,
+                48039,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                50000,
+                1506,
+                50000,
+                3506,
+                838,
+                50000,
+                2598
+            ]
+        }
+    },
+    "sampling_artifacts": [
+        {
+            "strategy": "FULL_CAP",
+            "classification_task": "Binary",
+            "records": 500000,
+            "file": "data\\preprocess\\prepared\\sampling\\train_full_cap_binary.parquet",
+            "size_bytes": 2832316,
+            "sha256": "8b277dfec54cdca1312a3a4ed613ea241539a57df833ab24a3611a2b4c4a943c"
+        },
+        {
+            "strategy": "FULL_CAP",
+            "classification_task": "Family",
+            "records": 625472,
+            "file": "data\\preprocess\\prepared\\sampling\\train_full_cap_family.parquet",
+            "size_bytes": 3641774,
+            "sha256": "0a9e9e21e4a5e8d56e6e8c8888dd44dc06b875efdd5c9936a23a9a868f29f2bf"
+        },
+        {
+            "strategy": "FULL_CAP",
+            "classification_task": "Fine-grained",
+            "records": 1260462,
+            "file": "data\\preprocess\\prepared\\sampling\\train_full_cap_fine_grained.parquet",
+            "size_bytes": 7638527,
+            "sha256": "a4c4bbd6662bdf7c1f74b06e4e5cd02d42dcc7929e17053133e21e041f562c86"
+        },
+        {
+            "strategy": "DEDUP_CAP",
+            "classification_task": "Binary",
+            "records": 500000,
+            "file": "data\\preprocess\\prepared\\sampling\\train_dedup_cap_binary.parquet",
+            "size_bytes": 2841535,
+            "sha256": "836781b17500cfd66f5ed3e26f6e5811d996e248b31a1db0dece8f492fd581bb"
+        },
+        {
+            "strategy": "DEDUP_CAP",
+            "classification_task": "Family",
+            "records": 625388,
+            "file": "data\\preprocess\\prepared\\sampling\\train_dedup_cap_family.parquet",
+            "size_bytes": 3640612,
+            "sha256": "d6e00c75966df721684517a2202bbd793fe97405bfc6f10294bdc85e0324c1b6"
+        },
+        {
+            "strategy": "DEDUP_CAP",
+            "classification_task": "Fine-grained",
+            "records": 1260121,
+            "file": "data\\preprocess\\prepared\\sampling\\train_dedup_cap_fine_grained.parquet",
+            "size_bytes": 7636261,
+            "sha256": "44b186473e2d650c275263fc3f7173b53fcbf894e357bee3a6f3ca829738fcf7"
+        }
+    ],
+    "class_weights_file": "models\\preprocessors\\class_weights.json",
+    "class_weights_sha256": "f07be44cab9c0ced596e6d951c2e6124c2912cbb8aa822336fac005dad35fa37",
+    "duplicate_manifest_sha256": "aa19db37b6985dc9d7752a206de0dcbd7b4bb122c2ecf36ab306683221756386",
+    "final_split_manifest_sha256": "e543a26eda5555b4f1a392562352d2252adca3a7cfabf0af79746209e8d901d7",
+    "validation_records": 6642520,
+    "test_records": 6701751,
+    "synthetic_observations_generated": 0,
+    "evaluation_partitions_modified": false,
+    "master_dataset_modified": false,
+    "final_training_strategy": null,
+    "full_sampling_time_seconds": 12.127565799979493,
+    "dedup_sampling_time_seconds": 1.4469117000116967,
+    "completed_at": "2026-12-04T02:07:59.906645+00:00",
+    "status": "validated"
+}
