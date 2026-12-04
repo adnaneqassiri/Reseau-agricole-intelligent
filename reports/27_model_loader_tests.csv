@@ -1,0 +1,13 @@
+strategy,classification_task,tested_records,feature_count,sample_weights_valid,status
+FULL,Binary,100000,34,True,Passed
+FULL,Family,100000,34,True,Passed
+FULL,Fine-grained,100000,34,True,Passed
+DEDUP,Binary,88216,34,True,Passed
+DEDUP,Family,90043,34,True,Passed
+DEDUP,Fine-grained,90714,34,True,Passed
+FULL_CAP,Binary,1631,34,True,Passed
+FULL_CAP,Family,1949,34,True,Passed
+FULL_CAP,Fine-grained,4044,34,True,Passed
+DEDUP_CAP,Binary,2435,34,True,Passed
+DEDUP_CAP,Family,2642,34,True,Passed
+DEDUP_CAP,Fine-grained,5999,34,True,Passed

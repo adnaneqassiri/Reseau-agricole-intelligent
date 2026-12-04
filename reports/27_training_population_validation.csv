@@ -1,0 +1,13 @@
+strategy,classification_task,expected_records,observed_records,represented_classes,status
+FULL,Binary,31504304,31504304,2,Passed
+DEDUP,Binary,14267400,14267400,2,Passed
+FULL_CAP,Binary,500000,500000,2,Passed
+DEDUP_CAP,Binary,500000,500000,2,Passed
+FULL,Family,31504304,31504304,8,Passed
+DEDUP,Family,14582074,14582074,8,Passed
+FULL_CAP,Family,625472,625472,8,Passed
+DEDUP_CAP,Family,625388,625388,8,Passed
+FULL,Fine-grained,31504304,31504304,34,Passed
+DEDUP,Fine-grained,14702217,14702217,34,Passed
+FULL_CAP,Fine-grained,1260462,1260462,34,Passed
+DEDUP_CAP,Fine-grained,1260121,1260121,34,Passed
