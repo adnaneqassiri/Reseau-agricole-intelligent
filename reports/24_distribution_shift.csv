@@ -1,0 +1,4 @@
+split,proposed_tvd,represented_classes
+Train,0.0,34
+Validation,0.005946036585044034,34
+Test,0.006289714002423629,34
