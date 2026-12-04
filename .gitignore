@@ -39,5 +39,5 @@ Thumbs.db
 
 
 # LaTeX report
-docs/rapport/*
-!docs/rapport/main.pdf
+rapport/*
+!rapport/rapport_reseau_ai.pdf
