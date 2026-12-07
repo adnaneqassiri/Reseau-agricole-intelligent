@@ -1,0 +1,24 @@
+{
+    "fitting_partition": "Train",
+    "selection_partition": "Validation",
+    "final_evaluation_partition": "Test",
+    "primary_metric": "Macro F1-score",
+    "evaluation_strategy": "FULL",
+    "evaluation_weighting": "UNIFORM",
+    "evaluation_batch_size": 100000,
+    "random_state": 42,
+    "metrics": [
+        "accuracy",
+        "balanced_accuracy",
+        "macro_precision",
+        "macro_recall",
+        "macro_f1",
+        "weighted_f1",
+        "false_positive_rate",
+        "false_negative_rate",
+        "roc_auc",
+        "average_precision"
+    ],
+    "probability_metrics_scope": "Binary",
+    "zero_division_policy": 0
+}

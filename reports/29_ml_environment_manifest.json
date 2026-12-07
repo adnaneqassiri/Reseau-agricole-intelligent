@@ -46,7 +46,7 @@
     "hardware": {
         "logical_cpu_cores": 16,
         "total_ram_gib": 15.710807800292969,
-        "available_ram_gib": 1.1377220153808594
+        "available_ram_gib": 5.814933776855469
     },
     "validated_artifact_references": 278,
     "phase3_manifest_sha256": "8ae7c3f2d484a8cad3d1e9437e66227fa5d102664a6ff140eefd5b1165ed10f1",
@@ -55,6 +55,6 @@
     "training_smoke_test": "passed",
     "test_partition_accessed": false,
     "models_trained": 0,
-    "completed_at": "2026-12-07T16:26:54.502042+00:00",
+    "completed_at": "2026-12-07T16:45:04.545849+00:00",
     "status": "validated"
 }
