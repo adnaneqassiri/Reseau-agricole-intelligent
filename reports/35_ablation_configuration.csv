@@ -1,0 +1,7 @@
+feature_set,input_features,number_included,excluded_features
+FS39,39,True,
+FS38,38,False,Number
+FS36,36,True,"LLC, Tot size, Variance"
+FS35,35,False,"LLC, Tot size, Number, Variance"
+FS35-R,35,True,"ARP, LLC, Tot size, Variance"
+FS34,34,False,"ARP, LLC, Tot size, Number, Variance"

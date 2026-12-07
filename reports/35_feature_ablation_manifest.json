@@ -1,0 +1,310 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 4,
+    "step": "4.7",
+    "step_name": "Feature Ablation Study",
+    "dataset_version": "1.0",
+    "algorithm": "RandomForest",
+    "feature_sets": [
+        "FS39",
+        "FS38",
+        "FS36",
+        "FS35",
+        "FS35-R",
+        "FS34"
+    ],
+    "pipeline": "RAW32",
+    "training_strategy": "DEDUP_CAP",
+    "weighting": "UNIFORM",
+    "parameters": {
+        "n_estimators": 100,
+        "criterion": "gini",
+        "max_depth": 20,
+        "min_samples_split": 10,
+        "min_samples_leaf": 5,
+        "max_leaf_nodes": 4096,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "max_samples": 0.5,
+        "n_jobs": 4,
+        "warm_start": true,
+        "random_state": 42
+    },
+    "complete_model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": 4096,
+        "max_samples": 0.5,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": true
+    },
+    "total_configurations": 18,
+    "reused_baseline_models": 3,
+    "new_models": 15,
+    "new_trees_trained": 1500,
+    "paired_comparisons": 18,
+    "number_feature_comparisons": 9,
+    "primary_metric": "Macro F1-score",
+    "evaluation_split": "Validation",
+    "validation_records": 6642520,
+    "candidate_selections": [
+        {
+            "task": "Binary",
+            "selection_type": "BEST_OVERALL",
+            "feature_set": "FS36",
+            "number_included": true,
+            "input_features": 36,
+            "macro_f1": 0.8764470698160725,
+            "accuracy": 0.9850945123236362,
+            "false_positive_rate": 0.0008132199060985139,
+            "false_negative_rate": 0.015247518126492937,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs36.joblib",
+            "model_sha256": "ae20e35847752d8ca83ff8ab4ada5bb6b4e61141e8126fa4d2678e0fc97e4238"
+        },
+        {
+            "task": "Binary",
+            "selection_type": "BEST_WITHOUT_NUMBER",
+            "feature_set": "FS38",
+            "number_included": false,
+            "input_features": 38,
+            "macro_f1": 0.8761248630084002,
+            "accuracy": 0.9850463378356407,
+            "false_positive_rate": 0.0009847584800411692,
+            "false_negative_rate": 0.015292698470853513,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs38.joblib",
+            "model_sha256": "a918cc7f664dd9c156b93c54692ea91d8133205d663ea85db602f81a992b604a"
+        },
+        {
+            "task": "Family",
+            "selection_type": "BEST_OVERALL",
+            "feature_set": "FS38",
+            "number_included": false,
+            "input_features": 38,
+            "macro_f1": 0.6981732945571089,
+            "accuracy": 0.798214231948116,
+            "false_positive_rate": 0.17564914643676263,
+            "false_negative_rate": 0.00354827612314404,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+            "model_sha256": "95889ae6e6ba6604555eecdd55f273365a31e2ac08abfb57f1db3941a47252ef"
+        },
+        {
+            "task": "Family",
+            "selection_type": "BEST_WITHOUT_NUMBER",
+            "feature_set": "FS38",
+            "number_included": false,
+            "input_features": 38,
+            "macro_f1": 0.6981732945571089,
+            "accuracy": 0.798214231948116,
+            "false_positive_rate": 0.17564914643676263,
+            "false_negative_rate": 0.00354827612314404,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+            "model_sha256": "95889ae6e6ba6604555eecdd55f273365a31e2ac08abfb57f1db3941a47252ef"
+        },
+        {
+            "task": "Fine-grained",
+            "selection_type": "BEST_OVERALL",
+            "feature_set": "FS36",
+            "number_included": true,
+            "input_features": 36,
+            "macro_f1": 0.5934867399391894,
+            "accuracy": 0.7676863599959052,
+            "false_positive_rate": 0.25111341241049817,
+            "false_negative_rate": 0.002755384209485066,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs36.joblib",
+            "model_sha256": "65095b12b3897d183849518c9730d1c1c78abf67ff5d1a9b4e6434e545a26745"
+        },
+        {
+            "task": "Fine-grained",
+            "selection_type": "BEST_WITHOUT_NUMBER",
+            "feature_set": "FS38",
+            "number_included": false,
+            "input_features": 38,
+            "macro_f1": 0.5929416160185341,
+            "accuracy": 0.7685304673527517,
+            "false_positive_rate": 0.25241583491635905,
+            "false_negative_rate": 0.0028130546831739915,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs38.joblib",
+            "model_sha256": "b6ecbd211d5a11cfe2f1781f91c2d4720cb54f6cacd6c5211eefc51e2983fee3"
+        }
+    ],
+    "model_results": [
+        {
+            "experiment_id": "RF_BINARY_FS39_RAW32_DEDUP_CAP_UNIFORM_T100",
+            "task": "Binary",
+            "feature_set": "FS39",
+            "macro_f1": 0.8762329846337295,
+            "model_file": "models/machine_learning/random_forest/rf_binary.joblib",
+            "model_sha256": "3da5ec6f49123710f63c240f713a6c84d5c2d96f9db6cbee4841c1100a770045"
+        },
+        {
+            "experiment_id": "RF_FAMILY_FS39_RAW32_DEDUP_CAP_UNIFORM_T100",
+            "task": "Family",
+            "feature_set": "FS39",
+            "macro_f1": 0.6960092283652217,
+            "model_file": "models/machine_learning/random_forest/rf_family.joblib",
+            "model_sha256": "705afed19f5baf2744adf81446e6d2c788305429c2ec2ad2914a1419f76ab9ff"
+        },
+        {
+            "experiment_id": "RF_FINE_GRAINED_FS39_RAW32_DEDUP_CAP_UNIFORM_T100",
+            "task": "Fine-grained",
+            "feature_set": "FS39",
+            "macro_f1": 0.5927176282963688,
+            "model_file": "models/machine_learning/random_forest/rf_fine_grained.joblib",
+            "model_sha256": "d76d01c6ef73af7c07bed534230446708f2eb23fff1a99c9d9cf5a613ad53a6d"
+        },
+        {
+            "experiment_id": "ABL_RF_BINARY_FS38_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "feature_set": "FS38",
+            "macro_f1": 0.8761248630084002,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs38.joblib",
+            "model_sha256": "a918cc7f664dd9c156b93c54692ea91d8133205d663ea85db602f81a992b604a"
+        },
+        {
+            "experiment_id": "ABL_RF_BINARY_FS36_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "feature_set": "FS36",
+            "macro_f1": 0.8764470698160725,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs36.joblib",
+            "model_sha256": "ae20e35847752d8ca83ff8ab4ada5bb6b4e61141e8126fa4d2678e0fc97e4238"
+        },
+        {
+            "experiment_id": "ABL_RF_BINARY_FS35_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "feature_set": "FS35",
+            "macro_f1": 0.8739140133469918,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs35.joblib",
+            "model_sha256": "05795250c6f517a111552f1280978fa8a669908570d06548cfef13b381fa9709"
+        },
+        {
+            "experiment_id": "ABL_RF_BINARY_FS35-R_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "feature_set": "FS35-R",
+            "macro_f1": 0.8748044347563311,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs35-r.joblib",
+            "model_sha256": "bccb1caa544bfeae09d8a739cdc53212ae58b783521271527a5d8983828214b3"
+        },
+        {
+            "experiment_id": "ABL_RF_BINARY_FS34_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "feature_set": "FS34",
+            "macro_f1": 0.8752672862319888,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs34.joblib",
+            "model_sha256": "12b2f7879e62fedce16b9de641fa8a180f56b8fbe960197c490fbb657bf97546"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "feature_set": "FS38",
+            "macro_f1": 0.6981732945571089,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+            "model_sha256": "95889ae6e6ba6604555eecdd55f273365a31e2ac08abfb57f1db3941a47252ef"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS36_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "feature_set": "FS36",
+            "macro_f1": 0.6962700139822546,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs36.joblib",
+            "model_sha256": "24a5759b6b92982d7d2b50cb0982693dfeb75631d44aec800a5b0cbb579becb0"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS35_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "feature_set": "FS35",
+            "macro_f1": 0.6941772334279288,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs35.joblib",
+            "model_sha256": "d0c0396760852e68ab90adea242400eb3bdc1268f2ed56eb6d0f4c02030ec579"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS35-R_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "feature_set": "FS35-R",
+            "macro_f1": 0.6946231141555553,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs35-r.joblib",
+            "model_sha256": "903ef869312e29d5d049fbb2f20206e3b1d49ea4f18c6146f3464da843e3453f"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS34_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "feature_set": "FS34",
+            "macro_f1": 0.6947054151659137,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs34.joblib",
+            "model_sha256": "b14a447bdd352a6c484ba3bfba24e8666352d90abb342fd0cf223f96c63f0d50"
+        },
+        {
+            "experiment_id": "ABL_RF_FINE_GRAINED_FS38_RAW32_DEDUP_CAP",
+            "task": "Fine-grained",
+            "feature_set": "FS38",
+            "macro_f1": 0.5929416160185341,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs38.joblib",
+            "model_sha256": "b6ecbd211d5a11cfe2f1781f91c2d4720cb54f6cacd6c5211eefc51e2983fee3"
+        },
+        {
+            "experiment_id": "ABL_RF_FINE_GRAINED_FS36_RAW32_DEDUP_CAP",
+            "task": "Fine-grained",
+            "feature_set": "FS36",
+            "macro_f1": 0.5934867399391894,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs36.joblib",
+            "model_sha256": "65095b12b3897d183849518c9730d1c1c78abf67ff5d1a9b4e6434e545a26745"
+        },
+        {
+            "experiment_id": "ABL_RF_FINE_GRAINED_FS35_RAW32_DEDUP_CAP",
+            "task": "Fine-grained",
+            "feature_set": "FS35",
+            "macro_f1": 0.5916544863654519,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs35.joblib",
+            "model_sha256": "4c319f4f1585516418420e56d26e734ea649a3b4b427a8f5dde2265365e2cc92"
+        },
+        {
+            "experiment_id": "ABL_RF_FINE_GRAINED_FS35-R_RAW32_DEDUP_CAP",
+            "task": "Fine-grained",
+            "feature_set": "FS35-R",
+            "macro_f1": 0.5919419092509047,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs35-r.joblib",
+            "model_sha256": "8775cc35667c389bd0580b2a9dd5b053a8e0a38a049172fc0db6160e324fd528"
+        },
+        {
+            "experiment_id": "ABL_RF_FINE_GRAINED_FS34_RAW32_DEDUP_CAP",
+            "task": "Fine-grained",
+            "feature_set": "FS34",
+            "macro_f1": 0.5905884643204917,
+            "model_file": "models/machine_learning/feature_ablation/rf_fine_grained_fs34.joblib",
+            "model_sha256": "269b682e0d1b915650991eeae19568034fe8cb75abe1ec579d0c82482f910c38"
+        }
+    ],
+    "final_feature_selection": null,
+    "reference_manifest_sha256": "9852a634cc3f285a48acd591ac3ef9901385417a9c4c704330f8a2afb0653c2b",
+    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
+    "checkpoint_directory": "reports/ml_experiments/feature_ablation",
+    "checkpoints_validated": 15,
+    "reports": {
+        "35_ablation_configuration.csv": "9a7561578064a5e51a6f840f536906cf7a6ae1c2cd81dce885ec1daee0fc0070",
+        "35_ablation_experiment_results.csv": "9b0f5e7625ef3c4a688ffdc90eb06df5cfaa8c8a2dbc4887a5721b1d315d1528",
+        "35_ablation_per_class_metrics.csv": "cc64a825ba80a3ecd036b77e38042218361b7b0b128b347e8f816fa909ef0004",
+        "35_ablation_confusion_matrices.csv": "67c63e8137e68e026d5be2615d0355c6a5f06fd063b6b22d414f9b4824b0d69f",
+        "35_ablation_training_history.csv": "04b5b6123532d5604b3fd4c4adf8fa3c9baf6a81d8cbf9a2a9bcb9475e068539",
+        "35_ablation_paired_comparison.csv": "f739a6946ba9e4ff355969aa17c9d38ee842c9b5cfc83987ffd40fe162465394",
+        "35_ablation_number_analysis.csv": "3ccb7f4595411e63b7569b0893b25ec8765acdbbfdfdb8dd469c4107a5095854",
+        "35_ablation_candidate_selection.csv": "27dcf66285bcad35e4dde5923a5edc96ce7355eb156f376879a085c6d0942f73"
+    },
+    "test_observations_loaded": 0,
+    "evaluation_resampled": false,
+    "external_generalization_established": false,
+    "aggregation_bias_eliminated": false,
+    "completed_at": "2026-12-07T21:14:36.590531+00:00",
+    "status": "validated"
+}
