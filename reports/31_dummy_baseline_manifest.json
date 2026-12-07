@@ -1,0 +1,63 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 4,
+    "step": "4.3",
+    "step_name": "Dummy Classifier Baseline",
+    "dataset_version": "1.0",
+    "model": "DummyClassifier",
+    "strategies": [
+        "most_frequent",
+        "prior",
+        "stratified",
+        "uniform"
+    ],
+    "training_populations": [
+        "FULL",
+        "DEDUP_CAP"
+    ],
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "experiments": 24,
+    "fitting_method": "Class-count weighted representative observations",
+    "predictive_features_used": false,
+    "random_state": 42,
+    "evaluation_batch_size": 100000,
+    "evaluation_split": "Validation",
+    "validation_records": 6642520,
+    "primary_metric": "Macro F1-score",
+    "best_baselines": [
+        {
+            "task": "Binary",
+            "experiment_id": "DUMMY_FULL_BINARY_STRATIFIED",
+            "macro_f1": 0.49986427385304105,
+            "accuracy": 0.9540303981019251
+        },
+        {
+            "task": "Family",
+            "experiment_id": "DUMMY_FULL_FAMILY_STRATIFIED",
+            "macro_f1": 0.12522260780186803,
+            "accuracy": 0.5569258353757309
+        },
+        {
+            "task": "Fine-grained",
+            "experiment_id": "DUMMY_FULL_FINE_GRAINED_STRATIFIED",
+            "macro_f1": 0.029368704292535033,
+            "accuracy": 0.08579048312989648
+        }
+    ],
+    "test_observations_loaded": 0,
+    "evaluation_resampled": false,
+    "total_processing_time_seconds": 20.479651399999966,
+    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
+    "reports": {
+        "31_dummy_experiment_results.csv": "d13d727f2e12e2a1b2cb9b71e436654ace9caa02c2ed09265ce7fbedd3a33c48",
+        "31_dummy_per_class_metrics.csv": "7b744a9f1e69a82e360d3da4fc9b378cc65f858fd0a7757675eedb978bebb696",
+        "31_dummy_confusion_matrices.csv": "12d1c3f4dd9eb5c7cff7f7543f9c8695dcd69a5cec1e39e891881f9ece1647ab",
+        "31_best_dummy_baselines.csv": "ceebe3cee8df97224c734933290118c31d4808130cb85c88905d41f7cf7fac18"
+    },
+    "completed_at": "2026-12-07T16:54:13.088633+00:00",
+    "status": "validated"
+}
