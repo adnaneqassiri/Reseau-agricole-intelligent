@@ -1,0 +1,13 @@
+Component,Value
+Python,3.11.9
+Python executable,g:\Project\Credit-risk\.venv\Scripts\python.exe
+Operating system,Windows-10-10.0.26300-SP0
+Processor,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+Logical CPU cores,16
+NumPy,2.4.6
+Pandas,3.1.1
+PyArrow,26.0.1
+Scikit-learn,1.9.1
+Joblib,1.6.0
+Seaborn,0.13.2
+Available disk (GiB),33.03
