@@ -1,0 +1,96 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 4,
+    "step": "4.6",
+    "step_name": "Random Forest",
+    "dataset_version": "1.0",
+    "configuration": {
+        "feature_set": "FS39",
+        "pipeline": "RAW32",
+        "training_strategy": "DEDUP_CAP",
+        "weighting": "UNIFORM",
+        "tree_batch_size": 10,
+        "parameters": {
+            "n_estimators": 100,
+            "criterion": "gini",
+            "max_depth": 20,
+            "min_samples_split": 10,
+            "min_samples_leaf": 5,
+            "max_leaf_nodes": 4096,
+            "max_features": "sqrt",
+            "bootstrap": true,
+            "max_samples": 0.5,
+            "n_jobs": 4,
+            "warm_start": true,
+            "random_state": 42
+        }
+    },
+    "models_trained": 3,
+    "trees_per_model": 100,
+    "total_trees_trained": 300,
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "evaluation_split": "Validation",
+    "evaluation_records": 6642520,
+    "primary_metric": "Macro F1-score",
+    "progress_monitoring": {
+        "training_data_loading": "Observation-based tqdm",
+        "model_fitting": "Tree-based warm-start progression",
+        "validation": "Observation-based tqdm",
+        "tree_batch_size": 10
+    },
+    "feature_importance_method": "Mean decrease in impurity",
+    "model_results": [
+        {
+            "task": "Binary",
+            "accuracy": 0.9850612418178643,
+            "macro_f1": 0.8762329846337295,
+            "n_estimators": 100,
+            "total_node_count": 258876,
+            "training_time_seconds": 18.034428600000865,
+            "model_file": "models/machine_learning/random_forest/rf_binary.joblib",
+            "model_sha256": "3da5ec6f49123710f63c240f713a6c84d5c2d96f9db6cbee4841c1100a770045"
+        },
+        {
+            "task": "Family",
+            "accuracy": 0.7971555975744146,
+            "macro_f1": 0.6960092283652217,
+            "n_estimators": 100,
+            "total_node_count": 819100,
+            "training_time_seconds": 28.043898300000365,
+            "model_file": "models/machine_learning/random_forest/rf_family.joblib",
+            "model_sha256": "705afed19f5baf2744adf81446e6d2c788305429c2ec2ad2914a1419f76ab9ff"
+        },
+        {
+            "task": "Fine-grained",
+            "accuracy": 0.7676145498997369,
+            "macro_f1": 0.5927176282963688,
+            "n_estimators": 100,
+            "total_node_count": 819100,
+            "training_time_seconds": 67.6779321999993,
+            "model_file": "models/machine_learning/random_forest/rf_fine_grained.joblib",
+            "model_sha256": "d76d01c6ef73af7c07bed534230446708f2eb23fff1a99c9d9cf5a613ad53a6d"
+        }
+    ],
+    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
+    "dt_manifest_sha256": "98460b2e63051c340a7da3b6a88e1e0b5041ec4f6c5b54564056fbd88e982d1a",
+    "reports": {
+        "34_rf_experiment_results.csv": "20f2c33fea3064b4fa1f99ba34324f450ca88dafab1b18319202dd6e1795e0f5",
+        "34_rf_per_class_metrics.csv": "d63a11cb82a4f2e572a2ea4f01642c89afd3d76c2b470cc97bf5ff14fda635fe",
+        "34_rf_confusion_matrices.csv": "202d269696fe8daf396df824ddb8670db3541be1e9cf4626368d8ca9c541a310",
+        "34_rf_model_comparison.csv": "3129916e137b7d77c966cbe31e6bbe5b84cc62f2d96652d68552562e574bba06",
+        "34_rf_feature_importance.csv": "7ccc828a55eb4dc696373ba7c5e5771a3a2989ab532190753267a54e18af0fa1",
+        "34_rf_computational_analysis.csv": "d4b62a6ae628be29915fea86b6cf8494bb94c42f6390339518ecbf5d6265fc11",
+        "34_rf_training_history.csv": "5037f4e91c72453355f3eef2cbef9c9293e90eca1aeb53976eab4fb497b360f7",
+        "34_rf_tree_statistics.csv": "e6f2eb9dc32f7879335affbca876e9e156d3b8331d054395a60c38c6c7d12481",
+        "34_rf_number_comparison.csv": "6b91ba9f0c778279d1a71f9a65f4249a6e86792e3cdbbf225e3662f5b9827676"
+    },
+    "test_observations_loaded": 0,
+    "evaluation_resampled": false,
+    "model_persistence_validation": "passed",
+    "completed_at": "2026-12-07T19:58:15.398523+00:00",
+    "status": "validated"
+}
