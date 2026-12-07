@@ -1,0 +1,83 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 4,
+    "step": "4.5",
+    "step_name": "Decision Tree",
+    "dataset_version": "1.0",
+    "configuration": {
+        "feature_set": "FS39",
+        "pipeline": "RAW32",
+        "training_strategy": "DEDUP_CAP",
+        "weighting": "UNIFORM",
+        "parameters": {
+            "criterion": "gini",
+            "max_depth": 20,
+            "min_samples_split": 10,
+            "min_samples_leaf": 5,
+            "max_features": null,
+            "random_state": 42
+        }
+    },
+    "models_trained": 3,
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "evaluation_split": "Validation",
+    "evaluation_records": 6642520,
+    "primary_metric": "Macro F1-score",
+    "feature_importance_method": "Mean decrease in impurity",
+    "progress_monitoring": {
+        "training_data_loading": "Observation-based tqdm",
+        "model_fitting": "Elapsed-time monitoring",
+        "validation": "Observation-based tqdm"
+    },
+    "model_results": [
+        {
+            "task": "Binary",
+            "accuracy": 0.9866055352486707,
+            "macro_f1": 0.8856505306443749,
+            "tree_depth": 20,
+            "leaf_count": 2131,
+            "node_count": 4261,
+            "model_file": "models/machine_learning/decision_tree/dt_binary.joblib",
+            "model_sha256": "f5cd4687c9c9218dea6614b11e9b4cb667d2f5f33af49e573fe71b578b7a3602"
+        },
+        {
+            "task": "Family",
+            "accuracy": 0.755602241318054,
+            "macro_f1": 0.6660146564134615,
+            "tree_depth": 20,
+            "leaf_count": 10693,
+            "node_count": 21385,
+            "model_file": "models/machine_learning/decision_tree/dt_family.joblib",
+            "model_sha256": "15ce228c61c0b14ca18bf54f0a6246853f47ed17c7854e8b002ff333833e39dd"
+        },
+        {
+            "task": "Fine-grained",
+            "accuracy": 0.7655254331187561,
+            "macro_f1": 0.5879788496195149,
+            "tree_depth": 20,
+            "leaf_count": 10743,
+            "node_count": 21485,
+            "model_file": "models/machine_learning/decision_tree/dt_fine_grained.joblib",
+            "model_sha256": "9cc50d661a5261c54a59baa39fd6d55f1725b877ab2c2618ab87d8d4ad115aa6"
+        }
+    ],
+    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
+    "lr_manifest_sha256": "a11981e0743101752007531eacd0da142c17ec5c65e65e44eecf43217f3041be",
+    "reports": {
+        "33_dt_experiment_results.csv": "a6f7ec830be44f1a36f35d3493fea9b8b36e52151f1c40be91acaa0d566e781e",
+        "33_dt_per_class_metrics.csv": "f77eaf207b8ce6a3f4448a9f849aa3b1abe2eaa3b06f14aeb8cd4bc521ec461c",
+        "33_dt_confusion_matrices.csv": "d65f3646d45c205b58fec70b32fad5001530616b52a516e4328f094b95d9bc45",
+        "33_dt_model_comparison.csv": "91477149ab9b8327c597632442be04e064398dbc84b8763850b56d4f5690d0b1",
+        "33_dt_feature_importance.csv": "df7726dac7ed6988ef5533ceb9e5a644969f4849e345edf13b6046932da33583",
+        "33_dt_computational_analysis.csv": "b683cf336dec6a6d850488b56b09f7676dce560c3958a2108caace0f263990f7"
+    },
+    "test_observations_loaded": 0,
+    "evaluation_resampled": false,
+    "model_persistence_validation": "passed",
+    "completed_at": "2026-12-07T17:51:17.802597+00:00",
+    "status": "validated"
+}
