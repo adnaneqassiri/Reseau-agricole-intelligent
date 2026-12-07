@@ -1,0 +1,18 @@
+experiment_id,model,task,feature_set,pipeline,training_strategy,weighting,training_records,validation_records,input_features,classes,available_ram_before_training_gib,training_array_memory_mib,loading_time_seconds,training_time_seconds,iterations,max_iter,converged,convergence_warnings,model_size_bytes,model_file,model_sha256,persistence_validation,records,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,detection_true_positive,detection_true_negative,detection_false_positive,detection_false_negative,false_positive_rate,false_negative_rate,roc_auc,average_precision,prediction_time_seconds,probability_time_seconds,evaluation_time_seconds,prediction_throughput
+LR_BINARY_FS39_LOG_STD32_DEDUP_CAP_UNIFORM,LogisticRegression,Binary,FS39,LOG_STD32,DEDUP_CAP,UNIFORM,500000,6642520,44,2,4.243572235107422,89.6453857421875,3.9055461000000378,4.385562700000037,174,300,True,,1267,models/machine_learning/logistic_regression/lr_binary.joblib,2c0eee328bff7c9bd573dd7c243d287a50da9a9214e35bddb7106a343dd060a8,Passed,6642520,0.9781685264026303,0.9881994215235805,0.760234547078374,0.9881994215235805,0.8365194857067909,0.981481540552682,6340305,157199,200,144816,0.0012706561032789282,0.022330500849560092,0.9949725176417097,0.9998787043789479,0.1977489000003061,0.4016714000003958,9.010329200000115,33590679.8975353
+LR_FAMILY_FS39_LOG_STD32_DEDUP_CAP_UNIFORM,LogisticRegression,Family,FS39,LOG_STD32,DEDUP_CAP,UNIFORM,625388,6642520,44,8,4.139987945556641,112.12629699707031,3.663962099999935,31.555319900000086,300,300,False,"lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",2581,models/machine_learning/logistic_regression/lr_family.joblib,7f523c880a792a02649b91c23c278fbd225f6d442984d9c79a505e011b2fdbf8,Passed,6642520,0.704033409007425,0.5986263263359501,0.6117278932025689,0.5986263263359501,0.5756271885044708,0.734058027090263,6453978,103954,53445,31143,0.3395510771987116,0.004802223428059399,,,0.4242930999998862,0.0,6.544266999999991,15655498.522134302
+LR_FINE_GRAINED_FS39_LOG_STD32_DEDUP_CAP_UNIFORM,LogisticRegression,Fine-grained,FS39,LOG_STD32,DEDUP_CAP,UNIFORM,1260121,6642520,44,34,3.930133819580078,225.9280662536621,4.804866899999979,182.4528769000001,300,300,False,"lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression",7282,models/machine_learning/logistic_regression/lr_fine_grained.joblib,a605b2088d995966e5f791009e49fb54cabb1c2e8197b9a46e6bf95bacfb879d,Passed,6642520,0.7545434563990775,0.5442540886045082,0.5532210538907654,0.5442540886045082,0.5220242691101765,0.7370432470993956,6465527,88483,68916,19594,0.43784268006785304,0.003021377704440673,,,0.8394982000011169,0.0,7.279017700000168,7912488.674771623

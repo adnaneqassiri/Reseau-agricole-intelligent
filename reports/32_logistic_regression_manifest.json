@@ -1,0 +1,118 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 4,
+    "step": "4.4",
+    "step_name": "Logistic Regression",
+    "dataset_version": "1.0",
+    "configuration": {
+        "feature_set": "FS39",
+        "pipeline": "LOG_STD32",
+        "training_strategy": "DEDUP_CAP",
+        "weighting": "UNIFORM",
+        "numerical_threads": 4,
+        "parameters": {
+            "solver": "lbfgs",
+            "C": 1.0,
+            "max_iter": 300,
+            "tol": 0.0001,
+            "random_state": 42
+        }
+    },
+    "convergence_retry_parameters": {
+        "solver": "lbfgs",
+        "C": 1.0,
+        "max_iter": 1000,
+        "tol": 0.0001,
+        "random_state": 42
+    },
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "models_trained": 3,
+    "all_models_converged": false,
+    "evaluation_split": "Validation",
+    "evaluation_records": 6642520,
+    "primary_metric": "Macro F1-score",
+    "model_results": [
+        {
+            "task": "Binary",
+            "accuracy": 0.9781685264026303,
+            "macro_f1": 0.8365194857067909,
+            "converged": true,
+            "iterations": 174,
+            "parameters": {
+                "solver": "lbfgs",
+                "C": 1.0,
+                "max_iter": 300,
+                "tol": 0.0001,
+                "random_state": 42
+            },
+            "model_file": "models/machine_learning/logistic_regression/lr_binary.joblib",
+            "model_sha256": "2c0eee328bff7c9bd573dd7c243d287a50da9a9214e35bddb7106a343dd060a8"
+        },
+        {
+            "task": "Family",
+            "accuracy": 0.7058154134274341,
+            "macro_f1": 0.5777573921312835,
+            "converged": false,
+            "iterations": 1000,
+            "parameters": {
+                "solver": "lbfgs",
+                "C": 1.0,
+                "max_iter": 1000,
+                "tol": 0.0001,
+                "random_state": 42
+            },
+            "model_file": "models/machine_learning/logistic_regression/lr_family.joblib",
+            "model_sha256": "8e52f7fd94a0564ab00e70f461395291bff8fe233de6b8a3c60d3dca2861e379"
+        },
+        {
+            "task": "Fine-grained",
+            "accuracy": 0.7562422092820195,
+            "macro_f1": 0.5279574237084299,
+            "converged": false,
+            "iterations": 1000,
+            "parameters": {
+                "solver": "lbfgs",
+                "C": 1.0,
+                "max_iter": 1000,
+                "tol": 0.0001,
+                "random_state": 42
+            },
+            "model_file": "models/machine_learning/logistic_regression/lr_fine_grained.joblib",
+            "model_sha256": "46d7524ef2cd60857f466d367841fe925ff546e379a1631c85032549c0263c1a"
+        }
+    ],
+    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
+    "dummy_manifest_sha256": "95be0018219dc82017fde0ed6aa68ea3bf11a891a8e5ce52ae55ef60b54e01e4",
+    "reports": {
+        "32_lr_experiment_results.csv": "406684aa962f9943cc0703e0f18e61bb73b1263ec64a5ba8d19af87012d09a68",
+        "32_lr_per_class_metrics.csv": "dc2951aea0621b4a369d712c81a259b9450c17ae4bce45dc7738da075d5db42d",
+        "32_lr_confusion_matrices.csv": "d6596603d7da6f0bc4970c9407e71c6d148ed6fc94a730e7af5e0294b12934a4",
+        "32_lr_dummy_comparison.csv": "22bfa7c4ee5e08f6f2c22ea149be3968d4f73ed63932a1184b3305d394f788cf",
+        "32_lr_computational_analysis.csv": "33eef23b15040bc828cf76fdae9a60192fdbb8530adcb55f48d5c0d341b03057",
+        "32_lr_convergence_comparison.csv": "092900e6566a3dc74daa2a3e0fb6060ccd8cec7148ada8f2c714cb33205131eb"
+    },
+    "test_observations_loaded": 0,
+    "evaluation_resampled": false,
+    "model_persistence_validation": "passed",
+    "completed_at": "2026-12-07T17:39:17.208752+00:00",
+    "status": "completed_with_limitations",
+    "convergence_review": {
+        "status": "reviewed",
+        "converged_tasks": [
+            "Binary"
+        ],
+        "non_converged_tasks": [
+            "Family",
+            "Fine-grained"
+        ],
+        "maximum_iterations_tested": 1000,
+        "decision": "Retain as experimental baselines",
+        "reason": "Increasing the iteration budget produced limited validation improvements at substantially higher cost.",
+        "further_optimization_phase": 7
+    },
+    "reviewed_at": "2026-12-07T17:44:48.411302+00:00"
+}
