@@ -67,7 +67,7 @@
     "storage_reduction_percentage": 78.74309456631988,
     "integrity_validation": {
         "status": "passed",
-        "validated_at": "2026-12-02T01:24:52.111947+00:00",
+        "validated_at": "2026-12-08T15:53:19.860162+00:00",
         "validated_files": 63,
         "validated_records": 45018241,
         "validated_classes": 34,

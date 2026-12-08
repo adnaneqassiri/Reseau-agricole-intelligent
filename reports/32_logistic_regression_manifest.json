@@ -50,7 +50,7 @@
                 "random_state": 42
             },
             "model_file": "models/machine_learning/logistic_regression/lr_binary.joblib",
-            "model_sha256": "2c0eee328bff7c9bd573dd7c243d287a50da9a9214e35bddb7106a343dd060a8"
+            "model_sha256": "d4bb471793771b60ad639b39f34f185f18cf0d02f2d60f7d700057ff00721411"
         },
         {
             "task": "Family",
@@ -66,7 +66,7 @@
                 "random_state": 42
             },
             "model_file": "models/machine_learning/logistic_regression/lr_family.joblib",
-            "model_sha256": "8e52f7fd94a0564ab00e70f461395291bff8fe233de6b8a3c60d3dca2861e379"
+            "model_sha256": "9d7ab2a4930756efb57488b6907d45eb8e8b44f65ef76510d3c80dbe25c3f2dc"
         },
         {
             "task": "Fine-grained",
@@ -82,23 +82,23 @@
                 "random_state": 42
             },
             "model_file": "models/machine_learning/logistic_regression/lr_fine_grained.joblib",
-            "model_sha256": "46d7524ef2cd60857f466d367841fe925ff546e379a1631c85032549c0263c1a"
+            "model_sha256": "68a1bd2423174b38e584d1896f9673d2e58937754e453255cd817eb2e0b1306a"
         }
     ],
-    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
-    "dummy_manifest_sha256": "95be0018219dc82017fde0ed6aa68ea3bf11a891a8e5ce52ae55ef60b54e01e4",
+    "evaluation_manifest_sha256": "5fe50ca2279fa880f806c59d5edc93443b4e27b505b4ca51f3d8e0b910847627",
+    "dummy_manifest_sha256": "31baa30672112fe839f0c45bc2457275e5db48f87fc04553a1097660f77fc91f",
     "reports": {
-        "32_lr_experiment_results.csv": "406684aa962f9943cc0703e0f18e61bb73b1263ec64a5ba8d19af87012d09a68",
+        "32_lr_experiment_results.csv": "700fc0dd3f4f0216a654cf7dd8a3b40265fd1e30f50fa255e33ff5d99b185d63",
         "32_lr_per_class_metrics.csv": "dc2951aea0621b4a369d712c81a259b9450c17ae4bce45dc7738da075d5db42d",
         "32_lr_confusion_matrices.csv": "d6596603d7da6f0bc4970c9407e71c6d148ed6fc94a730e7af5e0294b12934a4",
-        "32_lr_dummy_comparison.csv": "22bfa7c4ee5e08f6f2c22ea149be3968d4f73ed63932a1184b3305d394f788cf",
-        "32_lr_computational_analysis.csv": "33eef23b15040bc828cf76fdae9a60192fdbb8530adcb55f48d5c0d341b03057",
-        "32_lr_convergence_comparison.csv": "092900e6566a3dc74daa2a3e0fb6060ccd8cec7148ada8f2c714cb33205131eb"
+        "32_lr_dummy_comparison.csv": "c00367380aede0b882276489f4097a7bb16fbaea9cf164f779f0343fb4818af0",
+        "32_lr_computational_analysis.csv": "cda65d0f7feefe22d458804d6ea43b44329e2c5244196086d78692540aa6ae51",
+        "32_lr_convergence_comparison.csv": "2ac2d7be67294372806d69c26a6dac6b8b4df8cbc0eda66cfc2059892cf1cfef"
     },
     "test_observations_loaded": 0,
     "evaluation_resampled": false,
     "model_persistence_validation": "passed",
-    "completed_at": "2026-12-07T17:39:17.208752+00:00",
+    "completed_at": "2026-12-08T16:44:23.702284+00:00",
     "status": "completed_with_limitations",
     "convergence_review": {
         "status": "reviewed",
@@ -114,5 +114,5 @@
         "reason": "Increasing the iteration budget produced limited validation improvements at substantially higher cost.",
         "further_optimization_phase": 7
     },
-    "reviewed_at": "2026-12-07T17:44:48.411302+00:00"
+    "reviewed_at": "2026-12-08T16:44:23.884122+00:00"
 }

@@ -1,0 +1,12 @@
+experiment_number,task,population,weighting
+1,Binary,FULL_CAP,UNIFORM
+2,Family,DEDUP_CAP,BALANCED
+3,Family,DEDUP_CAP,SQRT_BALANCED
+4,Family,FULL_CAP,UNIFORM
+5,Family,FULL_CAP,BALANCED
+6,Family,FULL_CAP,SQRT_BALANCED
+7,Fine-grained,DEDUP_CAP,BALANCED
+8,Fine-grained,DEDUP_CAP,SQRT_BALANCED
+9,Fine-grained,FULL_CAP,UNIFORM
+10,Fine-grained,FULL_CAP,BALANCED
+11,Fine-grained,FULL_CAP,SQRT_BALANCED

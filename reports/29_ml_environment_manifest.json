@@ -46,15 +46,15 @@
     "hardware": {
         "logical_cpu_cores": 16,
         "total_ram_gib": 15.710807800292969,
-        "available_ram_gib": 5.814933776855469
+        "available_ram_gib": 2.358501434326172
     },
     "validated_artifact_references": 278,
-    "phase3_manifest_sha256": "8ae7c3f2d484a8cad3d1e9437e66227fa5d102664a6ff140eefd5b1165ed10f1",
+    "phase3_manifest_sha256": "a182efc7df6d5e9db82e475894ad00bb8bfa6a296f8f354f5a29da2769988be6",
     "model_data_engine_sha256": "e3f86815f9dce57ed8b46a6c2fe938883caec30d448c744cde0f71929edfb235",
     "model_data_engine_validation": "passed",
     "training_smoke_test": "passed",
     "test_partition_accessed": false,
     "models_trained": 0,
-    "completed_at": "2026-12-07T16:45:04.545849+00:00",
+    "completed_at": "2026-12-08T16:25:22.573482+00:00",
     "status": "validated"
 }

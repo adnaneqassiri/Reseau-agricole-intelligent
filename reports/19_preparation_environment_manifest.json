@@ -28,7 +28,7 @@
     },
     "split_seed": 42,
     "split_manifest_sha256": "d93c57161d3f5734947129131f5f82b22e1f548fccca4a9162dbc41f2b996d41",
-    "eda_manifest_sha256": "3311c817e458a64a80845b36f5c07ec8ee788f23fb3b58f2bb5f727cb7c1b6c3",
+    "eda_manifest_sha256": "6611ff87fb7a85fbb2cf98bd6fc6474a2356d195ad5f4affc2a7f0a7d2b4f23d",
     "master_checksum_validation": "passed",
     "master_schema_validation": "passed",
     "original_split_reproducibility": "passed",
@@ -41,6 +41,6 @@
     "pyarrow_version": "26.0.1",
     "sklearn_version": "1.9.1",
     "joblib_version": "1.6.0",
-    "completed_at": "2026-12-04T00:34:51.422480+00:00",
+    "completed_at": "2026-12-08T16:03:18.049964+00:00",
     "status": "validated"
 }

@@ -256,13 +256,13 @@
     "common_overlap_groups": 118790,
     "potential_validation_exclusions": 80398,
     "potential_test_exclusions": 89268,
-    "hashing_time_seconds": 194.24740660001407,
-    "grouping_time_seconds": 129.832674699981,
-    "total_processing_time_seconds": 325.4605467999936,
+    "hashing_time_seconds": 257.6402767999971,
+    "grouping_time_seconds": 188.63742240000283,
+    "total_processing_time_seconds": 447.6958780999994,
     "temporary_files_removed": true,
     "master_dataset_modified": false,
     "records_removed": 0,
     "final_modeling_split": "pending",
-    "completed_at": "2026-12-04T00:50:44.572721+00:00",
+    "completed_at": "2026-12-08T16:10:48.691168+00:00",
     "status": "validated"
 }

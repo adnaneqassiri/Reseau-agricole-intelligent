@@ -72,7 +72,7 @@
     "pandas_version": "3.1.1",
     "numpy_version": "2.4.6",
     "original_split_manifest_sha256": "d93c57161d3f5734947129131f5f82b22e1f548fccca4a9162dbc41f2b996d41",
-    "overlap_manifest_sha256": "eb822fcc2c4d7e9b198ab4381ca38c90624246eb65da1babde3d7381dc9979ef",
+    "overlap_manifest_sha256": "0efda4e62c27913c432cb2f9e3b81e978e91b3297790a1a6887e3ff0bf3548f2",
     "overlap_keys_file": "fs34_float32_overlap_keys.parquet",
     "overlap_keys_sha256": "092ca5b44db8de75a9f90d9583383d3976b05132bfdcc7f7e6dfbe88cbefc639",
     "exclusion_file": "modeling_split_exclusions.parquet",
@@ -89,6 +89,6 @@
     "residual_shared_records": 0,
     "post_transformation_overlap_audit_required": true,
     "capture_independence_established": false,
-    "completed_at": "2026-12-04T00:57:08.800664+00:00",
+    "completed_at": "2026-12-08T16:11:36.388818+00:00",
     "status": "approved"
 }

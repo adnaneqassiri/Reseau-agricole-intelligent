@@ -1,0 +1,133 @@
+{
+    "project_name": "AgriShield AI",
+    "source_phase": 4,
+    "target_phase": 5,
+    "dataset_version": "1.0",
+    "preferred_feature_set": "FS38",
+    "feature_selection_is_final": false,
+    "recommended_preprocessing": "LOG_STD32",
+    "classification_tasks": {
+        "Binary": {
+            "number_of_classes": 2,
+            "class_names": [
+                "Benign",
+                "Attack"
+            ]
+        },
+        "Family": {
+            "number_of_classes": 8,
+            "class_names": [
+                "Benign",
+                "DDoS",
+                "DoS",
+                "Mirai",
+                "Recon",
+                "Spoofing",
+                "Web-based",
+                "Brute Force"
+            ]
+        },
+        "Fine-grained": {
+            "number_of_classes": 34,
+            "class_names": [
+                "BACKDOOR_MALWARE",
+                "BENIGN",
+                "BROWSERHIJACKING",
+                "COMMANDINJECTION",
+                "DDOS-ACK_FRAGMENTATION",
+                "DDOS-HTTP_FLOOD",
+                "DDOS-ICMP_FLOOD",
+                "DDOS-ICMP_FRAGMENTATION",
+                "DDOS-PSHACK_FLOOD",
+                "DDOS-RSTFINFLOOD",
+                "DDOS-SLOWLORIS",
+                "DDOS-SYNONYMOUSIP_FLOOD",
+                "DDOS-SYN_FLOOD",
+                "DDOS-TCP_FLOOD",
+                "DDOS-UDP_FLOOD",
+                "DDOS-UDP_FRAGMENTATION",
+                "DICTIONARYBRUTEFORCE",
+                "DNS_SPOOFING",
+                "DOS-HTTP_FLOOD",
+                "DOS-SYN_FLOOD",
+                "DOS-TCP_FLOOD",
+                "DOS-UDP_FLOOD",
+                "MIRAI-GREETH_FLOOD",
+                "MIRAI-GREIP_FLOOD",
+                "MIRAI-UDPPLAIN",
+                "MITM-ARPSPOOFING",
+                "RECON-HOSTDISCOVERY",
+                "RECON-OSSCAN",
+                "RECON-PINGSWEEP",
+                "RECON-PORTSCAN",
+                "SQLINJECTION",
+                "UPLOADING_ATTACK",
+                "VULNERABILITYSCAN",
+                "XSS"
+            ]
+        }
+    },
+    "baseline_references": [
+        {
+            "experiment_id": "ABL_RF_BINARY_FS38_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "DEDUP_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.9850463378356407,
+            "macro_f1": 0.8761248630084002,
+            "balanced_accuracy": 0.9918612715245527,
+            "false_positive_rate": 0.0009847584800411692,
+            "false_negative_rate": 0.015292698470853513,
+            "prediction_throughput": 807942.3098911021,
+            "model_size_bytes": 5328455.0
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "DEDUP_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.798214231948116,
+            "macro_f1": 0.6981732945571089,
+            "balanced_accuracy": 0.6937511747927998,
+            "false_positive_rate": 0.17564914643676263,
+            "false_negative_rate": 0.00354827612314404,
+            "prediction_throughput": 366060.99244963535,
+            "model_size_bytes": 26438610.0
+        },
+        {
+            "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_UNIFORM",
+            "task": "Fine-grained",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "FULL_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.765731680145487,
+            "macro_f1": 0.5956463947326803,
+            "balanced_accuracy": 0.608511767502408,
+            "false_positive_rate": 0.2525238406851378,
+            "false_negative_rate": 0.002816601263106733,
+            "prediction_throughput": 192630.75901131993,
+            "model_size_bytes": 40310778.0
+        }
+    ],
+    "training_populations": [
+        "DEDUP_CAP",
+        "FULL_CAP"
+    ],
+    "primary_metric": "Macro F1-score",
+    "evaluation_split": "Validation",
+    "validation_records": 6642520,
+    "test_partition_reserved": true,
+    "random_state": 42,
+    "ml_global_analysis_sha256": "1c0ef4908dc2e5a67cc4a001e4aca2a61ecaa92d69783fb5075203e46ae2e634",
+    "model_data_engine": "src/model_data.py",
+    "model_data_engine_sha256": "e3f86815f9dce57ed8b46a6c2fe938883caec30d448c744cde0f71929edfb235",
+    "status": "ready_for_next_phase"
+}

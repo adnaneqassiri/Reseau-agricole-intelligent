@@ -23,7 +23,7 @@
         "Validation": 6642520,
         "Test": 6701751
     },
-    "final_split_manifest_sha256": "e543a26eda5555b4f1a392562352d2252adca3a7cfabf0af79746209e8d901d7",
+    "final_split_manifest_sha256": "5e6204489a553bbba00d68bde600ccd43d22cecac5d55723bc493fa5492bb3b7",
     "encoder_file": "models\\preprocessors\\target_encoders.json",
     "encoder_sha256": "dad6b1bf3b848cb411de18d57ed366efde247a20f87dbb96a695553894f6c550",
     "eda_mapping_consistency": "passed",
@@ -33,7 +33,7 @@
     "unknown_label_policy": "raise_error",
     "master_dataset_modified": false,
     "modeling_dataset_materialized": false,
-    "processing_time_seconds": 13.555005000001984,
-    "completed_at": "2026-12-04T01:11:39.426008+00:00",
+    "processing_time_seconds": 12.421793100002105,
+    "completed_at": "2026-12-08T16:11:50.618345+00:00",
     "status": "validated"
 }

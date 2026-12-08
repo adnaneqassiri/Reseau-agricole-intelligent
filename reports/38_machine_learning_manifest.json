@@ -1,0 +1,207 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 4,
+    "phase_name": "Machine Learning",
+    "dataset_name": "CICIoT2023",
+    "dataset_version": "1.0",
+    "completed_steps": 10,
+    "total_steps": 10,
+    "completion_percentage": 100,
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "final_split_counts": {
+        "Train": 31504304,
+        "Validation": 6642520,
+        "Test": 6701751
+    },
+    "primary_metric": "Macro F1-score",
+    "distinct_predictive_models": 35,
+    "dummy_experiments": 24,
+    "selected_dummy_baselines": 3,
+    "global_comparison_results": 38,
+    "candidate_roles": 7,
+    "distinct_candidate_models": 5,
+    "candidate_inference_tests_passed": 5,
+    "preferred_feature_set": "FS38",
+    "feature_selection_is_final": false,
+    "final_model_selection": null,
+    "model_registry": "38_ml_model_registry.csv",
+    "candidate_registry": "37_ml_candidate_selection.csv",
+    "deep_learning_handover": "38_deep_learning_handover.json",
+    "deep_learning_handover_sha256": "dc51ea0a8a133e2cfb22174aaff32d53530e140bd46b73508facd960a925e7d3",
+    "best_overall_models": [
+        {
+            "experiment_id": "DT_BINARY_FS39_RAW32_DEDUP_CAP_UNIFORM",
+            "task": "Binary",
+            "model": "DecisionTree",
+            "feature_set": "FS39",
+            "pipeline": "RAW32",
+            "training_strategy": "DEDUP_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.9866055352486707,
+            "macro_f1": 0.8856505306443749,
+            "false_positive_rate": 0.008316444195960584,
+            "false_negative_rate": 0.013517712314080185,
+            "model_file": "models/machine_learning/decision_tree/dt_binary.joblib",
+            "model_sha256": "b76778f9ad690c4213d84e8755aa365acb588f08d0999717f395076c1c271e2a"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "DEDUP_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.798214231948116,
+            "macro_f1": 0.6981732945571089,
+            "false_positive_rate": 0.17564914643676263,
+            "false_negative_rate": 0.00354827612314404,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+            "model_sha256": "d230ba05d405523cad9fef1a557b668bd89e7b74d8d23de8cd4ac68e6d48d6e2"
+        },
+        {
+            "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_UNIFORM",
+            "task": "Fine-grained",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "FULL_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.765731680145487,
+            "macro_f1": 0.5956463947326803,
+            "false_positive_rate": 0.2525238406851378,
+            "false_negative_rate": 0.002816601263106733,
+            "model_file": "models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_uniform.joblib",
+            "model_sha256": "615771c6e6a37ea51b2e2dff6058fdaf896b30caa359ff6d67a7e389c6e5755f"
+        }
+    ],
+    "preferred_fs38_models": [
+        {
+            "experiment_id": "ABL_RF_BINARY_FS38_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "DEDUP_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.9850463378356407,
+            "macro_f1": 0.8761248630084002,
+            "false_positive_rate": 0.0009847584800411692,
+            "false_negative_rate": 0.015292698470853513,
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs38.joblib",
+            "model_sha256": "61aaf65cd51c3e036c425a52340e919e9334f566b73f8b45b3dc03b3785c3eb9"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "DEDUP_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.798214231948116,
+            "macro_f1": 0.6981732945571089,
+            "false_positive_rate": 0.17564914643676263,
+            "false_negative_rate": 0.00354827612314404,
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+            "model_sha256": "d230ba05d405523cad9fef1a557b668bd89e7b74d8d23de8cd4ac68e6d48d6e2"
+        },
+        {
+            "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_UNIFORM",
+            "task": "Fine-grained",
+            "model": "RandomForest",
+            "feature_set": "FS38",
+            "pipeline": "RAW32",
+            "training_strategy": "FULL_CAP",
+            "weighting": "UNIFORM",
+            "accuracy": 0.765731680145487,
+            "macro_f1": 0.5956463947326803,
+            "false_positive_rate": 0.2525238406851378,
+            "false_negative_rate": 0.002816601263106733,
+            "model_file": "models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_uniform.joblib",
+            "model_sha256": "615771c6e6a37ea51b2e2dff6058fdaf896b30caa359ff6d67a7e389c6e5755f"
+        }
+    ],
+    "source_manifests": {
+        "4.1": {
+            "file": "29_ml_environment_manifest.json",
+            "sha256": "5d60496c8bafd743dafdb403f12490daa6a3297ce7aae03e9089919a5f81f0fe",
+            "status": "validated"
+        },
+        "4.2": {
+            "file": "30_ml_evaluation_manifest.json",
+            "sha256": "5fe50ca2279fa880f806c59d5edc93443b4e27b505b4ca51f3d8e0b910847627",
+            "status": "validated"
+        },
+        "4.3": {
+            "file": "31_dummy_baseline_manifest.json",
+            "sha256": "31baa30672112fe839f0c45bc2457275e5db48f87fc04553a1097660f77fc91f",
+            "status": "validated"
+        },
+        "4.4": {
+            "file": "32_logistic_regression_manifest.json",
+            "sha256": "2885384fb2e33d543ea86071487aecdd3e9e42318eeaca203f0e8948db3b031c",
+            "status": "completed_with_limitations"
+        },
+        "4.5": {
+            "file": "33_decision_tree_manifest.json",
+            "sha256": "777b79e0cfbc93885b863dd1eaf1e14f1aa23b78c5e1deac6003e2fd9a319cdd",
+            "status": "validated"
+        },
+        "4.6": {
+            "file": "34_random_forest_manifest.json",
+            "sha256": "3931d3a3daefe47905044430da2ec01c6223a154ced181ad21227eb8d95c0988",
+            "status": "validated"
+        },
+        "4.7": {
+            "file": "35_feature_ablation_manifest.json",
+            "sha256": "4566c12e21af84ec53716d52748552aa978223f161e1785ca600b42cff219320",
+            "status": "validated"
+        },
+        "4.8": {
+            "file": "36_training_strategy_manifest.json",
+            "sha256": "3af37fdddc258d3c67e179bcd83198425e573034b8649c3a2be6be31e98fdf5d",
+            "status": "validated"
+        },
+        "4.9": {
+            "file": "37_ml_global_analysis_manifest.json",
+            "sha256": "1c0ef4908dc2e5a67cc4a001e4aca2a61ecaa92d69783fb5075203e46ae2e634",
+            "status": "validated"
+        }
+    },
+    "final_validation_reports": {
+        "38_ml_manifest_validation.csv": "b212efe27febbafdeccc527bc3a3265bcdd25ffb0cb66c4a7e8e88ee2774b8ba",
+        "38_ml_artifact_integrity.csv": "78bae79323e0bfd8c2b39208bfe5b71f5497c7fbff0c487bd2f254529f35b494",
+        "38_ml_model_registry.csv": "d123edb4d57d5489ccc2d96be50a11057ddcabd0be71ebe82c8bebb82e92187f",
+        "38_ml_candidate_inference_tests.csv": "0650194e7e7c45d68d052d705b431e96a12adec6f6b02c099d56022c3923785b",
+        "38_ml_deep_learning_baselines.csv": "1ea97fa8b8ce98862acd7b32563cf5db22502cd239194d1709d17c6f249c0ebb"
+    },
+    "phase3_manifest_sha256": "a182efc7df6d5e9db82e475894ad00bb8bfa6a296f8f354f5a29da2769988be6",
+    "model_data_engine": "src/model_data.py",
+    "model_data_engine_sha256": "e3f86815f9dce57ed8b46a6c2fe938883caec30d448c744cde0f71929edfb235",
+    "limitations": [
+        "Historical computational measurements",
+        "Single random seed for forest experiments",
+        "Multiclass logistic regression non-convergence",
+        "Uncapped training populations not compared",
+        "Limited minority attack classification performance",
+        "External generalization not established",
+        "Dataset-specific aggregation shortcuts may remain"
+    ],
+    "logistic_regression_convergence_limitation": true,
+    "uncapped_populations_compared": false,
+    "test_observations_loaded": 0,
+    "test_partition_reserved": true,
+    "evaluation_resampled": false,
+    "external_generalization_established": false,
+    "deployment_validated": false,
+    "new_models_trained_during_final_validation": 0,
+    "next_phase": 5,
+    "next_phase_name": "Deep Learning",
+    "completed_at": "2026-12-08T18:56:41.340937+00:00",
+    "status": "completed"
+}

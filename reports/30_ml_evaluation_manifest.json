@@ -25,11 +25,11 @@
     "test_observations_loaded": 0,
     "protocol_file": "30_ml_experimental_protocol.json",
     "protocol_sha256": "2d2164b8298f7909ea4fd1be5b03cb3155b074ea8fe320ed28062c6a7e4dd776",
-    "environment_manifest_sha256": "d73664622b61aa0aaf500b985d011e188a8ab6725ea87f5977e317e9e08513a4",
+    "environment_manifest_sha256": "5d60496c8bafd743dafdb403f12490daa6a3297ce7aae03e9089919a5f81f0fe",
     "reports": {
         "30_evaluation_metric_tests.csv": "12ce28346771927f8c2fcf2a9490e3f49fa05f6d037c8d68718f658133b8329e",
         "30_validation_reference_distribution.csv": "6e309d8c6dc8c36dfb8f3b7a5a0a52c92f55114bcc70da8ee88d0d2077326ff9"
     },
-    "completed_at": "2026-12-07T16:45:05.563940+00:00",
+    "completed_at": "2026-12-08T16:25:23.269414+00:00",
     "status": "validated"
 }

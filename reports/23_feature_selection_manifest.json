@@ -24,11 +24,11 @@
         17.0,
         47.0
     ],
-    "protocol_audit_time_seconds": 3.846793599979719,
+    "protocol_audit_time_seconds": 2.591713299996627,
     "ablation_experiments": 6,
     "source_feature_manifest_sha256": "298f83e863c79b08fd811556d714aff2651c504313ed86a88f6c6769d2e4af06",
-    "final_split_manifest_sha256": "e543a26eda5555b4f1a392562352d2252adca3a7cfabf0af79746209e8d901d7",
-    "target_encoding_manifest_sha256": "596e14754db505158a68f5a7556aa60e28e855abe61ed1b713deabcb8be17573",
+    "final_split_manifest_sha256": "5e6204489a553bbba00d68bde600ccd43d22cecac5d55723bc493fa5492bb3b7",
+    "target_encoding_manifest_sha256": "9444f7909ab047d99ed61421e40ac9013495f70fb2e1f0f270d015c6cfd7d274",
     "feature_selection_file": "models\\preprocessors\\feature_sets.json",
     "feature_selection_sha256": "a0453d4df71c0df9b7a5fcfdc4e8494f55ebd489a2b7f83736ed45c11654200a",
     "feature_configuration_validation": "passed",
@@ -38,6 +38,6 @@
     "feature_transformations": "pending",
     "master_dataset_modified": false,
     "modeling_dataset_materialized": false,
-    "completed_at": "2026-12-04T01:13:31.808137+00:00",
+    "completed_at": "2026-12-08T16:11:54.063389+00:00",
     "status": "validated"
 }

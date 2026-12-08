@@ -127,11 +127,11 @@
     "index_sha256": "9179df83486d9e2b141ec038277e24994d13edfea0652bf210d5c6bab101e5d9",
     "source_file_mapping": "25_dedup_source_files.csv",
     "source_file_mapping_sha256": "2c54efa02a3ef49fcd346c125fedb7d8cc0f8200ccefb8314dda4620844a98c6",
-    "final_split_manifest_sha256": "e543a26eda5555b4f1a392562352d2252adca3a7cfabf0af79746209e8d901d7",
-    "transformation_manifest_sha256": "b011f553f5eb83d3a088584b1f3ddde000c53cc6b44610278a211fee120d7dcb",
-    "processing_time_seconds": 379.8001913999906,
+    "final_split_manifest_sha256": "5e6204489a553bbba00d68bde600ccd43d22cecac5d55723bc493fa5492bb3b7",
+    "transformation_manifest_sha256": "42ca20b04660f68d040da5a145539bcc35158f360f309de60b38e98fd5b08af8",
+    "processing_time_seconds": 158.8677205999993,
     "master_dataset_modified": false,
     "temporary_files_removed": true,
-    "completed_at": "2026-12-04T01:59:07.535447+00:00",
+    "completed_at": "2026-12-08T16:17:52.812152+00:00",
     "status": "validated"
 }

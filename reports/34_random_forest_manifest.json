@@ -50,9 +50,9 @@
             "macro_f1": 0.8762329846337295,
             "n_estimators": 100,
             "total_node_count": 258876,
-            "training_time_seconds": 18.034428600000865,
+            "training_time_seconds": 16.5794259999966,
             "model_file": "models/machine_learning/random_forest/rf_binary.joblib",
-            "model_sha256": "3da5ec6f49123710f63c240f713a6c84d5c2d96f9db6cbee4841c1100a770045"
+            "model_sha256": "ce62e87421447f18dfebef7f8eece9d859923c9a6ba53df09013e67d554b7de3"
         },
         {
             "task": "Family",
@@ -60,9 +60,9 @@
             "macro_f1": 0.6960092283652217,
             "n_estimators": 100,
             "total_node_count": 819100,
-            "training_time_seconds": 28.043898300000365,
+            "training_time_seconds": 26.364284999996016,
             "model_file": "models/machine_learning/random_forest/rf_family.joblib",
-            "model_sha256": "705afed19f5baf2744adf81446e6d2c788305429c2ec2ad2914a1419f76ab9ff"
+            "model_sha256": "a3eae785f4e58ccee1ecc94d9426c966d74e2c641e159fae4274c0ffeb6b33cf"
         },
         {
             "task": "Fine-grained",
@@ -70,27 +70,27 @@
             "macro_f1": 0.5927176282963688,
             "n_estimators": 100,
             "total_node_count": 819100,
-            "training_time_seconds": 67.6779321999993,
+            "training_time_seconds": 61.60238310000568,
             "model_file": "models/machine_learning/random_forest/rf_fine_grained.joblib",
-            "model_sha256": "d76d01c6ef73af7c07bed534230446708f2eb23fff1a99c9d9cf5a613ad53a6d"
+            "model_sha256": "d96712fe39f1314b95340431a259e84b825c71fec3ea8c1e7d56443e44363f9b"
         }
     ],
-    "evaluation_manifest_sha256": "8ed185a7bd8d9ffb6099043b4f187c9da099e300d8323fa7d5a1413b69e727a7",
-    "dt_manifest_sha256": "98460b2e63051c340a7da3b6a88e1e0b5041ec4f6c5b54564056fbd88e982d1a",
+    "evaluation_manifest_sha256": "5fe50ca2279fa880f806c59d5edc93443b4e27b505b4ca51f3d8e0b910847627",
+    "dt_manifest_sha256": "777b79e0cfbc93885b863dd1eaf1e14f1aa23b78c5e1deac6003e2fd9a319cdd",
     "reports": {
-        "34_rf_experiment_results.csv": "20f2c33fea3064b4fa1f99ba34324f450ca88dafab1b18319202dd6e1795e0f5",
+        "34_rf_experiment_results.csv": "309b59e82b450fecaf7688d1e8723496c9ddd5d158edbd8da17605a1a18736b2",
         "34_rf_per_class_metrics.csv": "d63a11cb82a4f2e572a2ea4f01642c89afd3d76c2b470cc97bf5ff14fda635fe",
         "34_rf_confusion_matrices.csv": "202d269696fe8daf396df824ddb8670db3541be1e9cf4626368d8ca9c541a310",
-        "34_rf_model_comparison.csv": "3129916e137b7d77c966cbe31e6bbe5b84cc62f2d96652d68552562e574bba06",
+        "34_rf_model_comparison.csv": "903ab9d5f257b4e9a20c92aa2cbb426a0b41108988e86e35fabc5e04813f3429",
         "34_rf_feature_importance.csv": "7ccc828a55eb4dc696373ba7c5e5771a3a2989ab532190753267a54e18af0fa1",
-        "34_rf_computational_analysis.csv": "d4b62a6ae628be29915fea86b6cf8494bb94c42f6390339518ecbf5d6265fc11",
-        "34_rf_training_history.csv": "5037f4e91c72453355f3eef2cbef9c9293e90eca1aeb53976eab4fb497b360f7",
+        "34_rf_computational_analysis.csv": "ec661cd0a233938444d773fc1686f99755122e9c0fd4a32ea1935767c6958659",
+        "34_rf_training_history.csv": "33bcf5c8df3aa8822493b2ac72577f1c3948a479f139a2080bfd54fae3fac2eb",
         "34_rf_tree_statistics.csv": "e6f2eb9dc32f7879335affbca876e9e156d3b8331d054395a60c38c6c7d12481",
         "34_rf_number_comparison.csv": "6b91ba9f0c778279d1a71f9a65f4249a6e86792e3cdbbf225e3662f5b9827676"
     },
     "test_observations_loaded": 0,
     "evaluation_resampled": false,
     "model_persistence_validation": "passed",
-    "completed_at": "2026-12-07T19:58:15.398523+00:00",
+    "completed_at": "2026-12-08T16:52:36.393050+00:00",
     "status": "validated"
 }

@@ -1,0 +1,6 @@
+experiment_id,task,model,feature_set,probe_records,input_features,output_classes,probe_inference_seconds,feature_compatibility,class_compatibility,prediction_validation,probability_validation,model_file,status
+DT_BINARY_FS39_RAW32_DEDUP_CAP_UNIFORM,Binary,DecisionTree,FS39,258,39,2,0.3396625999957905,Passed,Passed,Passed,Passed,models/machine_learning/decision_tree/dt_binary.joblib,Passed
+ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP,Family,RandomForest,FS38,250,38,8,0.08574329999828478,Passed,Passed,Passed,Passed,models/machine_learning/feature_ablation/rf_family_fs38.joblib,Passed
+STR_RF_FINE_GRAINED_FS38_FULL_CAP_UNIFORM,Fine-grained,RandomForest,FS38,396,38,34,0.0876843000005465,Passed,Passed,Passed,Passed,models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_uniform.joblib,Passed
+ABL_RF_BINARY_FS38_RAW32_DEDUP_CAP,Binary,RandomForest,FS38,258,38,2,0.08115439999528462,Passed,Passed,Passed,Passed,models/machine_learning/feature_ablation/rf_binary_fs38.joblib,Passed
+STR_RF_FINE_GRAINED_FS38_FULL_CAP_SQRT_BALANCED,Fine-grained,RandomForest,FS38,396,38,34,0.04744909999863012,Passed,Passed,Passed,Passed,models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_sqrt_balanced.joblib,Passed

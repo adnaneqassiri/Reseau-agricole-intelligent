@@ -361,47 +361,47 @@
     "source_manifests": {
         "3.1": {
             "file": "19_preparation_environment_manifest.json",
-            "sha256": "9adc893f47848593f884b4363cd68db547ef36bd9c1d01fd58295e7e7097139b"
+            "sha256": "ca1707330d344aa22195ea817f60289423bf83aeee27d5880a46bb2f96ab328f"
         },
         "3.2": {
             "file": "20_overlap_audit_manifest.json",
-            "sha256": "eb822fcc2c4d7e9b198ab4381ca38c90624246eb65da1babde3d7381dc9979ef"
+            "sha256": "0efda4e62c27913c432cb2f9e3b81e978e91b3297790a1a6887e3ff0bf3548f2"
         },
         "3.3": {
             "file": "21_final_split_manifest.json",
-            "sha256": "e543a26eda5555b4f1a392562352d2252adca3a7cfabf0af79746209e8d901d7"
+            "sha256": "5e6204489a553bbba00d68bde600ccd43d22cecac5d55723bc493fa5492bb3b7"
         },
         "3.4": {
             "file": "22_target_encoding_manifest.json",
-            "sha256": "596e14754db505158a68f5a7556aa60e28e855abe61ed1b713deabcb8be17573"
+            "sha256": "9444f7909ab047d99ed61421e40ac9013495f70fb2e1f0f270d015c6cfd7d274"
         },
         "3.5": {
             "file": "23_feature_selection_manifest.json",
-            "sha256": "fe2b184572f7365f6da99de108302c05e2b9e0a6bc290aab5bc5a424d589614f"
+            "sha256": "26f4b4c603af2448fbac066cd7b0e691210e847f4e2e2f60282c6b4131bd1c3d"
         },
         "3.6": {
             "file": "24_feature_transformation_manifest.json",
-            "sha256": "b011f553f5eb83d3a088584b1f3ddde000c53cc6b44610278a211fee120d7dcb"
+            "sha256": "42ca20b04660f68d040da5a145539bcc35158f360f309de60b38e98fd5b08af8"
         },
         "3.7": {
             "file": "25_duplicate_handling_manifest.json",
-            "sha256": "aa19db37b6985dc9d7752a206de0dcbd7b4bb122c2ecf36ab306683221756386"
+            "sha256": "0a4a7ebd10c63604334627972abbb65292573750b95d4ac3edc4338ce954f18d"
         },
         "3.8": {
             "file": "26_class_imbalance_manifest.json",
-            "sha256": "7d35046a24ecb8cc18b063fc45e62f8c7c44b0bbefaec36ac5bbf5e731f50254"
+            "sha256": "7a610a42c9cb351fbfed4a63955e7cb4c808dd7874d0ffb4bbb0d38e7cd76a7e"
         },
         "3.9": {
             "file": "27_model_generation_manifest.json",
-            "sha256": "af884d131fa80c0162813a370b0c2197afdac75bb3b836b8c1ee7838610ba917"
+            "sha256": "77aa86b400dfcffa5dfd3e041c5ea4b119423db3dbd44f496d4dd795213ddee0"
         }
     },
     "final_validation_reports": {
-        "28_phase3_step_validation.csv": "46c9b3f654c846258eeef75e5880d6ece95712ab6e87ac2640a87b00e87580da",
-        "28_manifest_dependency_validation.csv": "c46433844b6cd60281c38641159e96f9467285a0414e1e7085522bcc2ef9383d",
+        "28_phase3_step_validation.csv": "45c9216bbb4c5e467a9808e8dd6fe9a00e2385c16d8decc4c048dfc8e449049f",
+        "28_manifest_dependency_validation.csv": "f7262c64ed54778ae3d491690204761d440003ccab51bf6694d50618c6832ddd",
         "28_final_artifact_checksums.csv": "fd0840a01a909ad545a4e62af57dc7c8a57358243df51e14387a9d96b27f6831",
         "28_source_canonical_consistency.csv": "7d1fa4c2a70b9c466b5a722fecf3ce4ce719d12a26119b98b507525b7664b023",
-        "28_final_engine_validation.csv": "ca28481af971fd1ef601b4afac3f03d9d1d7702a633c1b0ed77f3cf392507dfa",
+        "28_final_engine_validation.csv": "80afafaa90b75ce974d5b1651c3585b30eebec26f9277d0eaa6951d15fc7fad2",
         "28_methodological_limitations.csv": "990e450cade78c1a6515443458618c033ff40c46fe90d6c73449b1de9b9e5c50",
         "28_final_validation_checks.csv": "0d829815cc6bd303ae45278a4d6b90a6662192e1c0a9c0df681fab98a218e329"
     },
@@ -458,6 +458,6 @@
     ],
     "next_phase": 4,
     "next_phase_name": "Machine Learning",
-    "completed_at": "2026-12-04T02:38:02.365528+00:00",
+    "completed_at": "2026-12-08T16:22:11.080681+00:00",
     "status": "completed"
 }
