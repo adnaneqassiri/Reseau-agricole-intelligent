@@ -1,0 +1,24 @@
+# Default line endings
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.pkt binary
+*.parquet binary
+*.pkl binary
+*.joblib binary
+*.npy binary
+*.npz binary
+*.onnx binary
+*.pt binary
+*.pth binary
+*.keras binary
+*.h5 binary
+*.zip binary
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
