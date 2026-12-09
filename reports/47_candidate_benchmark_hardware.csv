@@ -1,0 +1,2 @@
+operating_system,python_version,processor,cpu_threads,logical_cpu_cores,total_ram_gib,available_ram_gib,gpu_name,gpu_total_vram_gib,torch_version,cuda_version,scikit_learn_version
+Windows-10-10.0.26300-SP0,3.11.9,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",4,16,15.710807800292969,2.1329803466796875,NVIDIA GeForce RTX 4060 Laptop GPU,7.99560546875,2.5.1+cu121,12.1,1.9.1

@@ -1,0 +1,176 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 5,
+    "step": "5.9",
+    "step_name": "Performance & Computational Analysis",
+    "dataset_version": "1.0",
+    "primary_metric": "Macro F1-score",
+    "evaluation_split": "Validation",
+    "hardware": {
+        "operating_system": "Windows-10-10.0.26300-SP0",
+        "python_version": "3.11.9",
+        "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+        "cpu_threads": 4,
+        "logical_cpu_cores": 16,
+        "total_ram_gib": 15.710807800292969,
+        "available_ram_gib": 2.1329803466796875,
+        "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "gpu_total_vram_gib": 7.99560546875,
+        "torch_version": "2.5.1+cu121",
+        "cuda_version": "12.1",
+        "scikit_learn_version": "1.9.1"
+    },
+    "distinct_candidate_models": 9,
+    "machine_learning_candidates": 6,
+    "deep_learning_candidates": 3,
+    "benchmark_sessions": 12,
+    "cpu_sessions": 9,
+    "gpu_sessions": 3,
+    "batch_sizes": [
+        1,
+        32,
+        256,
+        1024,
+        8192
+    ],
+    "warmup_iterations": 5,
+    "repetitions_per_configuration": 20,
+    "benchmark_configurations": 60,
+    "measured_latency_repetitions": 1200,
+    "probe_records_per_configuration": 8192,
+    "cpu_threads": 4,
+    "gpu_transfer_included": true,
+    "preprocessing_included_in_latency": false,
+    "gpu_synchronization_enabled": true,
+    "probability_evaluations": 3,
+    "validation_records_per_probability_evaluation": 6642520,
+    "probability_metrics": [
+        "ROC-AUC",
+        "Average Precision Attack",
+        "Average Precision Benign"
+    ],
+    "probability_evaluation_records_total": 19927560,
+    "pareto_objectives": {
+        "macro_f1": "max",
+        "false_positive_rate": "min",
+        "false_negative_rate": "min",
+        "single_p95_latency_ms": "min",
+        "batch_1024_throughput": "max",
+        "model_size_mib": "min"
+    },
+    "pareto_evaluation_device": "cpu",
+    "pareto_optimal_candidates": 9,
+    "candidate_models": [
+        {
+            "experiment_id": "DT_BINARY_FS39_RAW32_DEDUP_CAP_UNIFORM",
+            "task": "Binary",
+            "paradigm": "Machine Learning",
+            "architecture": "DecisionTree",
+            "model_file": "models/machine_learning/decision_tree/dt_binary.joblib",
+            "model_sha256": "b76778f9ad690c4213d84e8755aa365acb588f08d0999717f395076c1c271e2a"
+        },
+        {
+            "experiment_id": "ABL_RF_BINARY_FS38_RAW32_DEDUP_CAP",
+            "task": "Binary",
+            "paradigm": "Machine Learning",
+            "architecture": "RandomForest",
+            "model_file": "models/machine_learning/feature_ablation/rf_binary_fs38.joblib",
+            "model_sha256": "61aaf65cd51c3e036c425a52340e919e9334f566b73f8b45b3dc03b3785c3eb9"
+        },
+        {
+            "experiment_id": "RESNET_BINARY_FS38_LOG_STD32_DEDUP_CAP_UNIFORM",
+            "task": "Binary",
+            "paradigm": "Deep Learning",
+            "architecture": "ResNet",
+            "model_file": "models/deep_learning/resnet_binary_fs38_log_std32_dedup_cap_uniform_best.pt",
+            "model_sha256": "c1979e36f6ca879e7d5caca1b8c0c2ed86edcc05caf5458a060dcfd990ed73a7"
+        },
+        {
+            "experiment_id": "ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP",
+            "task": "Family",
+            "paradigm": "Machine Learning",
+            "architecture": "RandomForest",
+            "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+            "model_sha256": "d230ba05d405523cad9fef1a557b668bd89e7b74d8d23de8cd4ac68e6d48d6e2"
+        },
+        {
+            "experiment_id": "MLP_FAMILY_FS38_LOG_STD32_DEDUP_CAP_UNIFORM",
+            "task": "Family",
+            "paradigm": "Deep Learning",
+            "architecture": "MLP",
+            "model_file": "models/deep_learning/mlp_family_fs38_log_std32_dedup_cap_uniform_best.pt",
+            "model_sha256": "27ea0ff64ff5ff8a55750c85155f773629e471c318b43733d40c6693ce904471"
+        },
+        {
+            "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_UNIFORM",
+            "task": "Fine-grained",
+            "paradigm": "Machine Learning",
+            "architecture": "RandomForest",
+            "model_file": "models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_uniform.joblib",
+            "model_sha256": "615771c6e6a37ea51b2e2dff6058fdaf896b30caa359ff6d67a7e389c6e5755f"
+        },
+        {
+            "experiment_id": "RESNET_FOCAL_FINE_GRAINED_FS38_LOG_STD32_FULL_CAP_UNIFORM",
+            "task": "Fine-grained",
+            "paradigm": "Deep Learning",
+            "architecture": "ResNet",
+            "model_file": "models/deep_learning/resnet_focal_fine_grained_fs38_log_std32_full_cap_uniform_best.pt",
+            "model_sha256": "a4c9be52a9bf023b68e3490e83946d7910d1971c8e1f0fa59c80b9396b26d685"
+        },
+        {
+            "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_BALANCED",
+            "task": "Fine-grained",
+            "paradigm": "Machine Learning",
+            "architecture": "RandomForest",
+            "model_file": "models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_balanced.joblib",
+            "model_sha256": "511f321bdd85e1d81956ddfa90a73f56a6625d37d31f6df967ab05b3ff341e03"
+        },
+        {
+            "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_SQRT_BALANCED",
+            "task": "Fine-grained",
+            "paradigm": "Machine Learning",
+            "architecture": "RandomForest",
+            "model_file": "models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_sqrt_balanced.joblib",
+            "model_sha256": "d674d11aa8d2ad5739d15e2948cff7c230227348bfc204d28649c7cd110ca1ea"
+        }
+    ],
+    "comparison_manifest_sha256": "3436cf0c0ce0c34619da596f21d80ec7af5d47b15d0a1ebe84d65d500c4a06e6",
+    "reports": {
+        "47_candidate_benchmark_hardware.csv": "87ca42d10b72eeafc607b612d5473e05af09157868962173aec1471e0ecbc702",
+        "47_candidate_benchmark_probes.csv": "4771834a8d75ed2ca5c49313533d06ec2746e605cd5f704ddd5ec54332f27eec",
+        "47_candidate_inference_benchmark.csv": "78bc97aeb39c25d4797453ed89f116e9ed95e5c916a18a107dec2fa543f4d834",
+        "47_candidate_raw_latency.csv": "0f4da88dd08dc356c27d8af2b15c4f13a18f42a459c252ea9890a98dceb87327",
+        "47_candidate_computational_summary.csv": "3646bd564f7c263fb7c9fc4c6d50b3220df15b635d773d95744fcfe5006f2181",
+        "47_candidate_gpu_speedup.csv": "c25c03020f877a6bba57d382503bdf8f3e41c1bbd07a0d380831d5fe74b77a26",
+        "47_candidate_probability_metrics.csv": "fcb827c2dc6f724204dff507bc7f63839525d0dc7fcbc8dadd8ede21965b30e8",
+        "47_candidate_roc_curves.csv": "63fbdb4ba5227dbf696931e5c275ee8b9fa49d7671df77d2c8048fee8ec72fd0",
+        "47_candidate_pareto_analysis.csv": "60c5d9cbac8afc11a93dd65019e307985905cb479e2e653a11f13906e226575e"
+    },
+    "figures": {
+        "126_candidate_inference_latency.png": "243c3dbf2c2513369ee3299ba4a5b5972d51a42750a9c4e2b2172f906f891ffc",
+        "127_candidate_prediction_throughput.png": "415f695c6d90a74de6d9490070363035f771937e910e986f0a540ab22b8c4933",
+        "128_dl_gpu_speedup.png": "ce1a6be9d8db63c2dd8af72a38d8117f42aae573a1df6983aa85edfec0fbd66c",
+        "129_candidate_model_storage.png": "579853de1f59848bb0d4adf5568a7a52f675ae4ef6f8ebf6e033494382b7997d",
+        "130_candidate_binary_roc_curves.png": "b0c4eb971a7230f2fc2127c47f3ccd2f9fcd6095cbbd3a03e1d408b550fbb1d2",
+        "131_candidate_operational_pareto.png": "98e5bde4a738e63bd40171f6ebf6a3c24136dd04c8cb973b36093f2cb02660b1"
+    },
+    "limitations": [
+        "Single hardware environment",
+        "Inference-only benchmark excludes feature extraction",
+        "CPU and GPU execution have different hardware resources",
+        "Latency estimates based on 20 measured repetitions",
+        "Benchmark probes are not representative accuracy samples",
+        "Process RSS measurements are snapshots, not isolated peak RAM",
+        "PyTorch allocated VRAM excludes external GPU allocations",
+        "Probability metrics are evaluated on validation, not test",
+        "No production network latency validation"
+    ],
+    "new_models_trained": 0,
+    "previous_models_modified": 0,
+    "test_observations_loaded": 0,
+    "test_partition_reserved": true,
+    "final_model_selection": null,
+    "deployment_validated": false,
+    "completed_at": "2026-12-09T16:53:46.652031+00:00",
+    "status": "validated"
+}
