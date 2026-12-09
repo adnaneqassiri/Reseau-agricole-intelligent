@@ -1,0 +1,121 @@
+{
+    "phase": 5,
+    "step": "5.6",
+    "task": "Fine-grained",
+    "feature_set": "FS38",
+    "pipeline": "LOG_STD32",
+    "training_population": "FULL_CAP",
+    "focal_gamma": 2.0,
+    "base_protocol_manifest_sha256": "440db02b86cd8c07a23829ceb7ab56a62b51ceb3ec0b3ab80f67e92a04ca172d",
+    "configurations": [
+        {
+            "architecture": "MLP",
+            "objective": "CE",
+            "weighting": "UNIFORM",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 0.0,
+            "execution_mode": "REUSED_BASELINE"
+        },
+        {
+            "architecture": "MLP",
+            "objective": "CE",
+            "weighting": "BALANCED",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 0.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "MLP",
+            "objective": "CE",
+            "weighting": "SQRT_BALANCED",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 0.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "MLP",
+            "objective": "FOCAL",
+            "weighting": "UNIFORM",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 2.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "MLP",
+            "objective": "FOCAL",
+            "weighting": "SQRT_BALANCED",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 2.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "ResNet",
+            "objective": "CE",
+            "weighting": "UNIFORM",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 0.0,
+            "execution_mode": "REUSED_BASELINE"
+        },
+        {
+            "architecture": "ResNet",
+            "objective": "CE",
+            "weighting": "BALANCED",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 0.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "ResNet",
+            "objective": "CE",
+            "weighting": "SQRT_BALANCED",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 0.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "ResNet",
+            "objective": "FOCAL",
+            "weighting": "UNIFORM",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 2.0,
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "architecture": "ResNet",
+            "objective": "FOCAL",
+            "weighting": "SQRT_BALANCED",
+            "task": "Fine-grained",
+            "training_population": "FULL_CAP",
+            "gamma": 2.0,
+            "execution_mode": "NEW_MODEL"
+        }
+    ],
+    "training_loss_reduction": "Mean of weighted per-observation losses",
+    "validation_loss": "Unweighted CrossEntropyLoss",
+    "selection_metric": "Validation Macro F1",
+    "minority_classes": [
+        "UPLOADING_ATTACK",
+        "RECON-PINGSWEEP",
+        "BACKDOOR_MALWARE",
+        "XSS",
+        "SQLINJECTION",
+        "COMMANDINJECTION",
+        "BROWSERHIJACKING",
+        "DICTIONARYBRUTEFORCE",
+        "DDOS-SLOWLORIS",
+        "DDOS-HTTP_FLOOD"
+    ],
+    "source_manifests": {
+        "42_dl_mlp_manifest.json": "4a0f77d389ffe49c2f189e5042c94bf1c0d2dec8eed1bcfb2d423581c7be205f",
+        "43_dl_resnet_manifest.json": "253d146c2cf661fc720c4bb30d092e013508bb75e317ce2e2bd44896c665ddf7"
+    }
+}

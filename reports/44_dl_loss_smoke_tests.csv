@@ -1,0 +1,6 @@
+test,status
+Gamma zero CE equivalence,Passed
+Gradient equivalence,Passed
+Focal modulation,Passed
+Finite backward gradients,Passed
+Extreme logits stability,Passed
