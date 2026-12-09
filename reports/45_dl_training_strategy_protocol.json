@@ -1,0 +1,142 @@
+{
+    "phase": 5,
+    "step": "5.7",
+    "feature_set": "FS38",
+    "pipeline": "LOG_STD32",
+    "primary_metric": "Macro F1-score",
+    "training_protocol": {
+        "optimizer": "AdamW",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "loss_function": "CrossEntropyLoss",
+        "max_epochs": 30,
+        "early_stopping_patience": 5,
+        "gradient_clip_norm": 5.0,
+        "precision": "FP32",
+        "training_batch_size": 4096,
+        "validation_batch_size": 8192,
+        "selection_metric": "macro_f1",
+        "selection_mode": "max",
+        "validation_frequency_epochs": 1,
+        "random_state": 42
+    },
+    "configurations": [
+        {
+            "task": "Binary",
+            "architecture": "ResNet",
+            "objective": "CE",
+            "weighting": "UNIFORM",
+            "gamma": 0.0,
+            "training_population": "FULL_CAP",
+            "training_records": 500000,
+            "reference_experiment_id": "RESNET_BINARY_FS38_LOG_STD32_DEDUP_CAP_UNIFORM",
+            "reference_model_sha256": "c1979e36f6ca879e7d5caca1b8c0c2ed86edcc05caf5458a060dcfd990ed73a7",
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "task": "Binary",
+            "architecture": "ResNet",
+            "objective": "CE",
+            "weighting": "UNIFORM",
+            "gamma": 0.0,
+            "training_population": "DEDUP_CAP",
+            "training_records": 500000,
+            "reference_experiment_id": "RESNET_BINARY_FS38_LOG_STD32_DEDUP_CAP_UNIFORM",
+            "reference_model_sha256": "c1979e36f6ca879e7d5caca1b8c0c2ed86edcc05caf5458a060dcfd990ed73a7",
+            "execution_mode": "REUSED_MODEL"
+        },
+        {
+            "task": "Family",
+            "architecture": "MLP",
+            "objective": "CE",
+            "weighting": "UNIFORM",
+            "gamma": 0.0,
+            "training_population": "FULL_CAP",
+            "training_records": 625472,
+            "reference_experiment_id": "MLP_FAMILY_FS38_LOG_STD32_DEDUP_CAP_UNIFORM",
+            "reference_model_sha256": "27ea0ff64ff5ff8a55750c85155f773629e471c318b43733d40c6693ce904471",
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "task": "Family",
+            "architecture": "MLP",
+            "objective": "CE",
+            "weighting": "UNIFORM",
+            "gamma": 0.0,
+            "training_population": "DEDUP_CAP",
+            "training_records": 625388,
+            "reference_experiment_id": "MLP_FAMILY_FS38_LOG_STD32_DEDUP_CAP_UNIFORM",
+            "reference_model_sha256": "27ea0ff64ff5ff8a55750c85155f773629e471c318b43733d40c6693ce904471",
+            "execution_mode": "REUSED_MODEL"
+        },
+        {
+            "task": "Fine-grained",
+            "architecture": "ResNet",
+            "objective": "FOCAL",
+            "weighting": "UNIFORM",
+            "gamma": 2.0,
+            "training_population": "FULL_CAP",
+            "training_records": 1260462,
+            "reference_experiment_id": "RESNET_FOCAL_FINE_GRAINED_FS38_LOG_STD32_FULL_CAP_UNIFORM",
+            "reference_model_sha256": "a4c9be52a9bf023b68e3490e83946d7910d1971c8e1f0fa59c80b9396b26d685",
+            "execution_mode": "REUSED_MODEL"
+        },
+        {
+            "task": "Fine-grained",
+            "architecture": "ResNet",
+            "objective": "FOCAL",
+            "weighting": "UNIFORM",
+            "gamma": 2.0,
+            "training_population": "DEDUP_CAP",
+            "training_records": 1260121,
+            "reference_experiment_id": "RESNET_FOCAL_FINE_GRAINED_FS38_LOG_STD32_FULL_CAP_UNIFORM",
+            "reference_model_sha256": "a4c9be52a9bf023b68e3490e83946d7910d1971c8e1f0fa59c80b9396b26d685",
+            "execution_mode": "NEW_MODEL"
+        },
+        {
+            "task": "Fine-grained",
+            "architecture": "ResNet",
+            "objective": "FOCAL",
+            "weighting": "SQRT_BALANCED",
+            "gamma": 2.0,
+            "training_population": "FULL_CAP",
+            "training_records": 1260462,
+            "reference_experiment_id": "RESNET_FOCAL_FINE_GRAINED_FS38_LOG_STD32_FULL_CAP_SQRT_BALANCED",
+            "reference_model_sha256": "bd4efa5055c67d06b7980043ab43b15ff65f93f07b9b54a93e984e41d1d4ca9c",
+            "execution_mode": "REUSED_MODEL"
+        },
+        {
+            "task": "Fine-grained",
+            "architecture": "ResNet",
+            "objective": "FOCAL",
+            "weighting": "SQRT_BALANCED",
+            "gamma": 2.0,
+            "training_population": "DEDUP_CAP",
+            "training_records": 1260121,
+            "reference_experiment_id": "RESNET_FOCAL_FINE_GRAINED_FS38_LOG_STD32_FULL_CAP_SQRT_BALANCED",
+            "reference_model_sha256": "bd4efa5055c67d06b7980043ab43b15ff65f93f07b9b54a93e984e41d1d4ca9c",
+            "execution_mode": "NEW_MODEL"
+        }
+    ],
+    "minority_classes": [
+        "UPLOADING_ATTACK",
+        "RECON-PINGSWEEP",
+        "BACKDOOR_MALWARE",
+        "XSS",
+        "SQLINJECTION",
+        "COMMANDINJECTION",
+        "BROWSERHIJACKING",
+        "DICTIONARYBRUTEFORCE",
+        "DDOS-SLOWLORIS",
+        "DDOS-HTTP_FLOOD"
+    ],
+    "source_manifests": {
+        "42_dl_mlp_manifest.json": "4a0f77d389ffe49c2f189e5042c94bf1c0d2dec8eed1bcfb2d423581c7be205f",
+        "43_dl_resnet_manifest.json": "253d146c2cf661fc720c4bb30d092e013508bb75e317ce2e2bd44896c665ddf7",
+        "44_dl_loss_study_manifest.json": "fcbbcf01ac5e40385dc6f8a221e376d42e3610448b18575963ec4861a717d720"
+    },
+    "base_protocol_sha256": "440db02b86cd8c07a23829ceb7ab56a62b51ceb3ec0b3ab80f67e92a04ca172d",
+    "loss_protocol_sha256": "1c48d2e5750b0fcee2c38e6c090a0c52d0fb81f936b6209b461feb6afd510d4d",
+    "evaluation_split": "Validation",
+    "test_partition_reserved": true
+}
