@@ -1,0 +1,16 @@
+{
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss_function": "CrossEntropyLoss",
+    "max_epochs": 30,
+    "early_stopping_patience": 5,
+    "gradient_clip_norm": 5.0,
+    "precision": "FP32",
+    "training_batch_size": 4096,
+    "validation_batch_size": 8192,
+    "selection_metric": "macro_f1",
+    "selection_mode": "max",
+    "validation_frequency_epochs": 1,
+    "random_state": 42
+}
