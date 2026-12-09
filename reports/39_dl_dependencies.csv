@@ -1,0 +1,10 @@
+package,version,status
+torch,2.5.1+cu121,Installed
+numpy,2.4.6,Installed
+pandas,3.1.1,Installed
+scikit-learn,1.9.1,Installed
+pyarrow,26.0.1,Installed
+psutil,7.2.2,Installed
+tqdm,4.70.1,Installed
+matplotlib,3.11.2,Installed
+seaborn,0.13.2,Installed

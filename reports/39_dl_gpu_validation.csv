@@ -1,0 +1,2 @@
+device,input_shape,output_shape,gradient_shape,loss,execution_seconds,peak_allocated_vram_mib,forward_pass,backward_pass,gradient_validation,status
+cuda:0,"[1024, 43]","[1024, 128]","[43, 128]",43.82673263549805,3.005241200000455,17.8354,Passed,Passed,Passed,Passed

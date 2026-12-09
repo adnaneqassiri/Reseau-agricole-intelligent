@@ -1,0 +1,84 @@
+{
+    "project_name": "AgriShield AI",
+    "phase": 5,
+    "step": "5.1",
+    "step_name": "Environment Setup & GPU Validation",
+    "dataset_version": "1.0",
+    "framework": "PyTorch",
+    "framework_version": "2.5.1+cu121",
+    "python_version": "3.11.9",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "device": "cuda:0",
+    "hardware": {
+        "operating_system": "Windows-10-10.0.26300-SP0",
+        "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+        "physical_cpu_cores": 10,
+        "logical_cpu_cores": 16,
+        "total_ram_gib": 15.71,
+        "available_ram_gib": 3.71
+    },
+    "gpu_information": [
+        {
+            "gpu_index": 0,
+            "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+            "total_vram_gib": 7.996,
+            "free_vram_gib": 6.476,
+            "compute_capability": "8.9",
+            "multiprocessors": 24
+        }
+    ],
+    "gpu_validation": {
+        "device": "cuda:0",
+        "input_shape": [
+            1024,
+            43
+        ],
+        "output_shape": [
+            1024,
+            128
+        ],
+        "gradient_shape": [
+            43,
+            128
+        ],
+        "loss": 43.82673263549805,
+        "execution_seconds": 3.005241200000455,
+        "peak_allocated_vram_mib": 17.8354,
+        "forward_pass": "Passed",
+        "backward_pass": "Passed",
+        "gradient_validation": "Passed",
+        "status": "Passed"
+    },
+    "random_state": 42,
+    "cpu_threads": 4,
+    "feature_set": "FS38",
+    "recommended_pipeline": "LOG_STD32",
+    "primary_metric": "Macro F1-score",
+    "classification_tasks": {
+        "Binary": 2,
+        "Family": 8,
+        "Fine-grained": 34
+    },
+    "final_split_counts": {
+        "Train": 31504304,
+        "Validation": 6642520,
+        "Test": 6701751
+    },
+    "phase3_manifest_sha256": "a182efc7df6d5e9db82e475894ad00bb8bfa6a296f8f354f5a29da2769988be6",
+    "phase4_manifest_sha256": "b43b831ee6a058d0cd73829c4625c609249eb299f80706f56ad564891fb705b0",
+    "dl_handover_sha256": "dc51ea0a8a133e2cfb22174aaff32d53530e140bd46b73508facd960a925e7d3",
+    "model_data_engine_sha256": "e3f86815f9dce57ed8b46a6c2fe938883caec30d448c744cde0f71929edfb235",
+    "reports": {
+        "39_dl_dependencies.csv": "03a208f34314479b8bf354e03b5d8106752a3ab4cc39c1afb8e124a4edc96778",
+        "39_dl_hardware.csv": "fd06133ed13df5af388a28d444b0306be92ed62ddd2706dd60d2cc7b0a5dad30",
+        "39_dl_gpu_information.csv": "471c2b03a95da4d528b78dd99f3fcc8fa5baf037f2e1d6a4256a37bbeeac5459",
+        "39_dl_gpu_validation.csv": "cb7e253dbf981af3712f363625f0031740c1388f0a73aa03489a95141b7f18cb"
+    },
+    "new_models_trained": 0,
+    "test_observations_loaded": 0,
+    "test_partition_reserved": true,
+    "completed_at": "2026-12-09T00:05:53.735063+00:00",
+    "status": "validated"
+}

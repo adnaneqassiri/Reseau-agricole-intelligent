@@ -1,0 +1,2 @@
+gpu_index,gpu_name,total_vram_gib,free_vram_gib,compute_capability,multiprocessors
+0,NVIDIA GeForce RTX 4060 Laptop GPU,7.996,6.476,8.9,24
