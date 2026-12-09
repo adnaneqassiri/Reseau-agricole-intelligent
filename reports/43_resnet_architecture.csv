@@ -1,0 +1,4 @@
+task,input_features,output_classes,residual_blocks,hidden_width,trainable_parameters,mlp_parameters,parameter_difference_percent,forward_pass,probability_validation,status
+Binary,43,2,2,112,56898,53442,6.466823846412928,Passed,Passed,Passed
+Family,43,8,2,112,57576,53832,6.954971020954082,Passed,Passed,Passed
+Fine-grained,43,34,2,112,60514,55522,8.991030582471815,Passed,Passed,Passed
