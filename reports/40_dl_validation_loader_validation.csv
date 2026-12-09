@@ -1,0 +1,4 @@
+task,validation_records,validation_batches,input_features,number_of_classes,streaming_time_seconds,streaming_throughput,class_distribution_validation,uniform_weights_validation,status
+Binary,6642520,887,43,2,8.86783800000012,749057.4365476579,Passed,Passed,Passed
+Family,6642520,887,43,8,7.425382699999318,894569.3802422615,Passed,Passed,Passed
+Fine-grained,6642520,887,43,34,7.557129099999656,878974.0008544121,Passed,Passed,Passed

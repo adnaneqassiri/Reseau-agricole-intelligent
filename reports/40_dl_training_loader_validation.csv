@@ -1,0 +1,4 @@
+task,training_population,weighting,records,input_features,array_memory_mib,loading_time_seconds,class_distribution_validation,sample_weight_validation,observed_records,observed_batches,shuffle_reproducibility,epoch_shuffle,gpu_transfer,complete_epoch_validation,status
+Binary,DEDUP_CAP,UNIFORM,500000,43,87.738037109375,5.275475100000222,Passed,Passed,500000,123,Passed,Passed,Passed,Passed,Passed
+Family,DEDUP_CAP,UNIFORM,625388,43,109.74063110351562,4.102987499999472,Passed,Passed,625388,153,Passed,Passed,Passed,Passed,Passed
+Fine-grained,FULL_CAP,UNIFORM,1260462,43,221.18092346191406,5.233340800000406,Passed,Passed,1260462,308,Passed,Passed,Passed,Passed,Passed
