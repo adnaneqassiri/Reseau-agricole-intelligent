@@ -3982,4 +3982,350 @@ du système de détection d'intrusions.
 
 
 
+% ==========================================================
+% OPTIMISATION ET ÉVALUATION FINALE
+% ==========================================================
+\section{Optimisation du seuil de décision}
+\label{sec:threshold_optimization}
+
+L'analyse probabiliste de la section précédente a montré que le Random Forest
+binaire FS38 présente une excellente capacité de discrimination
+(ROC-AUC de 0,997909 sur la validation). Une étude complémentaire a donc été
+menée pour déterminer si l'ajustement de son seuil de décision pouvait
+améliorer les performances sans réentraîner le modèle.
+
+\subsection{Méthodologie}
+
+Soit $s(x)$ le score attribué par le modèle à la classe Attack pour une
+observation $x$. La règle étudiée est définie par :
+\begin{equation}
+    \widehat{y}_{\tau}(x)=
+    \begin{cases}
+        \mathrm{Attack}, & s(x)\geq\tau,\\
+        \mathrm{Benign}, & s(x)<\tau.
+    \end{cases}
+\end{equation}
+La recherche du seuil a été réalisée uniquement sur les 6\,642\,520
+observations de validation. Les 305\,898 seuils distincts admissibles,
+issus des scores, ont été comparés à partir des taux de la courbe ROC
+et des matrices de confusion correspondantes. Le critère principal est
+la maximisation du Macro F1, puis la minimisation du FPR en cas d'égalité.
+La partition de test n'a pas été consultée durant cette étude.
+
+\subsection{Résultats et choix opérationnel}
+
+Le seuil sélectionné par ce critère est $\tau=0{,}0729887662$.
+Le tableau~\ref{tab:final_threshold_optimization} compare la règle native
+\texttt{predict} du modèle et la règle à seuil ajusté.
+
+\begin{table}[H]
+    \centering
+    \caption{Effet de l'optimisation du seuil binaire sur la validation}
+    \label{tab:final_threshold_optimization}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Métrique} & \textbf{RF original} & \textbf{RF optimisé} \\
+        \midrule
+        Accuracy & 98,5046\,\% & \textbf{99,2039\,\%} \\
+        Macro F1 & 87,6125\,\% & \textbf{91,8194\,\%} \\
+        FPR & \textbf{0,0985\,\%} & 11,4944\,\% \\
+        FNR & 1,5293\,\% & \textbf{0,5365\,\%} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Le gain de Macro F1 est de 4,2069 points de pourcentage. Le taux de faux
+négatifs diminue, mais le taux de faux positifs est multiplié par environ
+117. Ainsi, un gain global en classification ne correspond pas
+nécessairement à une amélioration du fonctionnement d'un système de
+supervision, pour lequel une accumulation de fausses alertes peut être
+problématique.
+
+Pour la sélection finale, une limite indicative de FPR binaire de 1\,\%
+a été fixée sur la validation. Cette limite constitue un choix de conception
+pour le projet et non une exigence validée sur une exploitation réelle.
+Le seuil optimisé ne respecte pas ce critère. La règle native du Random Forest
+est donc conservée. L'étude reste documentée en tant qu'expérimentation
+complémentaire ; aucun modèle n'a été réentraîné ou modifié.
+
+Les résultats et leur traçabilité sont conservés dans
+\texttt{49\_model\_optimization\_results.csv} et
+\texttt{49\_model\_optimization\_manifest.json}.
+
+% ==========================================================
+\section{Sélection et évaluation finale des modèles}
+\label{sec:final_test_evaluation}
+
+\subsection{Sélection avant consultation du test}
+
+La sélection finale est réalisée à partir des neuf candidats issus des
+comparaisons précédentes, exclusivement selon les résultats de validation.
+Le jeu FS38 est retenu pour exclure la caractéristique \texttt{Number},
+identifiée comme un raccourci potentiel lié à la construction du dataset.
+Parmi les Random Forest FS38 utilisant le pipeline \texttt{RAW32}, le
+meilleur Macro F1 est recherché pour chaque tâche, sous la contrainte
+supplémentaire de FPR inférieur ou égal à 1\,\% pour la classification binaire.
+Ce périmètre de sélection favorise des modèles classiques homogènes et
+rechargeables sur CPU ; il ne constitue pas une recherche exhaustive du
+meilleur compromis parmi toutes les configurations possibles.
+
+\begin{table}[H]
+    \centering
+    \caption{Configurations finales figées avant l'évaluation sur test}
+    \label{tab:final_selected_models}
+    \small
+    \begin{tabularx}{\textwidth}{lXXr}
+        \toprule
+        \textbf{Tâche} & \textbf{Modèle} & \textbf{Population} & \textbf{Macro F1 (val.)} \\
+        \midrule
+        Binaire & Random Forest FS38 & \texttt{DEDUP\_CAP} & 87,6125\,\% \\
+        Par famille & Random Forest FS38 & \texttt{DEDUP\_CAP} & 69,8173\,\% \\
+        Détaillée & Random Forest FS38 & \texttt{FULL\_CAP} & 59,5646\,\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Les trois modèles utilisent la pondération \texttt{UNIFORM} et la règle
+native de prédiction. La sélection est enregistrée avec les références des
+modèles et leurs empreintes SHA-256 dans
+\texttt{50\_final\_model\_selection.json} avant le chargement des
+observations de test. Aucun seuil ni modèle n'est ajusté après consultation
+des résultats de cette partition.
+
+\subsection{Protocole d'évaluation finale}
+
+Les 6\,701\,751 observations de test sont évaluées intégralement pour
+chacune des trois tâches, sans sous-échantillonnage et sans pondération de
+l'évaluation. Les modèles sont rechargés depuis leurs fichiers sauvegardés
+et les données sont lues par blocs via le moteur de chargement commun.
+Les matrices de confusion sont accumulées sur la partition entière.
+Au total, 20\,105\,253 prédictions modèle-observation sont réalisées,
+correspondant à trois passages sur la même partition de test et non à
+20 millions d'observations distinctes.
+
+\subsection{Performances sur la partition de test}
+
+\begin{table}[H]
+    \centering
+    \caption{Performances finales des modèles Random Forest sur test}
+    \label{tab:final_test_metrics}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Métrique} & \textbf{Binaire} & \textbf{Famille} & \textbf{Détaillée} \\
+        \midrule
+        Accuracy & 98,5046\,\% & 80,0677\,\% & 76,7690\,\% \\
+        Macro F1 & 87,5246\,\% & 69,9266\,\% & 59,4244\,\% \\
+        FPR & 0,1100\,\% & 17,3270\,\% & 25,0469\,\% \\
+        FNR & 1,5287\,\% & 0,3496\,\% & 0,2785\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Stabilité du Macro F1 entre validation et test}
+    \label{tab:final_validation_test}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Tâche} & \textbf{Validation} & \textbf{Test} & \textbf{Écart (points)} \\
+        \midrule
+        Binaire & 87,6125\,\% & 87,5246\,\% & $-0{,}0879$ \\
+        Par famille & 69,8173\,\% & 69,9266\,\% & $+0{,}1093$ \\
+        Détaillée & 59,5646\,\% & 59,4244\,\% & $-0{,}1403$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/132_final_validation_test_comparison.png}
+    \caption{Comparaison du Macro F1 sur validation et test après fixation des modèles}
+    \label{fig:final_validation_test}
+\end{figure}
+
+Les écarts absolus de Macro F1 restent inférieurs à 0,15 point pour les
+trois tâches. Cette stabilité témoigne d'une cohérence des performances
+sur les partitions internes du corpus. Elle ne démontre pas une capacité
+de généralisation à de nouvelles captures indépendantes ni au trafic réel
+d'une exploitation agricole.
+
+\subsection{Analyse des erreurs de sécurité}
+
+Pour la classification binaire, le rappel de la classe Attack est de
+98,4713\,\% et la spécificité (reconnaissance du trafic légitime) est de
+99,8900\,\%. Ces valeurs correspondent respectivement à $1-\mathrm{FNR}$
+et $1-\mathrm{FPR}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/133_final_binary_confusion_matrix.png}
+    \caption{Matrice de confusion binaire normalisée sur la partition de test}
+    \label{fig:final_binary_cm}
+\end{figure}
+
+Pour les tâches multiclasse, les FPR et FNR sont calculés après regroupement
+des classes malveillantes en une seule catégorie. Une erreur entre deux
+familles d'attaques est donc une erreur de classification, mais pas
+nécessairement une erreur de détection binaire. Les FPR élevés des modèles
+Family et Fine-grained limitent leur utilisation autonome comme systèmes
+d'alerte. Les trois modèles ont été évalués indépendamment ; une cascade
+combinant leurs décisions n'a pas été évaluée.
+
+\subsection{Reconnaissance des attaques minoritaires}
+
+\begin{table}[H]
+    \centering
+    \caption{Performances des dix classes minoritaires sur le test détaillé}
+    \label{tab:final_minority_test}
+    \small
+    \begin{tabularx}{\textwidth}{Xrrr}
+        \toprule
+        \textbf{Type d'attaque} & \textbf{Effectif} & \textbf{Rappel} & \textbf{F1} \\
+        \midrule
+        Backdoor Malware & 457 & 3,94\,\% & 7,47\,\% \\
+        Browser Hijacking & 856 & 20,56\,\% & 32,26\,\% \\
+        Command Injection & 700 & 21,71\,\% & 33,55\,\% \\
+        DDoS HTTP Flood & 4\,028 & 72,77\,\% & 77,83\,\% \\
+        DDoS Slowloris & 3\,324 & 97,08\,\% & 54,47\,\% \\
+        Dictionary Brute Force & 1\,843 & 28,38\,\% & 37,42\,\% \\
+        Recon Ping Sweep & 325 & 2,46\,\% & 4,46\,\% \\
+        SQL Injection & 751 & 5,19\,\% & 9,63\,\% \\
+        Uploading Attack & 180 & 0,00\,\% & 0,00\,\% \\
+        XSS & 519 & 0,19\,\% & 0,38\,\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+La reconnaissance détaillée de certaines attaques reste insuffisante,
+notamment pour Uploading Attack, XSS et Recon Ping Sweep. L'absence de
+rappel pour Uploading Attack signifie qu'aucune observation de cette classe
+n'a été reconnue sous son étiquette exacte ; elle ne permet pas de conclure
+que toutes ces observations échappent également au modèle binaire.
+Le déséquilibre des classes et la proximité de certaines représentations
+limitent la capacité de discrimination fine. Une amélioration ciblée de
+ces classes constitue une perspective prioritaire.
+
+% ==========================================================
+\section{Interprétabilité des modèles et traçabilité}
+\label{sec:final_explainability}
+
+L'importance des caractéristiques des trois Random Forest a été extraite
+à partir de la diminution moyenne d'impureté (Mean Decrease in Impurity,
+MDI). Cette mesure agrège la contribution des variables aux séparations
+réalisées dans les arbres de décision, puis normalise les contributions.
+Les dix caractéristiques les mieux classées par tâche sont présentées
+à la figure~\ref{fig:final_feature_importance}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {G:/BDAI3/reseau/Project/Reseau-agricole-intelligent/reports/figures/136_final_feature_importance.png}
+    \caption{Importance globale des dix premières caractéristiques des modèles finaux}
+    \label{fig:final_feature_importance}
+\end{figure}
+
+Cette analyse renseigne sur les variables utilisées par les modèles déjà
+entraînés. La MDI peut toutefois favoriser certaines variables continues ou
+à forte cardinalité et répartir l'importance entre variables corrélées. Elle
+ne démontre pas un lien causal et ne fournit pas une explication individuelle
+de chaque prédiction. Aucun calcul SHAP ou LIME n'est revendiqué.
+
+Le tableau~\ref{tab:final_artifacts} synthétise les fichiers de référence
+produits lors de la clôture expérimentale.
+
+\begin{table}[H]
+    \centering
+    \caption{Artefacts de référence de l'évaluation finale}
+    \label{tab:final_artifacts}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.55\textwidth}X}
+        \toprule
+        \textbf{Fichier} & \textbf{Rôle} \\
+        \midrule
+        \texttt{50\_final\_model\_selection.json} & Sélection figée avant test \\
+        \texttt{50\_final\_test\_results.csv} & Métriques globales \\
+        \texttt{50\_final\_test\_per\_class.csv} & Métriques par classe \\
+        \texttt{50\_final\_test\_confusion\_matrices.csv} & Matrices de confusion \\
+        \texttt{50\_final\_feature\_importance.csv} & Importance MDI \\
+        \texttt{50\_final\_minority\_performance.csv} & Analyse des classes rares \\
+        \texttt{50\_final\_evaluation\_manifest.json} & Clôture et empreintes d'intégrité \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Le manifest final confirme l'évaluation des trois modèles, l'absence de
+nouvel entraînement et la vérification des artefacts expérimentaux.
+Le code source, les configurations, les modèles sauvegardés et les
+rapports permettent de retracer la démarche et de préparer une démonstration
+à partir des notebooks.
+
+% ==========================================================
+\section{Périmètre final, limites et perspectives}
+
+Les deux volets du projet sont complémentaires : la simulation Packet
+Tracer répond aux besoins de connectivité et de sécurisation de
+l'exploitation, tandis qu'AgriShield AI étudie la détection d'intrusions à
+partir du corpus de référence CICIoT2023. Ils n'ont pas été reliés à un
+flux réel de capture et de prédiction. L'application web, le déploiement en
+production et l'étude de modèles de boosting avancés ont été écartés du
+périmètre de livraison. Les exigences de modélisation, d'évaluation et
+d'analyse critique sont traitées dans les notebooks et ce rapport.
+
+Les principales limites sont la dépendance à un seul corpus et à une
+seule graine aléatoire, l'absence d'une séparation garantie par capture,
+le déséquilibre du trafic, les populations d'entraînement plafonnées,
+les performances faibles sur certaines classes rares et l'absence de
+validation opérationnelle sur un réseau agricole réel. L'élimination des
+chevauchements exacts entre partitions ne garantit pas l'indépendance des
+observations au niveau des captures. Les benchmarks excluent également
+l'extraction des caractéristiques du trafic.
+
+À terme, une validation sur des captures indépendantes et représentatives,
+une amélioration des classes minoritaires et l'étude d'un pipeline de
+surveillance intégrant la capture réseau et la détection constituent des
+perspectives pertinentes. Toute modification des modèles ou des seuils
+nécessiterait un nouveau protocole d'évaluation indépendant.
+
+% ==========================================================
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Ce projet de fin de module a permis de concevoir une infrastructure réseau
+agricole intelligente et d'étudier une approche d'intelligence artificielle
+pour la détection des attaques ciblant les communications IoT.
+
+La première partie s'appuie sur Cisco Packet Tracer et comprend la
+segmentation de cinq VLAN, le routage inter-VLAN, la configuration DHCP
+et Wi-Fi, la supervision de neuf objets IoT et la mise en place de mesures
+de sécurité. Les tests décrits dans le premier chapitre valident le
+fonctionnement de l'infrastructure dans le cadre de la simulation.
+
+La seconde partie, AgriShield AI, repose sur un corpus initial de
+45\,019\,243 observations et un dataset canonique de 44\,848\,575
+observations. Une démarche progressive a conduit à comparer 35 modèles
+classiques et 18 réseaux neuronaux, complétés par trois références Dummy.
+L'analyse des caractéristiques, des stratégies d'entraînement, des fonctions
+de perte, des performances computationnelles et du seuil de décision a
+permis de sélectionner trois Random Forest avant l'évaluation finale.
+
+Sur le test réservé, le Macro F1 atteint 87,5246\,\% en binaire,
+69,9266\,\% par famille et 59,4244\,\% en classification détaillée.
+Le modèle binaire présente un FPR de 0,1100\,\% et un rappel des attaques
+de 98,4713\,\%. Les résultats détaillés soulignent néanmoins la difficulté
+de reconnaître certaines attaques rares et justifient une analyse critique
+plutôt qu'une interprétation fondée uniquement sur l'Accuracy.
+
+L'apport principal du travail réside dans la complémentarité entre la
+conception réseau et une démarche expérimentale de détection, reproductible
+à partir des artefacts conservés. Il constitue une preuve de concept
+académique et non un IDS opérationnel validé en conditions réelles.
+La capture de trafic agricole, l'intégration des modèles et leur validation
+sur une infrastructure indépendante restent des perspectives futures.
+
+
+
 \end{document}
