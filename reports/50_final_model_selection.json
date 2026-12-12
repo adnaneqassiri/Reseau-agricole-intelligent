@@ -1,0 +1,69 @@
+{
+  "project_name": "AgriShield AI",
+  "dataset_version": "1.0",
+  "selection_split": "Validation",
+  "selection_policy": "FS38 RAW32 RandomForest; binary validation FPR <= 0.01; maximize Macro F1 within eligible candidates; native predict",
+  "optimized_binary_threshold_retained": false,
+  "optimized_binary_threshold_rejection_reason": "Validation FPR exceeds illustrative 1% budget",
+  "optimized_binary_threshold": 0.07298876624556763,
+  "optimized_binary_validation_macro_f1": 0.918193517919619,
+  "optimized_binary_validation_fpr": 0.11494355110261183,
+  "source_hashes": {
+    "49_model_optimization_manifest.json": "2d019b4c469cc892fae870b14a00056cfadb2a731a1a508a1361ff28b6feeed5",
+    "48_deep_learning_manifest.json": "fe382e6d1aed8d281c5788205b2bcecde2272d58bda1cf98572acddbd0afebd8",
+    "38_machine_learning_manifest.json": "b43b831ee6a058d0cd73829c4625c609249eb299f80706f56ad564891fb705b0",
+    "28_data_preparation_manifest.json": "a182efc7df6d5e9db82e475894ad00bb8bfa6a296f8f354f5a29da2769988be6",
+    "48_ml_dl_candidate_registry.csv": "23be163620502c147198cee06735611794eac4923a1a7d99718d8b3261c25db3"
+  },
+  "selected_models": [
+    {
+      "experiment_id": "ABL_RF_BINARY_FS38_RAW32_DEDUP_CAP",
+      "task": "Binary",
+      "architecture": "RandomForest",
+      "feature_set": "FS38",
+      "pipeline": "RAW32",
+      "training_strategy": "DEDUP_CAP",
+      "weighting": "UNIFORM",
+      "model_file": "models/machine_learning/feature_ablation/rf_binary_fs38.joblib",
+      "model_sha256": "61aaf65cd51c3e036c425a52340e919e9334f566b73f8b45b3dc03b3785c3eb9",
+      "decision_rule": "native model.predict (no custom threshold)",
+      "validation_macro_f1": 0.8761248630084002,
+      "validation_accuracy": 0.9850463378356407,
+      "validation_false_positive_rate": 0.0009847584800411692,
+      "validation_false_negative_rate": 0.015292698470853513
+    },
+    {
+      "experiment_id": "ABL_RF_FAMILY_FS38_RAW32_DEDUP_CAP",
+      "task": "Family",
+      "architecture": "RandomForest",
+      "feature_set": "FS38",
+      "pipeline": "RAW32",
+      "training_strategy": "DEDUP_CAP",
+      "weighting": "UNIFORM",
+      "model_file": "models/machine_learning/feature_ablation/rf_family_fs38.joblib",
+      "model_sha256": "d230ba05d405523cad9fef1a557b668bd89e7b74d8d23de8cd4ac68e6d48d6e2",
+      "decision_rule": "native model.predict (no custom threshold)",
+      "validation_macro_f1": 0.6981732945571089,
+      "validation_accuracy": 0.798214231948116,
+      "validation_false_positive_rate": 0.17564914643676263,
+      "validation_false_negative_rate": 0.00354827612314404
+    },
+    {
+      "experiment_id": "STR_RF_FINE_GRAINED_FS38_FULL_CAP_UNIFORM",
+      "task": "Fine-grained",
+      "architecture": "RandomForest",
+      "feature_set": "FS38",
+      "pipeline": "RAW32",
+      "training_strategy": "FULL_CAP",
+      "weighting": "UNIFORM",
+      "model_file": "models/machine_learning/training_strategy/str_rf_fine_grained_fs38_full_cap_uniform.joblib",
+      "model_sha256": "615771c6e6a37ea51b2e2dff6058fdaf896b30caa359ff6d67a7e389c6e5755f",
+      "decision_rule": "native model.predict (no custom threshold)",
+      "validation_macro_f1": 0.5956463947326803,
+      "validation_accuracy": 0.765731680145487,
+      "validation_false_positive_rate": 0.2525238406851378,
+      "validation_false_negative_rate": 0.002816601263106733
+    }
+  ],
+  "status": "frozen_before_test"
+}
