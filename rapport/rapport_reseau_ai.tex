@@ -1,0 +1,4427 @@
+\documentclass[a4paper,11pt,oneside]{report}
+
+% ===== Packages : mise en page proche du modele fourni =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage[section]{placeins}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{tabularx}
+\renewcommand{\arraystretch}{1.3}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+
+\geometry{a4paper,top=2.45cm,bottom=2.45cm,left=2.5cm,right=2.5cm,headheight=15pt}
+\definecolor{agri}{HTML}{174B46}
+\definecolor{ink}{HTML}{243B46}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{agri} AgriShield AI}
+\fancyhead[R]{\small\color{ink} ENSA Tétouan}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setcounter{tocdepth}{2}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\floatsep}{10pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\emergencystretch=4em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{./images/}}
+\hypersetup{colorlinks=true,linkcolor=agri,citecolor=agri,urlcolor=agri,pdftitle={AgriShield AI - Rapport de projet},pdfauthor={Adnane QASSIRI, Said JADLI, Yasser NADI},pdfsubject={Réseaux et protocoles de communication}}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{gray!8},
+    frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+
+% ===== Informations a personnaliser =====
+\newcommand{\titre}{Conception, simulation et sécurisation\\d'un réseau agricole intelligent}
+\newcommand{\enseignant}{Pr. Ikhlass BOUKROUH}
+\newcommand{\eleves}{
+Adnane QASSIRI\\
+Said JADLI\\
+Yasser NADI
+}
+\newcommand{\modulecours}{Réseaux et protocoles de communication}
+
+% Captures de simulation fournies par les auteurs.
+\newcommand{\preuve}[2]{%
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{images/#1}
+    \caption{#2}
+\end{figure}}
+
+
+\begin{document}
+
+% ===== PAGE DE GARDE =====
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\includegraphics[width=0.70\textwidth]{logos/logo-ensa-long.png}\par
+\vspace{0.45cm}
+{\large Université Abdelmalek Essaâdi\par}
+{\large École Nationale des Sciences Appliquées de Tétouan\par}
+{\small Département Intelligence Artificielle et Digitalisation\par}
+{\small Filière Big Data et Intelligence Artificielle (S5)\par}
+\vfill
+{\large\scshape Rapport de projet de fin de module --- Sujet n\textsuperscript{o} 7\par}
+\vspace{0.65cm}
+{\color{agri}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.65cm}
+{\fontsize{32}{37}\selectfont\bfseries\color{agri} AgriShield AI\par}
+\vspace{0.45cm}
+{\huge\bfseries Conception, simulation et sécurisation d'un réseau agricole intelligent\par}
+\vspace{0.65cm}
+{\color{agri}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.55cm}
+{\large Module : \modulecours\par}
+\vfill
+\begin{minipage}[t]{0.52\textwidth}
+\raggedright\large\textbf{Réalisé par :}\\[0.35cm]\eleves
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\raggedleft\large\textbf{Encadré par :}\\[0.35cm]\enseignant
+\end{minipage}
+\vfill
+{\large Année universitaire 2026--2027\par}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Résumé}
+\phantomsection\addcontentsline{toc}{chapter}{Résumé}
+Ce projet porte sur la conception, la simulation et la sécurisation d'un réseau agricole intelligent intégrant des équipements de l'Internet des objets (IoT) pour la supervision des conditions environnementales et l'automatisation de l'irrigation.
+
+Le premier volet consiste à concevoir et à valider une infrastructure sous Cisco Packet Tracer. Elle comprend cinq VLAN, le routage inter-VLAN, les services DHCP, les communications Wi-Fi, la supervision de neuf objets connectés et des mécanismes de protection des accès. Six règles fondées sur des seuils de température permettent de configurer l'automatisation de l'irrigation.
+
+Le second volet, AgriShield AI, étudie la détection d'intrusions à partir du corpus CICIoT2023. Une chaîne de préparation des données aboutit à 44\,848\,575 observations réparties en ensembles d'entraînement, de validation et de test. Les expérimentations comparent 35 modèles classiques et 18 réseaux neuronaux, complétés par trois références Dummy. La sélection des trois Random Forest finaux repose exclusivement sur la validation.
+
+L'évaluation sur les 6\,701\,751 observations de test par modèle donne des Macro F1-scores de 87,52\,\%, 69,93\,\% et 59,42\,\% pour les classifications binaire, par famille et détaillée. Le modèle binaire atteint une exactitude de 98,50\,\% et un taux de faux positifs de 0,11\,\%.
+
+Cette étude met en évidence les compromis entre précision de classification, reconnaissance des attaques rares et coût computationnel. Les deux volets restent indépendants sur le plan opérationnel : aucune intégration à un flux réseau réel ni validation sur une exploitation agricole réelle n'est revendiquée.
+
+\medskip\textbf{Mots-clés :} Agriculture intelligente, IoT, sécurité réseau, Cisco Packet Tracer, IDS, Machine Learning, Deep Learning, CICIoT2023, Random Forest.
+
+\chapter*{Abstract}
+\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+This project addresses the design, simulation and security of a smart agricultural network incorporating Internet of Things (IoT) devices for environmental monitoring and irrigation automation.
+
+The networking component uses Cisco Packet Tracer to simulate five VLANs, inter-VLAN routing, DHCP, Wi-Fi connectivity, nine connected devices and access protection mechanisms. The artificial intelligence component, AgriShield AI, investigates network intrusion detection using CICIoT2023. A reproducible data preparation pipeline produces 44,848,575 observations. Thirty-five classical machine learning models and eighteen neural networks are compared, alongside three dummy baselines.
+
+Three Random Forest models are selected on the validation partition before final testing. Each is evaluated on 6,701,751 held-out observations. The binary, attack-family and fine-grained tasks achieve Macro F1-scores of 87.52\%, 69.93\% and 59.42\%, respectively. Binary classification reaches 98.50\% accuracy and a 0.11\% false positive rate.
+
+The results highlight trade-offs between classification performance, minority-class recognition and computational cost. The network simulation and the intrusion detection experiments are complementary but are not connected to a live traffic pipeline; external generalization to real agricultural networks remains unverified.
+
+\medskip\textbf{Keywords:} Smart agriculture, IoT, network security, intrusion detection, machine learning, deep learning, CICIoT2023, Random Forest.
+
+\clearpage
+{\small\tableofcontents}
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{Table des figures}
+{\small\listoffigures}
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{Liste des tableaux}
+{\small\listoftables}
+\chapter*{Liste des abréviations}
+\phantomsection\addcontentsline{toc}{chapter}{Liste des abréviations}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule\textbf{Sigle} & \textbf{Signification}\\\midrule
+ACL & Access Control List --- liste de contrôle d'accès\\
+AP & Average Precision (métrique) ou Access Point (réseau), selon le contexte\\
+ARP & Address Resolution Protocol\\
+CPU / GPU & Central Processing Unit / Graphics Processing Unit\\
+DHCP & Dynamic Host Configuration Protocol\\
+DDoS / DoS & Distributed Denial of Service / Denial of Service\\
+DL / ML & Deep Learning / Machine Learning\\
+EDA & Exploratory Data Analysis --- analyse exploratoire des données\\
+FNR / FPR & False Negative Rate / False Positive Rate\\
+ICMP & Internet Control Message Protocol\\
+IDS & Intrusion Detection System --- système de détection d'intrusions\\
+IoT & Internet of Things --- Internet des objets\\
+IAT & Inter-Arrival Time --- intervalle entre arrivées\\
+MDI & Mean Decrease in Impurity\\
+MLP & Multilayer Perceptron\\
+OHE & One-Hot Encoding\\
+RF / DT / LR & Random Forest / Decision Tree / Logistic Regression\\
+ROC-AUC & Area Under the Receiver Operating Characteristic Curve\\
+SSH & Secure Shell\\
+STP & Spanning Tree Protocol\\
+TCP / UDP & Transmission Control Protocol / User Datagram Protocol\\
+VLAN & Virtual Local Area Network\\
+WPA2-PSK & Wi-Fi Protected Access 2 --- Pre-Shared Key\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\pagenumbering{arabic}
+\chapter*{Introduction générale}
+\phantomsection\addcontentsline{toc}{chapter}{Introduction générale}
+La transformation numérique du secteur agricole favorise l'intégration des technologies de communication et de l'Internet des objets dans les exploitations. Ces technologies permettent de centraliser les mesures environnementales, de superviser les équipements et d'automatiser certaines opérations agricoles. Toutefois, l'interconnexion croissante des équipements introduit des contraintes de disponibilité, d'intégrité et de sécurité des communications.
+
+\textbf{Problématique.} Comment concevoir une infrastructure réseau agricole fonctionnelle et sécurisée, tout en étudiant l'apport de l'intelligence artificielle pour détecter et identifier les comportements malveillants dans les communications IoT ?
+
+Le projet répond à deux objectifs complémentaires, conformément au sujet de fin de module \cite{cahier} :
+\begin{itemize}
+\item Concevoir, configurer et valider sous Cisco Packet Tracer une infrastructure desservant plusieurs zones de culture, un serveur de supervision et un poste administratif.
+\item Développer, comparer et évaluer des modèles supervisés de détection et de classification d'intrusions sur le corpus de référence CICIoT2023 \cite{ciciot,unb}.
+\end{itemize}
+
+La démarche combine la segmentation réseau et les mécanismes de protection des accès avec une étude expérimentale de classification. L'analyse IA inclut la prévention des fuites de données, l'évaluation des classes minoritaires, les coûts computationnels et une évaluation finale sur une partition réservée. L'expérimentation ne constitue pas un IDS intégré à Packet Tracer ni un système de surveillance en temps réel.
+
+Le premier chapitre présente l'analyse des besoins, la conception, les configurations et la validation du réseau. Le second détaille les données, leur préparation, la modélisation, l'optimisation et les résultats finaux. La conclusion générale synthétise les apports, les limites et les perspectives du travail.
+\clearpage
+\chapter{Conception et simulation réseau}
+
+
+
+
+% ===== 1 =====
+\section{Introduction}
+Le présent rapport décrit la première partie du projet de fin de module : la conception,
+la configuration et la validation d'un réseau agricole intelligent sous Cisco Packet Tracer.
+L'infrastructure relie trois zones de culture, un serveur de supervision IoT et un poste
+administratif. L'objectif est d'assurer la connectivité des objets, la centralisation des
+mesures, le contrôle des dispositifs d'irrigation et la protection des communications.
+
+Le document présente les besoins, les choix d'architecture, les configurations principales,
+les tests réalisés et les limites de la simulation. La partie consacrée à l'intelligence
+artificielle, étudiée dans le chapitre 2, constitue un volet expérimental complémentaire et indépendant.
+
+% ===== 2 =====
+\section{Analyse des besoins et cahier des charges}
+\subsection{Contexte et organisation de l'exploitation}
+L'exploitation simulée comporte trois zones de culture : tomates (Zone A),
+pommes de terre (Zone B) et fraises (Zone C). Chaque zone utilise un capteur de température,
+un moniteur d'humidité et un dispositif d'irrigation. L'administration et la
+supervision sont centralisées dans une zone dédiée.
+
+\subsection{Besoins fonctionnels}
+\begin{itemize}
+\item Relier les objets connectés de chaque zone à l'infrastructure centrale.
+\item Attribuer les paramètres IPv4 nécessaires aux appareils agricoles.
+\item Centraliser les mesures et les états des équipements sur un serveur IoT.
+\item Permettre à l'administrateur de consulter les appareils et de commander l'irrigation.
+\item Isoler les zones agricoles et restreindre les accès administratifs.
+\end{itemize}
+
+\subsection{Contraintes non fonctionnelles}
+La solution doit rester lisible, maintenable, sécurisée et suffisamment évolutive pour
+permettre l'ajout d'équipements. Dans la simulation, la disponibilité et la cohérence
+des communications sont évaluées par des tests de connectivité et de fonctionnement IoT.
+
+% ===== 3 =====
+\section{Conception de l'architecture réseau}
+\subsection{Topologie générale et choix des équipements}
+L'architecture repose sur un routeur Cisco 2911 (\texttt{AGRI-R1}), un switch
+Cisco 2960-24TT (\texttt{AGRI-SW-CORE}), trois points d'accès
+(\texttt{AGRI-AP-A}, \texttt{AGRI-AP-B}, \texttt{AGRI-AP-C}),
+un serveur \texttt{AGRI-SRV-IOT} et un PC \texttt{AGRI-PC-ADMIN}.
+Les zones agricoles comportent chacune trois équipements IoT, soit neuf au total.
+
+\preuve{01_topologie_complete.jpeg}{Topologie générale de l'infrastructure agricole dans Packet Tracer}
+
+
+\subsection{Segmentation logique et plan d'adressage IPv4}
+La segmentation sépare les usages agricoles, la supervision et l'administration.
+Chaque VLAN dispose d'un sous-réseau distinct et d'une passerelle sur le routeur.
+
+\begin{table}[H]
+\centering
+\caption{Plan VLAN et adressage IPv4}
+\small
+\begin{tabular}{clll}
+\toprule
+\textbf{VLAN} & \textbf{Usage} & \textbf{Sous-réseau} & \textbf{Passerelle} \\
+\midrule
+10 & Zone A -- Tomates & 192.168.10.0/24 & 192.168.10.1 \\
+20 & Zone B -- Pommes de terre & 192.168.20.0/24 & 192.168.20.1 \\
+30 & Zone C -- Fraises & 192.168.30.0/24 & 192.168.30.1 \\
+40 & Serveur IoT & 192.168.40.0/24 & 192.168.40.1 \\
+50 & Administration & 192.168.50.0/24 & 192.168.50.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Adresses fixes principales}
+\begin{tabular}{lll}
+\toprule
+\textbf{Équipement} & \textbf{Adresse IPv4} & \textbf{Rôle} \\
+\midrule
+AGRI-SRV-IOT & 192.168.40.10 & Supervision IoT \\
+AGRI-PC-ADMIN & 192.168.50.10 & Administration \\
+AGRI-SW-CORE & 192.168.50.2 & Gestion du switch \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===== 4 =====
+\section{Configuration de l'infrastructure filaire}
+\subsection{Création des VLAN et affectation des ports}
+Le principe de segmentation VLAN et les mécanismes de contrôle des ports sont décrits dans la documentation Cisco \cite{cisco}. Les VLAN 10, 20, 30, 40 et 50 ont été créés sur le switch. Les ports Access ont été
+affectés selon la fonction de chaque équipement. Les vérifications ont été réalisées
+à l'aide de \texttt{show vlan brief}.
+
+\preuve{03_vlan_brief.png}{Vérification de la création des VLAN et des ports Access}
+
+\subsection{Liaison trunk 802.1Q et vérification STP}
+Le trunk permet le transport des VLAN entre le switch et le routeur. Les commandes
+\texttt{show interfaces trunk} et les vérifications STP permettent de contrôler la
+liaison et l'absence de blocage inattendu.
+
+\preuve{04_trunk.png}{Vérification de la liaison trunk 802.1Q}
+
+\subsection{Routage inter-VLAN : Router-on-a-Stick}
+Sur \texttt{AGRI-R1}, une sous-interface logique est associée à chaque VLAN.
+Le marquage 802.1Q est configuré sur ces sous-interfaces, qui portent les
+adresses des passerelles définies dans le plan IPv4.
+
+\preuve{05_routage.png}{Sous-interfaces et vérification du routage inter-VLAN}
+
+\subsection{Configuration du serveur et du PC administrateur}
+Le serveur IoT et le PC administrateur utilisent des adresses statiques dans leurs
+VLAN respectifs. Leur connectivité initiale a été vérifiée par des requêtes ICMP.
+
+\preuve{06_ping_initial.png}{Test de communication entre le poste administratif et le serveur IoT}
+
+% ===== 5 =====
+\section{Services réseau et intégration des objets IoT}
+\subsection{Attribution automatique des adresses par DHCP}
+Le routeur joue le rôle de serveur DHCP pour les zones agricoles. Chaque pool
+est lié au sous-réseau de sa zone et communique aux clients leur passerelle IPv4.
+Les adresses réservées aux équipements d'infrastructure sont exclues de l'attribution.
+
+\preuve{07_dhcp.png}{Configuration et vérification des pools DHCP}
+
+\subsection{Configuration Wi-Fi des trois zones}
+Chaque point d'accès dessert les appareils IoT de son VLAN. La connexion sans fil
+utilise un SSID et une authentification WPA2-PSK avec chiffrement AES, comme l'illustre la configuration de la zone A. La clé est masquée dans la capture publiée.
+
+\preuve{08_wifi.png}{Exemple de configuration Wi-Fi d'un point d'accès}
+
+\subsection{Connexion et enregistrement des neuf équipements IoT}
+Chaque zone comporte un moniteur de température, un moniteur d'humidité et un
+arroseur. Après association Wi-Fi et configuration IPv4, ces équipements ont été
+enregistrés sur \texttt{AGRI-SRV-IOT}.
+
+\preuve{09_enregistrement_iot.png}{Enregistrement des équipements sur le serveur IoT}
+
+\subsection{Supervision et commande manuelle de l'irrigation}
+L'interface Web du serveur permet de consulter les valeurs des capteurs et l'état
+des trois dispositifs d'irrigation. Les essais de mise en marche et d'arrêt
+(ON/OFF) ont été confirmés pour les trois zones.
+
+
+\preuve{11_arroseurs.png}{Vérification de la commande ON/OFF des arroseurs}
+
+La simulation permet de visualiser l'activation des dispositifs d'irrigation dans les différentes zones agricoles. La figure présente l'arroseur AGRI-IRR-A de la zone des tomates en fonctionnement, aux côtés des capteurs de température et d'humidité. Les commandes ON/OFF ont également été testées depuis l'interface Web du serveur IoT afin de vérifier le contrôle à distance des actionneurs.
+
+
+\subsection{Automatisation de l'irrigation par règles IoT}
+
+Afin de compléter la supervision manuelle, un mécanisme
+d'automatisation basé sur des seuils de température a
+été configuré sur le serveur AGRI-SRV-IOT.
+
+Six règles ont été définies pour les trois zones agricoles :
+deux règles par zone, permettant l'activation et l'arrêt
+automatiques des arroseurs.
+
+\begin{itemize}
+    \item Si la température dépasse 30~$^\circ$C,
+    l'arroseur correspondant est activé.
+    \item Si la température descend sous 28~$^\circ$C,
+    l'arroseur correspondant est désactivé.
+\end{itemize}
+
+L'utilisation de deux seuils distincts permet de
+limiter les changements d'état répétés lorsque
+la température fluctue près de la limite.
+
+\preuve{20_regles_irrigation.png}
+{Configuration des six règles d'automatisation
+de l'irrigation sur le serveur IoT}
+
+Cette configuration illustre une automatisation
+à base de règles prédéfinies, sans utilisation
+d'un modèle d'intelligence artificielle. La capture confirme la configuration des règles ; elle ne constitue pas à elle seule une preuve de leur déclenchement lors d'un franchissement des seuils.
+
+
+% ===== 6 =====
+\section{Sécurisation du réseau}
+\subsection{Risques identifiés et politique de communication}
+Sans filtrage, le routage inter-VLAN permettrait des échanges directs entre
+les réseaux agricoles et le réseau administratif. La politique adoptée vise
+à isoler les trois zones agricoles, tout en maintenant l'accès au serveur IoT.
+
+\begin{table}[H]
+\centering
+\caption{Politique de communication depuis les zones agricoles}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Source} & \textbf{Zones agricoles distinctes} & \textbf{Serveur VLAN 40} & \textbf{Admin VLAN 50} \\
+\midrule
+VLAN 10 & Bloqué & Autorisé & Bloqué \\
+VLAN 20 & Bloqué & Autorisé & Bloqué \\
+VLAN 30 & Bloqué & Autorisé & Bloqué \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ACL étendues : isolation des VLAN}
+Trois ACL étendues nommées \texttt{ACL\_ZONE\_A\_IN},
+\texttt{ACL\_ZONE\_B\_IN} et \texttt{ACL\_ZONE\_C\_IN} sont appliquées
+respectivement en entrée des sous-interfaces des VLAN 10, 20 et 30.
+Elles refusent les destinations agricoles non autorisées et le VLAN 50.
+Une règle finale \texttt{permit ip any any} conserve les autres communications
+pendant cette phase de simulation.
+
+\preuve{12_acls_zones.png}{Règles ACL de segmentation sur le routeur}
+
+
+\subsection{Validation des ACL par tests ICMP}
+Des PC temporaires ont été placés dans les trois zones pour vérifier les
+communications permises et refusées. Les compteurs \texttt{match(es)}
+ont permis de confirmer l'activation des règles de filtrage.
+
+\preuve{13_tests_acl.png}{Tests de communication autorisée et interdite entre VLAN}
+
+\subsection{Administration du routeur avec SSH}
+Le routeur a été configuré avec SSH version 2, une clé RSA de 2048 bits,
+un compte local et des lignes VTY autorisant uniquement SSH.
+Une ACL standard \texttt{SSH\_ADMIN\_ONLY} restreint l'accès VTY
+à l'adresse source \texttt{192.168.50.10}.
+
+\preuve{14_ssh_routeur.png}{Connexion SSH réussie à AGRI-R1 depuis le PC administrateur}
+
+\subsection{Administration du switch avec SSH}
+Le switch possède l'interface de gestion VLAN 50 à l'adresse
+\texttt{192.168.50.2/24}, avec \texttt{192.168.50.1} comme passerelle.
+SSH version 2 et une restriction VTY analogue à celle du routeur
+ont été mis en place.
+
+\preuve{15_ssh_switch.png}{Connexion SSH réussie à AGRI-SW-CORE}
+
+\subsection{Vérification des restrictions d'administration}
+Un essai SSH depuis une adresse source non autorisée a été refusé.
+Pour le switch, la connectivité ICMP était conservée avec l'adresse de test
+\texttt{192.168.50.20}, alors que la connexion SSH était rejetée.
+Le PC d'administration a ensuite retrouvé son adresse \texttt{192.168.50.10}.
+
+\preuve{16_ssh_refus.png}{Refus de connexion SSH depuis une adresse source non autorisée}
+
+
+
+\subsection{Désactivation des ports inutilisés}
+
+Afin de réduire les possibilités de connexion
+non autorisée au réseau, les ports du switch
+AGRI-SW-CORE ont été audités à l'aide des commandes
+\texttt{show interfaces status} et
+\texttt{show vlan brief}.
+
+Les interfaces FastEthernet0/9 à
+FastEthernet0/24, identifiées comme inutilisées,
+ont été désactivées administrativement.
+
+Les interfaces utilisées par les points d'accès,
+les postes de test, le serveur IoT et le PC
+administrateur ont été conservées.
+
+\preuve{18_ports_inutilises.png}
+{Désactivation administrative des ports inutilisés
+sur AGRI-SW-CORE}
+
+\subsection{Sécurisation des ports avec Port Security}
+
+Le mécanisme Port Security a été mis en place
+sur les ports filaires du switch dédiés aux
+postes de test, au serveur IoT et au PC
+administrateur.
+
+La configuration repose sur trois paramètres :
+
+\begin{itemize}
+    \item Une seule adresse MAC autorisée par port.
+    \item Apprentissage dynamique sécurisé
+    avec la méthode Sticky.
+    \item Mode de violation \texttt{restrict},
+    permettant de rejeter les trames non autorisées.
+\end{itemize}
+
+La configuration a été vérifiée à l'aide
+des commandes \texttt{show port-security interface}
+et \texttt{show port-security address}.
+
+\preuve{19_port_security.png}
+{Vérification de Port Security et des
+adresses MAC sécurisées sur le switch}
+
+Ce mécanisme complète la segmentation VLAN
+et les restrictions d'administration SSH
+en renforçant la sécurité des accès physiques. Les captures attestent la configuration et les adresses apprises ; elles ne documentent pas un essai distinct de violation par une adresse MAC non autorisée.
+
+
+% ===== 7 =====
+\section{Tests, résultats et validation globale}
+\subsection{Synthèse des tests réalisés}
+\begin{table}[H]
+\centering
+\caption{Matrice de validation de la simulation}
+\small
+\begin{tabular}{p{0.48\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Test} & \textbf{Résultat observé} \\
+\midrule
+PC administrateur vers serveur IoT & Communication réussie \\
+Accès des zones A, B, C au serveur IoT & Communication réussie \\
+Communication entre zones agricoles & Refus conforme aux ACL \\
+Accès direct des zones agricoles au VLAN 50 & Refus conforme aux ACL \\
+Enregistrement des neuf équipements IoT & Neuf équipements visibles \\
+Commande ON/OFF des trois arroseurs & Fonctionnement confirmé \\
+SSH administrateur vers routeur et switch & Connexions réussies \\
+SSH non autorisé vers le switch & Connexion refusée \\
+
+
+Désactivation des ports inutilisés &
+Fa0/9 à Fa0/24 désactivés \\
+
+Configuration de Port Security &
+Limite d'une adresse MAC et mode restrict \\
+
+Automatisation de l'irrigation &
+Six règles IoT configurées et activées \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tests de non-régression IoT après sécurisation}
+
+Après la mise en place des ACL et des mécanismes
+de sécurisation du switch, une vérification
+finale a été effectuée depuis AGRI-PC-ADMIN.
+
+Les neuf équipements IoT restent accessibles
+depuis le serveur central, permettant de
+consulter les mesures de température et
+d'humidité ainsi que les états des arroseurs.
+
+Les essais de commande ON/OFF confirment
+également que les mécanismes de sécurité
+n'ont pas perturbé les fonctionnalités
+de supervision et de contrôle à distance.
+
+La capture d'enregistrement présentée précédemment illustre la supervision des objets. Elle n'est pas reproduite comme preuve indépendante de non-régression ; les résultats ci-dessus correspondent aux essais rapportés par l'équipe.
+\section{Limites et améliorations envisageables}
+
+Malgré les résultats obtenus, certaines limites
+subsistent. L'infrastructure a été développée
+dans Cisco Packet Tracer, ce qui ne permet pas
+de reproduire toutes les contraintes d'une
+exploitation agricole réelle.
+
+La politique ACL utilise encore certaines
+règles permissives, notamment
+\texttt{permit ip any any}. De plus, la
+tolérance aux pannes et les performances
+à grande échelle n'ont pas été évaluées.
+
+Des améliorations peuvent être envisagées :
+un filtrage plus restrictif, une supervision
+centralisée des événements de sécurité,
+une infrastructure redondante et
+l'intégration de capteurs physiques réels.
+
+Enfin, l'automatisation actuelle repose sur
+des seuils prédéfinis. Une évolution
+pourrait intégrer des modèles d'intelligence
+artificielle afin d'adapter les décisions
+d'irrigation aux conditions agricoles.
+
+\section{Conclusion}
+
+Ce projet a permis de concevoir, configurer
+et simuler un réseau agricole intelligent
+à l'aide de Cisco Packet Tracer.
+
+L'architecture réalisée repose sur cinq VLAN
+assurant la séparation des trois zones de
+culture, du serveur IoT et de l'administration.
+Le routage inter-VLAN, le service DHCP et
+les connexions Wi-Fi permettent la
+communication des équipements.
+
+Les neuf objets IoT ont été intégrés au
+serveur de supervision, permettant la
+consultation des mesures et la commande
+des dispositifs d'irrigation.
+
+La sécurité a été renforcée par les ACL,
+l'administration SSH, la désactivation
+des ports inutilisés et Port Security.
+
+Enfin, six règles d'automatisation ont été
+configurées afin de piloter les arroseurs
+selon des seuils de température.
+
+Cette première partie constitue une base
+réseau structurée pour le développement
+ultérieur de fonctionnalités agricoles
+plus avancées.
+
+
+\chapter{Intelligence artificielle appliquée aux réseaux informatiques}
+
+
+\section{Présentation de l'approche intelligente}
+
+\subsection{Contexte et problématique}
+
+Le développement des réseaux agricoles intelligents repose sur
+l'interconnexion de nombreux équipements IoT permettant la
+surveillance des conditions environnementales et l'automatisation
+des opérations agricoles. Toutefois, cette interconnexion augmente
+la surface d'exposition aux cyberattaques et introduit de nouveaux
+risques pour la disponibilité, l'intégrité et la fiabilité des
+communications.
+
+Dans le prolongement de l'infrastructure réseau présentée dans le
+chapitre précédent, nous proposons une solution intelligente de
+détection d'intrusions, nommée \textbf{AgriShield AI}, reposant sur
+l'exploitation des caractéristiques du trafic réseau par des
+algorithmes d'apprentissage automatique.
+
+L'objectif est de compléter les mécanismes de communication du
+réseau agricole par une capacité d'analyse et d'identification
+automatique des comportements malveillants.
+
+\subsection{Objectifs de la solution}
+
+La solution proposée s'articule autour des objectifs suivants :
+
+\begin{itemize}
+    \item Détecter les communications réseau malveillantes ;
+    \item Identifier les différentes familles de cyberattaques ;
+    \item Comparer les performances de plusieurs modèles
+    d'apprentissage automatique ;
+    \item Évaluer leur capacité de généralisation sur des
+    observations non rencontrées pendant l'entraînement ;
+    \item Préparer une solution de détection exploitable dans
+    un environnement IoT.
+\end{itemize}
+
+L'approche retenue repose sur trois niveaux de classification :
+la classification binaire, permettant de distinguer le trafic
+normal du trafic malveillant, la classification multiclasse,
+visant à identifier les familles d'attaques, et la classification
+détaillée, permettant de reconnaître les différents types
+d'attaques.
+
+\section{Environnement technique et organisation du projet}
+
+\subsection{Technologies utilisées}
+
+La mise en œuvre de la solution repose sur un environnement
+Python modulaire, adapté au traitement de données volumineuses
+et au développement de modèles d'intelligence artificielle.
+
+Le tableau \ref{tab:ai_technologies} présente les principales
+technologies mobilisées durant les premières phases du projet.
+
+\begin{table}[H]
+    \centering
+    \caption{Principales technologies utilisées}
+    \label{tab:ai_technologies}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|p{9cm}|}
+        \hline
+        \textbf{Technologie} & \textbf{Utilisation} \\
+        \hline
+        Python & Développement du pipeline de traitement
+        et d'analyse des données. \\
+        \hline
+        Pandas & Manipulation, nettoyage et agrégation
+        des données. \\
+        \hline
+        NumPy & Calcul numérique et validation des
+        caractéristiques réseau. \\
+        \hline
+        Matplotlib et Seaborn & Analyse graphique et
+        visualisation des données. \\
+        \hline
+        PyArrow & Conversion et manipulation des
+        fichiers Parquet. \\
+        \hline
+        Jupyter Notebook & Développement expérimental
+        et documentation des traitements. \\
+        \hline
+        Git & Gestion des versions du projet. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Organisation du pipeline}
+
+Afin de garantir la modularité et la reproductibilité des
+expérimentations, le projet est organisé selon une architecture
+séparant les données brutes, les données prétraitées, les notebooks
+d'analyse, les modèles et les rapports générés.
+
+Le pipeline global comprend l'acquisition des données, leur
+validation, le nettoyage, l'analyse exploratoire, la préparation
+des ensembles d'apprentissage, la modélisation et l'évaluation
+des performances.
+
+Cette organisation permet de préserver les données originales,
+de contrôler les transformations appliquées et de faciliter la
+reproduction des résultats expérimentaux.
+
+\section{Acquisition et préparation du jeu de données}
+
+\subsection{Présentation du dataset CICIoT2023}
+
+Le jeu de données CICIoT2023 \cite{ciciot,unb} a été retenu comme support
+expérimental pour le développement de la solution de détection
+d'intrusions. Il contient des observations de trafic réseau
+issues d'un environnement IoT, couvrant des communications
+légitimes ainsi que plusieurs catégories de cyberattaques.
+
+Son utilisation permet d'étudier des comportements réseau
+pertinents pour la sécurisation des infrastructures agricoles
+intelligentes. Les données exploitées proviennent cependant
+de CICIoT2023 et non directement de l'infrastructure simulée
+sous Cisco Packet Tracer.
+
+Les principales caractéristiques du corpus acquis sont
+présentées dans le tableau \ref{tab:dataset_characteristics}.
+
+\begin{table}[H]
+    \centering
+    \caption{Caractéristiques du corpus CICIoT2023 exploité}
+    \label{tab:dataset_characteristics}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Caractéristique} & \textbf{Valeur} \\
+        \hline
+        Nombre de fichiers CSV & 63 \\
+        Nombre d'observations brutes & 45\,019\,243 \\
+        Volume initial & 8,661 Gio \\
+        Variables explicatives & 39 \\
+        Variable cible & \texttt{Label} \\
+        Types d'attaques & 33 \\
+        Familles d'attaques & 7 \\
+        Classes détaillées, trafic normal inclus & 34 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les caractéristiques disponibles décrivent notamment les
+protocoles de communication, les indicateurs TCP, le débit,
+les tailles de paquets, les intervalles temporels entre les
+paquets ainsi que différentes mesures statistiques du trafic.
+
+Compte tenu du volume du corpus, les traitements ont été
+réalisés progressivement par blocs de données, évitant ainsi
+le chargement simultané de l'ensemble des observations en
+mémoire.
+
+\subsection{Distribution des classes}
+
+L'analyse de la variable cible met en évidence un déséquilibre
+important entre le trafic légitime et le trafic malveillant.
+Parmi les 45\,019\,234 observations disposant d'un label valide
+avant le nettoyage numérique, 97,66\,\% correspondent à des
+attaques, contre seulement 2,34\,\% de trafic normal.
+
+Le regroupement des types d'attaques permet d'obtenir huit
+classes, incluant la catégorie du trafic normal.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribution des observations par famille
+    d'attaques avant le nettoyage numérique}
+    \label{tab:attack_distribution}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|l|r|r|}
+        \hline
+        \textbf{Catégorie} &
+        \textbf{Effectif} &
+        \textbf{Proportion (\%)} \\
+        \hline
+        DDoS        & 32\,536\,197 & 72,2718 \\
+        DoS         & 7\,746\,554  & 17,2072 \\
+        Mirai       & 2\,521\,731  & 5,6015 \\
+        Benign      & 1\,051\,373  & 2,3354 \\
+        Recon       & 661\,121     & 1,4685 \\
+        Spoofing    & 465\,937     & 1,0350 \\
+        Web-based   & 23\,799      & 0,0529 \\
+        Brute Force & 12\,522      & 0,0278 \\
+        \hline
+        \textbf{Total} & \textbf{45\,019\,234}
+        & \textbf{100} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {figures/08_multiclass_distribution.png}
+    \caption{Distribution des classes de CICIoT2023
+    à l'échelle logarithmique}
+    \label{fig:attack_distribution}
+\end{figure}
+
+La figure \ref{fig:attack_distribution} illustre la prédominance
+des attaques DDoS et DoS. Dans la classification détaillée,
+le rapport entre la classe majoritaire et la classe minoritaire
+atteint environ 5\,764.
+
+Ce déséquilibre constitue un enjeu majeur pour la modélisation.
+En effet, un classificateur attribuant systématiquement la classe
+malveillante à toutes les observations pourrait atteindre une
+accuracy de 97,66\,\%, tout en étant incapable de reconnaître
+le trafic normal.
+
+L'évaluation des futurs modèles devra donc privilégier des
+métriques complémentaires telles que la précision, le rappel,
+le Macro F1-score et les matrices de confusion.
+
+\subsection{Évaluation de la qualité des données}
+
+Avant toute exploitation du corpus, une analyse exhaustive
+de sa qualité a été réalisée afin d'identifier les anomalies
+structurelles, les valeurs manquantes et les incohérences
+numériques susceptibles d'affecter l'apprentissage.
+
+Cette analyse a porté sur l'ensemble des fichiers et des
+39 variables explicatives.
+
+\begin{table}[H]
+    \centering
+    \caption{Synthèse des anomalies détectées}
+    \label{tab:data_quality_anomalies}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{
+        |>{\raggedright\arraybackslash}p{5.5cm}
+        |r
+        |>{\raggedright\arraybackslash}p{4.5cm}|
+    }
+        \hline
+        \textbf{Anomalie} &
+        \textbf{Effectif} &
+        \textbf{Traitement retenu} \\
+        \hline
+        Lignes CSV incomplètes & 9 &
+        Exclusion des observations \\
+        \hline
+        Valeurs manquantes dans \texttt{Std} & 670 &
+        Exclusion des lignes affectées \\
+        \hline
+        Valeurs manquantes dans \texttt{Variance} & 670 &
+        Exclusion des lignes affectées \\
+        \hline
+        Valeurs infinies dans \texttt{Rate} & 991 &
+        Exclusion des lignes affectées \\
+        \hline
+        Valeurs négatives dans \texttt{IAT} & 2 &
+        Exclusion par précaution \\
+        \hline
+        Valeurs non numériques & 0 &
+        Aucun traitement nécessaire \\
+        \hline
+    \end{tabular}
+\end{table}
+
+L'analyse du chevauchement des anomalies a montré que les
+670 observations contenant des valeurs manquantes dans les
+variables \texttt{Std} et \texttt{Variance} présentent également
+une valeur infinie dans la variable \texttt{Rate}.
+
+Ainsi, seules 993 observations distinctes présentent des
+anomalies numériques, auxquelles s'ajoutent les neuf lignes
+structurellement incomplètes.
+
+L'exclusion de ces observations a été retenue plutôt qu'une
+imputation artificielle, compte tenu de leur faible proportion
+et de leur impact négligeable sur la distribution des classes.
+La classe la plus affectée conserve plus de 99,98\,\% de ses
+observations initiales.
+
+\subsection{Analyse de la pertinence et de la redondance
+des caractéristiques}
+
+L'étude des caractéristiques réseau n'a révélé aucune variable
+strictement constante. En revanche, huit variables présentent
+une proportion de valeurs égales à zéro supérieure à 99\,\%.
+
+Ces caractéristiques ont été conservées, car leur faible
+fréquence d'activation ne signifie pas nécessairement une
+absence de pouvoir discriminant. Elles peuvent notamment
+contribuer à l'identification de certaines attaques rares.
+
+Une analyse complémentaire des relations entre les variables
+a permis d'identifier plusieurs redondances.
+
+\begin{table}[H]
+    \centering
+    \caption{Relations identifiées entre les caractéristiques
+    réseau}
+    \label{tab:feature_relationships}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|p{6.5cm}|}
+        \hline
+        \textbf{Caractéristiques} &
+        \textbf{Relation observée} \\
+        \hline
+        \texttt{IPv} et \texttt{LLC} &
+        Égalité exacte sur les observations valides \\
+        \hline
+        \texttt{AVG} et \texttt{Tot size} &
+        Égalité exacte sur les observations valides \\
+        \hline
+        \texttt{Std} et \texttt{Variance} &
+        Relation quadratique approchée \\
+        \hline
+        Flags et compteurs ACK, SYN, FIN, RST &
+        Correspondance de la présence de valeurs non nulles \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]
+    {figures/13_feature_relationships.png}
+    \caption{Analyse des relations entre les caractéristiques
+    réseau}
+    \label{fig:feature_relationships}
+\end{figure}
+
+Ces résultats constituent une première base pour la sélection
+des caractéristiques. Néanmoins, les 39 variables ont été
+conservées dans le dataset principal afin de disposer d'une
+référence complète.
+
+L'intérêt d'une réduction du nombre de variables sera évalué
+ultérieurement à travers des expérimentations comparatives,
+en tenant compte des performances prédictives et du coût
+computationnel des modèles.
+
+\subsection{Analyse des doublons et prévention des fuites
+de données}
+
+L'analyse des observations dupliquées représente une étape
+essentielle dans la construction d'un système de détection
+d'intrusions fiable.
+
+Compte tenu du volume du dataset, une méthode de partitionnement
+par hachage (\textit{Hash-Based Partitioning}) a été mise en
+œuvre. Les observations ont été réparties dans 64 partitions
+à partir de leurs caractéristiques numériques, puis comparées
+exactement au sein de chaque partition.
+
+Les résultats de cette analyse sont présentés dans le
+tableau \ref{tab:duplicate_analysis}.
+
+\begin{table}[H]
+    \centering
+    \caption{Résultats de l'analyse des doublons}
+    \label{tab:duplicate_analysis}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{9cm}|r|}
+        \hline
+        \textbf{Indicateur} & \textbf{Valeur} \\
+        \hline
+        Observations valides & 45\,018\,241 \\
+        Doublons excédentaires & 24\,013\,003 \\
+        Combinaisons caractéristiques-label uniques &
+        21\,005\,238 \\
+        Vecteurs de caractéristiques uniques &
+        20\,382\,518 \\
+        Groupes de caractéristiques associés à plusieurs
+        labels & 529\,808 \\
+        Observations appartenant à ces groupes &
+        13\,776\,104 \\
+        Proportion de doublons excédentaires & 53,34\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]
+    {figures/15_duplicate_distribution.png}
+    \caption{Répartition des observations uniques et des
+    doublons excédentaires}
+    \label{fig:duplicate_distribution}
+\end{figure}
+
+Les résultats montrent que 53,34\,\% des observations constituent
+des doublons excédentaires. Par ailleurs, 30,60\,\% des observations
+appartiennent à des groupes présentant des caractéristiques
+identiques mais des labels détaillés différents.
+
+Cette seconde situation révèle une limite du pouvoir discriminant
+des caractéristiques disponibles. En effet, un modèle utilisant
+uniquement ces variables ne peut pas attribuer simultanément
+des prédictions différentes à deux vecteurs d'entrée strictement
+identiques.
+
+Ces observations ne constituent toutefois pas nécessairement
+des erreurs d'étiquetage ou de collecte. Elles peuvent résulter
+de communications réseau distinctes produisant les mêmes
+caractéristiques.
+
+Afin de préserver la distribution originale du trafic, les
+doublons et les observations associées à des labels différents
+ont été conservés dans le dataset principal.
+
+Pour limiter le risque de fuite de données
+(\textit{Data Leakage}), une stratégie de séparation par groupes
+de caractéristiques identiques sera adoptée lors de la
+constitution des ensembles d'entraînement, de validation
+et de test.
+
+Cette stratégie permettra d'empêcher la présence de vecteurs
+strictement identiques dans plusieurs ensembles. Elle ne garantit
+cependant pas une indépendance complète entre les sessions
+de capture ou les équipements IoT.
+
+\section{Construction et validation du dataset maître nettoyé}
+
+\subsection{Nettoyage et transformation des données}
+
+À l'issue de l'évaluation de la qualité, le pipeline de nettoyage
+a été appliqué à l'ensemble du corpus.
+
+Le traitement a permis d'exclure 1\,002 observations invalides,
+sans modifier les fichiers sources, et de conserver
+45\,018\,241 observations exploitables.
+
+Les données nettoyées ont ensuite été converties au format
+Apache Parquet \cite{parquet} avec une compression Snappy. Ce format de stockage
+orienté colonnes facilite la lecture sélective des variables,
+la conservation des types numériques et le traitement de
+données volumineuses.
+
+Le tableau \ref{tab:parquet_comparison} présente les résultats
+de cette transformation.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison du stockage CSV et Parquet}
+    \label{tab:parquet_comparison}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Indicateur} & \textbf{Résultat} \\
+        \hline
+        Volume initial des fichiers CSV & 8,661 Gio \\
+        Volume du dataset Parquet & 1,841 Gio \\
+        Espace de stockage économisé & 6,820 Gio \\
+        Réduction du volume & 78,74\,\% \\
+        Rapport des volumes CSV/Parquet & 4,70 \\
+        Nombre de fichiers Parquet générés & 63 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {figures/18_csv_parquet_comparison.png}
+    \caption{Optimisation du stockage par conversion
+    au format Parquet}
+    \label{fig:parquet_compression}
+\end{figure}
+
+Cette transformation a permis de réduire considérablement
+le volume de stockage tout en préservant la précision numérique
+des caractéristiques exploitables.
+
+\subsection{Structure du dataset consolidé}
+
+Le dataset consolidé conserve les 39 caractéristiques originales
+ainsi que la variable cible. Deux colonnes techniques ont été
+ajoutées afin d'améliorer la traçabilité et de faciliter la
+prévention des fuites de données.
+
+\begin{table}[H]
+    \centering
+    \caption{Structure du dataset consolidé}
+    \label{tab:master_dataset_schema}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|l|p{6.5cm}|}
+        \hline
+        \textbf{Colonnes} &
+        \textbf{Type} &
+        \textbf{Description} \\
+        \hline
+        39 caractéristiques & Float64 &
+        Variables explicatives du trafic réseau \\
+        \hline
+        \texttt{Label} & String &
+        Classe originale de l'observation \\
+        \hline
+        \texttt{feature\_group\_id} & UInt64 &
+        Identifiant calculé à partir des caractéristiques,
+        indépendamment du label \\
+        \hline
+        \texttt{source\_record} & Int64 &
+        Position de l'observation dans son fichier CSV
+        d'origine \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les colonnes techniques ne seront pas utilisées comme variables
+d'entrée des modèles. Elles sont exclusivement destinées
+à la gestion des groupes d'observations et à la traçabilité
+du pipeline de traitement.
+
+\subsection{Validation de l'intégrité des données}
+
+Une validation exhaustive des fichiers Parquet a été réalisée
+après leur génération. Elle repose sur la comparaison des
+observations nettoyées avec les données sources, le contrôle
+des types numériques, la vérification des labels et le recalcul
+des identifiants de groupes.
+
+Les résultats obtenus sont synthétisés dans le
+tableau \ref{tab:final_integrity}.
+
+\begin{table}[H]
+    \centering
+    \caption{Résultats de la validation finale du dataset}
+    \label{tab:final_integrity}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Indicateur de validation} &
+        \textbf{Résultat} \\
+        \hline
+        Fichiers Parquet validés & 63/63 \\
+        Observations validées & 45\,018\,241 \\
+        Caractéristiques conservées & 39/39 \\
+        Classes préservées & 34/34 \\
+        Taux de conservation des observations & 99,99777\,\% \\
+        Valeurs numériques invalides & 0 \\
+        Divergences numériques CSV--Parquet & 0 \\
+        Divergences de labels & 0 \\
+        Divergences des positions sources & 0 \\
+        Divergences des identifiants de groupes & 0 \\
+        \hline
+        \textbf{Statut global} & \textbf{Validé} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Des empreintes cryptographiques SHA-256 ont également été
+générées pour chacun des fichiers Parquet. Associées à un
+manifest décrivant la version, la structure et les
+caractéristiques du dataset, elles permettent de contrôler
+son intégrité lors des futures expérimentations.
+
+\subsection{Bilan de la préparation des données}
+
+Le pipeline mis en œuvre a permis de construire un dataset
+consolidé, nettoyé et validé, composé de plus de 45 millions
+d'observations et couvrant l'ensemble des 34 classes initiales.
+
+Au-delà du nettoyage des anomalies structurelles et numériques,
+cette phase a mis en évidence trois difficultés majeures :
+le déséquilibre des classes, la redondance de certaines
+caractéristiques et l'importante proportion d'observations
+dupliquées ou associées à des labels différents.
+
+La prise en compte de ces difficultés constitue un élément
+déterminant pour la fiabilité des futures expérimentations.
+
+Le dataset obtenu représente ainsi une base de travail
+structurée et reproductible pour l'analyse exploratoire,
+la préparation des ensembles d'apprentissage et le
+développement des modèles intelligents de détection
+d'intrusions.
+
+
+
+% ============================================================
+% PHASE 2 — EXPLORATORY DATA ANALYSIS
+% ============================================================
+
+\section{Analyse exploratoire des données}
+
+L'analyse exploratoire des données (EDA) constitue une étape
+essentielle dans la conception du système intelligent de
+détection d'intrusions AgriShield AI. Elle vise à comprendre
+les propriétés statistiques du trafic réseau, à identifier
+les caractéristiques discriminantes et à mettre en évidence
+les éventuelles limites du jeu de données CICIoT2023.
+
+\subsection{Stratégie de séparation des données}
+
+Compte tenu de la présence importante de doublons dans le
+jeu de données, une séparation aléatoire classique pourrait
+introduire une fuite de données entre les ensembles
+d'entraînement et d'évaluation.
+
+Une stratégie de séparation par groupes de caractéristiques
+identiques a donc été adoptée. Chaque groupe est affecté
+de manière déterministe à un seul ensemble à l'aide d'une
+fonction de mélange SplitMix64, initialisée avec une graine
+aléatoire égale à 42.
+
+\begin{table}[H]
+    \centering
+    \caption{Répartition des données après séparation par groupes}
+    \label{tab:eda_split}
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Ensemble} &
+        \textbf{Observations} &
+        \textbf{Proportion} \\
+        \hline
+        Entraînement & 31\,504\,304 & 69,98\,\% \\
+        Validation   & 6\,722\,918  & 14,93\,\% \\
+        Test         & 6\,791\,019  & 15,09\,\% \\
+        \hline
+        \textbf{Total} & \textbf{45\,018\,241} &
+        \textbf{100\,\%} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les 34 classes sont représentées dans chacun des trois
+ensembles. Cette stratégie empêche le chevauchement des
+vecteurs originaux identiques entre les partitions.
+
+Les analyses destinées à orienter la modélisation sont
+réalisées exclusivement sur l'ensemble d'entraînement.
+
+\subsection{Stratégie d'échantillonnage}
+
+Afin de concilier la représentativité statistique et
+l'efficacité computationnelle, deux échantillons
+complémentaires ont été construits à partir de l'ensemble
+d'entraînement :
+
+\begin{itemize}
+    \item \textbf{Échantillon représentatif :}
+    300\,000 observations sélectionnées aléatoirement
+    sans remise, permettant de préserver approximativement
+    la distribution naturelle des classes.
+
+    \item \textbf{Échantillon stratifié :}
+    286\,978 observations obtenues en sélectionnant au
+    maximum 10\,000 observations par classe détaillée,
+    afin d'améliorer la représentation des attaques rares.
+\end{itemize}
+
+La distance de variation totale entre les distributions
+des labels de l'échantillon représentatif et de la
+population d'entraînement est de 0,002598, ce qui indique
+une forte proximité entre ces distributions.
+
+L'échantillonnage stratifié réduit le ratio de déséquilibre
+de 5\,754,84:1 à 11,93:1, sans génération d'observations
+artificielles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]
+    {figures/23_eda_samples_comparison.png}
+    \caption{Comparaison des distributions des classes dans
+    les échantillons représentatif et stratifié}
+    \label{fig:eda_samples_comparison}
+\end{figure}
+
+Les deux échantillons répondent ainsi à des objectifs
+distincts : l'analyse des distributions générales et
+l'étude comparative des comportements des différentes
+classes d'attaques.
+
+\subsection{Analyse statistique des caractéristiques}
+
+Les statistiques de tendance centrale et de dispersion
+ont été calculées sur l'ensemble de la population
+d'entraînement. Les quantiles, l'asymétrie et les
+distributions détaillées ont été estimés à partir de
+l'échantillon représentatif.
+
+Les principaux résultats sont synthétisés dans le
+tableau suivant.
+
+\begin{table}[H]
+    \centering
+    \caption{Synthèse des propriétés statistiques des features}
+    \label{tab:eda_statistics}
+    \begin{tabular}{lr}
+        \hline
+        \textbf{Propriété} & \textbf{Nombre de features} \\
+        \hline
+        Caractéristiques étudiées & 39 \\
+        Forte asymétrie & 37 \\
+        Intervalle interquartile nul & 23 \\
+        Plus de 99\,\% de valeurs nulles & 8 \\
+        Variables bornées entre 0 et 1 & 22 \\
+        Variables bornées avec valeurs fractionnaires & 22 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La forte asymétrie des distributions et les différences
+d'échelle numérique justifient l'étude de transformations
+adaptées aux différents modèles de Machine Learning.
+
+Par ailleurs, les 22 caractéristiques bornées entre 0 et 1
+contiennent des valeurs intermédiaires. Leur conversion
+en variables binaires entraînerait donc une perte
+d'information.
+
+\subsection{Analyse des corrélations et des redondances}
+
+Les coefficients de Pearson et de Spearman ont été
+utilisés conjointement afin d'identifier les relations
+linéaires et monotones entre les caractéristiques
+numériques.
+
+L'analyse de 703 paires de variables a permis d'identifier
+21 paires présentant une corrélation absolue supérieure
+ou égale à 0,90 selon au moins l'une des deux méthodes.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/37_spearman_correlation_matrix.png}
+    \caption{Matrice de corrélation de Spearman des
+    caractéristiques réseau}
+    \label{fig:eda_spearman}
+\end{figure}
+
+Plusieurs relations exactes ou approximatives ont été
+confirmées :
+
+\begin{equation}
+    IPv = LLC
+\end{equation}
+
+\begin{equation}
+    AVG = Tot\,size
+\end{equation}
+
+\begin{equation}
+    Variance \approx Std^2
+\end{equation}
+
+\begin{equation}
+    ARP + IPv \approx 1
+\end{equation}
+
+Cette dernière relation a été vérifiée sur l'intégralité
+de la population d'entraînement, avec une correspondance
+de 100\,\% pour une tolérance absolue de $10^{-12}$.
+
+Une forte relation monotone décroissante a également été
+observée entre \texttt{Rate} et \texttt{IAT}, avec une
+corrélation de Spearman proche de $-0,994$.
+
+Ces résultats permettent de définir des configurations
+de réduction des caractéristiques, sans procéder à leur
+suppression définitive avant l'évaluation expérimentale.
+
+\subsection{Analyse des valeurs extrêmes}
+
+Les méthodes IQR, Z-score, Modified Z-score et les
+percentiles ont été utilisées pour identifier les
+observations statistiquement extrêmes.
+
+L'analyse exhaustive a notamment révélé une valeur
+maximale de \texttt{IAT} de 78\,612,003899, alors que
+le maximum observé dans l'échantillon représentatif
+était de 0,109238.
+
+Seulement 634 observations d'entraînement présentent
+une valeur de \texttt{IAT} supérieure à 1.
+
+Les différences importantes entre les méthodes de
+détection démontrent qu'une suppression systématique
+des valeurs extrêmes serait inadaptée au contexte
+de la cybersécurité.
+
+En effet, certaines observations rares peuvent
+caractériser des comportements malveillants.
+Les valeurs extrêmes finies ont donc été conservées,
+leur origine exacte ne pouvant pas être établie à
+partir des seules caractéristiques agrégées.
+
+
+% ============================================================
+% NETWORK TRAFFIC BEHAVIOR
+% ============================================================
+
+\section{Analyse comportementale du trafic réseau}
+
+\subsection{Identification des caractéristiques discriminantes}
+
+Les distributions du trafic normal et malveillant ont
+été comparées à l'aide de la corrélation bisérielle
+de rang, une mesure non paramétrique adaptée aux
+distributions fortement asymétriques.
+
+Sur les 38 caractéristiques évaluées par cette méthode,
+15 présentent une taille d'effet considérée comme forte
+selon les seuils descriptifs retenus.
+
+Les résultats mettent notamment en évidence le
+potentiel discriminant des variables \texttt{Number},
+\texttt{IAT}, \texttt{Rate}, \texttt{HTTPS} et des
+statistiques relatives aux tailles de paquets.
+
+\subsection{Profils comportementaux des familles d'attaques}
+
+L'analyse comportementale a porté sur les sept familles
+d'attaques ainsi que sur le trafic normal.
+
+Les valeurs moyennes et les taux d'activation de
+22 caractéristiques bornées ont été calculés sur les
+31\,504\,304 observations d'entraînement.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/44_attack_family_behavior.png}
+    \caption{Profils comportementaux des différentes
+    familles d'attaques et du trafic normal}
+    \label{fig:attack_behavior_profiles}
+\end{figure}
+
+Les attaques volumétriques de type DDoS et DoS présentent
+généralement des intensités de trafic élevées, tandis que
+certaines attaques applicatives peuvent posséder un
+débit médian inférieur à celui du trafic normal.
+
+Ces observations soulignent les limites d'un détecteur
+reposant uniquement sur des seuils de débit et justifient
+l'utilisation d'une approche multivariée de Machine Learning.
+
+L'analyse des variables creuses a également montré que
+certaines caractéristiques rarement activées peuvent
+contenir une information pertinente pour les classes
+minoritaires. À titre d'exemple, la caractéristique
+\texttt{SSH} présente un taux d'activation de 32,55\,\%
+pour la classe \texttt{DICTIONARYBRUTEFORCE}, contre
+2,37\,\% pour le trafic normal.
+
+La suppression systématique des variables creuses
+n'est donc pas retenue à ce stade.
+
+
+% ============================================================
+% SCIENTIFIC LIMITATIONS
+% ============================================================
+
+\section{Analyse critique du jeu de données}
+
+\subsection{Biais lié à l'agrégation des paquets}
+
+L'analyse exploratoire a mis en évidence une dépendance
+importante entre la variable \texttt{Number} et les
+catégories d'attaques.
+
+La méthodologie de construction de CICIoT2023 repose
+sur des fenêtres d'agrégation dont la taille varie selon
+les catégories de trafic.~\cite{ciciot}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]
+    {figures/40_number_aggregation_analysis.png}
+    \caption{Distribution de la variable Number selon
+    les familles de trafic}
+    \label{fig:number_aggregation_bias}
+\end{figure}
+
+Les résultats montrent que plus de 99\,\% des observations
+des familles DDoS, DoS et Mirai possèdent une valeur
+de \texttt{Number} égale à 100, contrairement au trafic
+normal et aux autres familles, pour lesquelles cette
+variable ne dépasse pas 10.
+
+Cette particularité introduit un risque de
+\textit{shortcut learning}, dans lequel le modèle apprend
+une propriété liée à la construction du jeu de données
+plutôt qu'une signature intrinsèque du trafic malveillant.
+
+Des expérimentations avec et sans cette variable seront
+donc réalisées. Toutefois, sa suppression ne garantit pas
+l'élimination complète du biais, puisque d'autres
+caractéristiques peuvent également être influencées par
+la taille des fenêtres d'agrégation.
+
+\subsection{Ambiguïté des labels et séparabilité des classes}
+
+Une analyse exhaustive des 31\,504\,304 observations
+d'entraînement a permis d'identifier 14\,266\,805 vecteurs
+de caractéristiques distincts.
+
+Certains vecteurs identiques sont associés à plusieurs
+labels, ce qui introduit une ambiguïté de classification.
+
+Afin de quantifier cette limitation, une précision
+maximale empirique, appelée \textit{Empirical Oracle
+Accuracy}, a été calculée :
+
+\begin{equation}
+    A_{\mathrm{oracle}} =
+    \frac{1}{N}
+    \sum_{g=1}^{G}
+    \max_{c} \left(n_{g,c}\right)
+\end{equation}
+
+où $N$ représente le nombre total d'observations,
+$G$ le nombre de groupes de caractéristiques identiques,
+et $n_{g,c}$ le nombre d'observations de classe $c$
+appartenant au groupe $g$.
+
+\begin{table}[H]
+    \centering
+    \caption{Ambiguïté et limites empiriques de classification}
+    \label{tab:classification_limits}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Indicateur} &
+        \textbf{2 classes} &
+        \textbf{8 classes} &
+        \textbf{34 classes} \\
+        \hline
+        Groupes ambigus
+        & 595 & 315\,036 & 370\,425 \\
+
+        Observations concernées
+        & 20\,018 & 9\,279\,887 & 9\,629\,546 \\
+
+        Proportion concernée
+        & 0,0635\,\% & 29,4559\,\% & 30,5658\,\% \\
+
+        Erreur minimale
+        & 0,0063\,\% & 7,1233\,\% & 10,1187\,\% \\
+
+        Oracle Accuracy
+        & 99,9937\,\% & 92,8767\,\% & 89,8813\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {figures/49_empirical_classification_limits.png}
+    \caption{Taux d'erreur minimal empirique selon le
+    niveau de classification}
+    \label{fig:empirical_classification_limits}
+\end{figure}
+
+La principale source d'ambiguïté concerne les familles
+DDoS et DoS, qui partagent 314\,224 groupes de
+caractéristiques identiques.
+
+Ces résultats montrent que la difficulté de classification
+augmente avec la granularité des labels.
+
+Les limites calculées concernent uniquement la population
+d'entraînement analysée et les 39 caractéristiques
+originales. Elles ne constituent ni des performances
+mesurées sur le jeu de test, ni des garanties de
+généralisation sur de nouvelles données.
+
+
+% ============================================================
+% TRANSITION TO DATA PREPARATION
+% ============================================================
+
+\section{Orientations pour la préparation des données}
+
+\subsection{Configurations expérimentales des caractéristiques}
+
+À partir des redondances identifiées et du risque
+de biais associé à la variable \texttt{Number}, six
+configurations expérimentales ont été définies.
+
+Les six configurations sont détaillées dans le tableau~\ref{tab:feature_configurations}, lors de la description du pipeline de préparation.
+
+Ces configurations permettront d'étudier l'influence
+de la réduction dimensionnelle et du retrait de la
+variable \texttt{Number} sur les performances des modèles.
+
+Une vérification du chevauchement des vecteurs entre
+les ensembles sera nécessaire après la réduction des
+caractéristiques et les conversions numériques.
+
+\subsection{Stratégie de prétraitement et d'évaluation}
+
+Les résultats de l'analyse exploratoire conduisent aux
+orientations méthodologiques suivantes :
+
+\begin{itemize}
+    \item conservation du jeu de données principal et
+    des valeurs extrêmes finies ;
+
+    \item application de transformations numériques
+    adaptées à chaque famille de modèles ;
+
+    \item expérimentation de stratégies de pondération
+    des classes et de déduplication de l'entraînement ;
+
+    \item apprentissage des paramètres de prétraitement
+    exclusivement sur les données d'entraînement ;
+
+    \item utilisation de l'ensemble de validation pour
+    la sélection des modèles et de l'ensemble de test
+    pour leur évaluation finale.
+\end{itemize}
+
+Compte tenu du déséquilibre important des classes,
+l'accuracy seule ne constitue pas un indicateur suffisant.
+
+En effet, un classificateur prédisant systématiquement
+la classe majoritaire obtiendrait une accuracy de
+environ 97,6\,\% sur la population d'entraînement binaire.
+
+Le Macro F1-score est donc retenu comme métrique
+principale de comparaison, complété par la Balanced
+Accuracy, les métriques par classe, le taux de faux
+positifs et les matrices de confusion.
+
+\subsection{Bilan de l'analyse exploratoire}
+
+L'analyse exploratoire a permis de caractériser les
+propriétés statistiques et comportementales du trafic,
+d'identifier les redondances entre les caractéristiques
+et de mettre en évidence les principales limites
+scientifiques du jeu de données.
+
+Cette démarche fournit une base méthodologique pour
+la préparation des données et le développement des
+modèles intelligents de détection d'intrusions.
+
+Cependant, les performances obtenues ultérieurement
+sur CICIoT2023 ne pourront pas être directement
+assimilées à des performances sur un réseau agricole
+réel. Une validation sur des données spécifiques à
+ce domaine resterait nécessaire.
+
+
+
+
+
+% =========================================================
+% PHASE 3 — DATA PREPARATION
+% =========================================================
+
+\section{Préparation des données pour la modélisation}
+
+À la suite de l'analyse exploratoire, une chaîne de
+préparation des données a été mise en place afin de rendre
+le jeu de données CICIoT2023 directement exploitable par
+les algorithmes de Machine Learning et de Deep Learning.
+
+Cette préparation vise à garantir la cohérence des
+représentations numériques, la reproductibilité des
+expérimentations et la maîtrise des risques de fuite
+de données entre les ensembles d'apprentissage et
+d'évaluation.
+
+\subsection{Prévention des fuites de données}
+
+La séparation initiale du jeu de données repose sur
+un regroupement des observations possédant des vecteurs
+de caractéristiques identiques. Cette approche limite
+la présence d'observations identiques dans plusieurs
+partitions.
+
+Cependant, la réduction du nombre de caractéristiques
+et la conversion des données du format Float64 vers
+Float32 peuvent produire de nouvelles égalités entre
+des vecteurs initialement distincts.
+
+Afin d'évaluer ce risque, un audit exhaustif a été
+réalisé sur douze représentations, correspondant à
+six configurations de caractéristiques et deux
+précisions numériques.
+
+La représentation commune FS34 en Float32 a révélé
+118\,790 groupes de hachage partagés entre plusieurs
+partitions, impliquant 413\,060 observations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/53_representation_overlap.png}
+    \caption{Chevauchements entre partitions selon
+    les représentations numériques}
+    \label{fig:representation_overlap}
+\end{figure}
+
+Une politique de priorité des partitions a donc été
+adoptée selon l'ordre suivant :
+
+\[
+\text{Train} \succ \text{Validation} \succ \text{Test}
+\]
+
+Cette politique conserve intégralement l'ensemble
+d'apprentissage et exclut des ensembles d'évaluation
+les observations appartenant à des groupes déjà
+présents dans une partition prioritaire.
+
+Aucune observation n'a été transférée entre les
+partitions.
+
+\subsection{Construction de la séparation finale}
+
+L'application de cette politique a conduit à
+l'exclusion de 169\,666 observations, soit environ
+0,377\,\% du jeu de données nettoyé.
+
+La répartition finale est présentée dans le
+tableau~\ref{tab:final_modeling_split}.
+
+\begin{table}[H]
+    \centering
+    \caption{Répartition finale du jeu de données}
+    \label{tab:final_modeling_split}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Partition} &
+        \textbf{Initial} &
+        \textbf{Exclusions} &
+        \textbf{Final} \\
+        \hline
+        Train
+        & 31\,504\,304 & 0 & 31\,504\,304 \\
+        Validation
+        & 6\,722\,918 & 80\,398 & 6\,642\,520 \\
+        Test
+        & 6\,791\,019 & 89\,268 & 6\,701\,751 \\
+        \hline
+        \textbf{Total}
+        & \textbf{45\,018\,241}
+        & \textbf{169\,666}
+        & \textbf{44\,848\,575} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La conservation des distributions de classes a été
+évaluée à l'aide de la distance de variation totale
+(\textit{Total Variation Distance}, TVD), définie par :
+
+\[
+D_{\mathrm{TV}}(P,Q)
+=
+\frac{1}{2}
+\sum_{c=1}^{K}
+\left|P(c)-Q(c)\right|
+\]
+
+où $P$ et $Q$ représentent respectivement les
+distributions des classes avant et après correction,
+et $K$ le nombre de classes.
+
+\begin{table}[H]
+    \centering
+    \caption{Validation de la conservation des distributions}
+    \label{tab:split_distribution_validation}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Indicateur} &
+        \textbf{Validation} &
+        \textbf{Test} \\
+        \hline
+        Distance TVD
+        & 0,005946 & 0,006290 \\
+        Conservation minimale par classe
+        & 93,27\,\% & 92,92\,\% \\
+        Classes représentées
+        & 34/34 & 34/34 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les résultats respectent les seuils d'acceptation
+préalablement définis : une conservation minimale
+de 90\,\% pour chaque classe et une distance TVD
+inférieure ou égale à 0,01.
+
+L'audit final de la représentation commune n'a
+identifié aucun groupe de hachage partagé entre
+les partitions conservées.
+
+\subsection{Encodage des variables cibles}
+
+Afin de couvrir plusieurs niveaux de détection
+d'intrusions, trois variables cibles numériques
+ont été construites à partir du label original.
+
+\begin{table}[H]
+    \centering
+    \caption{Niveaux de classification retenus}
+    \label{tab:target_encoding}
+    \small
+    \begin{tabular}{lcl}
+        \hline
+        \textbf{Classification} &
+        \textbf{Classes} &
+        \textbf{Variable cible} \\
+        \hline
+        Binaire & 2 & \texttt{binary\_target} \\
+        Par famille & 8 & \texttt{family\_target} \\
+        Détaillée & 34 & \texttt{fine\_target} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La classification binaire distingue le trafic
+légitime du trafic malveillant. La classification
+par famille identifie la catégorie générale de
+l'attaque, tandis que la classification détaillée
+permet d'identifier son type spécifique.
+
+Les labels sont encodés sous forme d'indices entiers
+contigus, stockés au format Int8. Les correspondances
+sont sauvegardées dans un fichier JSON afin de garantir
+un encodage et un décodage cohérents pendant
+l'apprentissage, l'évaluation et le déploiement.
+
+L'encodage a été validé sur l'ensemble des
+44\,848\,575 observations retenues.
+
+% =========================================================
+
+\section{Sélection et transformation des caractéristiques}
+
+\subsection{Construction des configurations expérimentales}
+
+Les résultats de l'analyse exploratoire ont permis
+d'identifier plusieurs caractéristiques redondantes,
+ainsi que des variables susceptibles d'introduire
+des biais liés au processus d'agrégation des paquets.
+
+Six configurations expérimentales ont été définies
+afin d'évaluer l'influence de ces caractéristiques
+sur les performances des futurs modèles.
+
+\begin{table}[H]
+    \centering
+    \caption{Configurations expérimentales de caractéristiques}
+    \label{tab:feature_configurations}
+    \small
+    \begin{tabular}{lcp{8cm}}
+        \hline
+        \textbf{Configuration} &
+        \textbf{Dimension} &
+        \textbf{Caractéristiques exclues} \\
+        \hline
+        FS39 & 39 & Aucune \\
+        FS36 & 36 & LLC, Tot size, Variance \\
+        FS38 & 38 & Number \\
+        FS35 & 35 & LLC, Tot size, Variance, Number \\
+        FS35-R & 35 & LLC, ARP, Tot size, Variance \\
+        FS34 & 34 & LLC, ARP, Tot size, Variance, Number \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ces configurations permettent de réaliser une
+étude d'ablation visant à mesurer séparément
+l'influence des redondances et celle de la variable
+\texttt{Number}.
+
+La sélection définitive des caractéristiques sera
+effectuée à partir des performances obtenues sur
+l'ensemble de validation.
+
+\subsection{Encodage des protocoles réseau}
+
+La variable \texttt{Protocol Type} représente un
+identifiant de protocole et ne possède pas de
+signification ordinale.
+
+Un audit exhaustif des 31\,504\,304 observations
+d'apprentissage a identifié six valeurs distinctes :
+
+\[
+\mathcal{P}=\{0,1,2,6,17,47\}
+\]
+
+Le code 2, associé au protocole IGMP dans la
+numérotation des protocoles IP, apparaît seulement
+trois fois dans l'ensemble d'apprentissage.
+
+Ce résultat souligne l'intérêt d'une analyse
+exhaustive pour détecter des catégories très rares
+qui peuvent être absentes des échantillons.
+
+Un encodage de type \textit{One-Hot Encoding}
+a été construit à partir du vocabulaire de
+l'ensemble d'apprentissage.
+
+Cette transformation remplace la caractéristique
+originale par six variables indicatrices, sans
+introduire de relation d'ordre artificielle entre
+les catégories de protocoles.
+
+\subsection{Transformation logarithmique}
+
+L'analyse statistique a révélé une forte asymétrie
+pour plusieurs caractéristiques quantitatives.
+
+Une transformation logarithmique a donc été
+expérimentée sur les variables Rate, IAT,
+Tot sum, Max, Std et Variance.
+
+La transformation utilisée est définie par :
+
+\[
+x_{\mathrm{log}}
+=
+\ln\left(1+\frac{x}{s}\right)
+\]
+
+où $s$ représente un facteur d'échelle positif.
+La valeur $s=1$ est utilisée pour la majorité des
+caractéristiques, tandis que $s=10^{-4}$ est
+retenue expérimentalement pour IAT.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.95\textwidth,
+        height=0.72\textheight,
+        keepaspectratio
+    ]{figures/59_log_transformation_comparison.png}
+    \caption{Comparaison des distributions avant et
+    après transformation logarithmique}
+    \label{fig:log_transformation_comparison}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Évolution du coefficient d'asymétrie}
+    \label{tab:log_skewness}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Caractéristique} &
+        \textbf{Avant transformation} &
+        \textbf{Après transformation} \\
+        \hline
+        Rate     & 14,777 & -2,024 \\
+        IAT      & 10,738 & 3,509 \\
+        Tot sum  & 3,560  & 1,596 \\
+        Max      & 8,719  & 2,136 \\
+        Std      & 8,404  & 2,125 \\
+        Variance & 47,294 & 2,183 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Les résultats obtenus sur l'échantillon représentatif
+d'apprentissage montrent une réduction de
+l'asymétrie absolue pour les six caractéristiques.
+
+Cette amélioration statistique justifie
+l'expérimentation de la transformation logarithmique,
+sans toutefois garantir une amélioration des
+performances prédictives.
+
+\subsection{Standardisation des caractéristiques}
+
+Les modèles sensibles à l'échelle des variables,
+notamment la régression logistique et les réseaux
+de neurones, nécessitent une mise à l'échelle
+appropriée des caractéristiques quantitatives.
+
+La standardisation est définie par :
+
+\[
+z=\frac{x-\mu_{\mathrm{train}}}
+{\sigma_{\mathrm{train}}}
+\]
+
+où $\mu_{\mathrm{train}}$ et
+$\sigma_{\mathrm{train}}$ représentent respectivement
+la moyenne et l'écart-type calculés exclusivement
+sur l'ensemble d'apprentissage.
+
+Deux objets \texttt{StandardScaler} ont été ajustés :
+le premier sur les caractéristiques quantitatives
+originales et le second après application des
+transformations logarithmiques.
+
+Compte tenu du volume des données, la méthode
+\texttt{partial\_fit()} a été utilisée afin de
+calculer progressivement les paramètres de
+standardisation par lots.
+
+Les 22 caractéristiques initialement bornées
+entre 0 et 1 ont été conservées sans
+standardisation systématique.
+
+Aucune observation des ensembles de validation
+et de test n'a été utilisée pour l'ajustement
+des paramètres.
+
+\subsection{Pipelines de prétraitement}
+
+Quatre pipelines expérimentaux ont été construits
+afin d'adapter les représentations numériques
+aux besoins des différents algorithmes.
+
+\begin{table}[H]
+    \centering
+    \caption{Pipelines de prétraitement des caractéristiques}
+    \label{tab:preprocessing_pipelines}
+    \small
+    \begin{tabularx}{\textwidth}{
+        |>{\raggedright\arraybackslash}p{2.8cm}
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}p{4cm}|
+    }
+        \hline
+        \textbf{Pipeline} &
+        \textbf{Transformations} &
+        \textbf{Modèles envisagés} \\
+        \hline
+        RAW32 &
+        Conversion vers Float32 &
+        Arbres, RF, XGBoost \\
+
+        OHE32 &
+        One-Hot Encoding et conversion Float32 &
+        Arbres, RF, XGBoost \\
+
+        STD32 &
+        One-Hot Encoding et standardisation &
+        LR, MLP \\
+
+        LOG\_STD32 &
+        One-Hot Encoding, transformation logarithmique
+        et standardisation &
+        LR, MLP \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+La combinaison des six configurations de
+caractéristiques avec les quatre pipelines
+permet d'obtenir 24 configurations numériques
+expérimentales.
+
+Un nouvel audit exhaustif des chevauchements
+a été effectué après transformation sur la
+représentation commune FS34.
+
+\begin{table}[H]
+    \centering
+    \caption{Audit des représentations communes après transformation}
+    \label{tab:post_transform_overlap}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Pipeline} &
+        \textbf{Groupes distincts} &
+        \textbf{Groupes partagés} \\
+        \hline
+        RAW32      & 20\,008\,905 & 0 \\
+        OHE32      & 20\,008\,905 & 0 \\
+        STD32      & 20\,008\,904 & 0 \\
+        LOG\_STD32 & 20\,008\,905 & 0 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Aucun chevauchement entre partitions n'a été
+détecté dans les représentations auditées.
+La séparation finale a donc été conservée
+sans exclusion supplémentaire.
+
+% =========================================================
+
+\section{Gestion des doublons et du déséquilibre des classes}
+
+\subsection{Stratégie de déduplication}
+
+La présence importante de répétitions exactes
+dans CICIoT2023 peut influencer les performances
+des modèles et augmenter leur coût d'apprentissage.
+
+Une stratégie de déduplication spécifique à
+chaque tâche de classification a été mise en
+place exclusivement sur l'ensemble d'apprentissage.
+
+Deux observations sont considérées comme des
+doublons lorsqu'elles possèdent simultanément :
+
+\begin{itemize}
+    \item les mêmes valeurs pour les 39 caractéristiques
+    originales en Float64 ;
+    \item la même cible pour la tâche de classification
+    considérée.
+\end{itemize}
+
+Cette définition permet de conserver les
+observations possédant des vecteurs identiques
+mais associées à des cibles contradictoires,
+sans effectuer de correction arbitraire
+des labels.
+
+\begin{table}[H]
+    \centering
+    \caption{Résultats de la déduplication du Training Set}
+    \label{tab:training_deduplication}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Tâche} &
+        \textbf{Observations} &
+        \textbf{Après DEDUP} &
+        \textbf{Réduction} \\
+        \hline
+        Binaire
+        & 31\,504\,304 & 14\,267\,400 & 54,71\,\% \\
+        Par famille
+        & 31\,504\,304 & 14\,582\,074 & 53,71\,\% \\
+        Détaillée
+        & 31\,504\,304 & 14\,702\,217 & 53,33\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La déduplication permet de réduire de plus
+de moitié les volumes d'apprentissage tout
+en préservant l'ensemble des classes.
+
+Les ensembles de validation et de test restent
+inchangés par rapport à la séparation finale
+précédemment approuvée.
+
+\subsection{Sous-échantillonnage stratifié}
+
+Malgré la déduplication, un déséquilibre
+important subsiste entre les différentes
+classes de trafic.
+
+Un sous-échantillonnage aléatoire stratifié,
+sans remise, a donc été préparé afin de
+limiter les effectifs des classes majoritaires.
+
+Les plafonds expérimentaux retenus sont de
+250\,000 observations par classe pour la
+classification binaire, 100\,000 pour la
+classification par famille et 50\,000 pour
+la classification détaillée.
+
+Les classes dont les effectifs sont inférieurs
+à ces plafonds sont intégralement conservées.
+
+Quatre stratégies d'apprentissage sont ainsi
+disponibles :
+
+\begin{itemize}
+    \item \textbf{FULL :} population originale
+    d'apprentissage ;
+    \item \textbf{DEDUP :} population dédupliquée ;
+    \item \textbf{FULL\_CAP :} population originale
+    après plafonnement par classe ;
+    \item \textbf{DEDUP\_CAP :} population dédupliquée
+    après plafonnement par classe.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison des populations d'apprentissage}
+    \label{tab:training_strategies}
+    \small
+    \begin{tabular}{lrrr}
+        \hline
+        \textbf{Stratégie} &
+        \textbf{Binaire} &
+        \textbf{Famille} &
+        \textbf{Détaillée} \\
+        \hline
+        FULL
+        & 31\,504\,304 & 31\,504\,304 & 31\,504\,304 \\
+        DEDUP
+        & 14\,267\,400 & 14\,582\,074 & 14\,702\,217 \\
+        FULL\_CAP
+        & 500\,000 & 625\,472 & 1\,260\,462 \\
+        DEDUP\_CAP
+        & 500\,000 & 625\,388 & 1\,260\,121 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/64_imbalance_ratio_comparison.png}
+    \caption{Comparaison des ratios de déséquilibre
+    selon les stratégies d'apprentissage}
+    \label{fig:imbalance_ratio_comparison}
+\end{figure}
+
+Pour la classification détaillée, le ratio
+entre les effectifs de la classe majoritaire
+et de la classe minoritaire passe de
+5\,754,84:1 dans la population FULL à
+59,67:1 après plafonnement.
+
+Aucune observation synthétique n'a été générée.
+Cette décision vise notamment à préserver
+la cohérence des caractéristiques du trafic réseau.
+
+\subsection{Pondération des classes}
+
+En complément du sous-échantillonnage,
+plusieurs stratégies de pondération ont été
+préparées afin de renforcer la contribution
+des classes minoritaires à la fonction de coût.
+
+La pondération équilibrée est définie par :
+
+\[
+w_c=\frac{N}{K\,N_c}
+\]
+
+où $N$ représente le nombre total d'observations,
+$K$ le nombre de classes et $N_c$ l'effectif
+de la classe $c$.
+
+Une variante plus modérée est également
+obtenue à partir de la racine carrée de
+ces poids :
+
+\[
+w_c^{\mathrm{sqrt}}
+=
+\frac{\sqrt{w_c}}
+{\displaystyle
+\frac{1}{N}\sum_{j=1}^{K}N_j\sqrt{w_j}}
+\]
+
+Trois stratégies sont ainsi retenues :
+
+\begin{itemize}
+    \item \texttt{UNIFORM} : poids identiques ;
+    \item \texttt{BALANCED} : pondération équilibrée ;
+    \item \texttt{SQRT\_BALANCED} : pondération modérée.
+\end{itemize}
+
+Les poids sont calculés séparément pour
+chaque tâche et chaque population
+d'apprentissage.
+
+Le choix de la stratégie définitive sera
+réalisé pendant la phase de modélisation
+à partir des performances de validation.
+
+% =========================================================
+
+\section{Construction et validation du jeu de données final}
+
+\subsection{Architecture du dataset canonique}
+
+Afin d'éviter la duplication systématique des
+données pour chaque configuration expérimentale,
+un dataset canonique a été construit au
+format Parquet.
+
+Il conserve les caractéristiques originales
+en Float64, les trois variables cibles
+numériques ainsi que les métadonnées
+nécessaires à la traçabilité des observations.
+
+Des masques binaires de sélection permettent
+de représenter les différentes populations
+d'apprentissage sans dupliquer les vecteurs
+de caractéristiques.
+
+\begin{table}[H]
+    \centering
+    \caption{Structure du dataset canonique}
+    \label{tab:canonical_dataset_structure}
+    \small
+    \begin{tabular}{lc}
+        \hline
+        \textbf{Type de données} &
+        \textbf{Nombre de colonnes} \\
+        \hline
+        Caractéristiques originales & 39 \\
+        Variables cibles & 3 \\
+        Métadonnées de traçabilité & 3 \\
+        Masques de sélection & 3 \\
+        \hline
+        \textbf{Total} & \textbf{48} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/65_model_ready_dataset.png}
+    \caption{Répartition et stockage du dataset
+    prêt pour la modélisation}
+    \label{fig:model_ready_dataset}
+\end{figure}
+
+Le dataset final comprend 189 fichiers Parquet
+répartis entre les trois partitions et occupe
+environ 1,961 Gio grâce à la compression Snappy.
+
+\subsection{Développement d'un moteur de chargement}
+
+Un module Python réutilisable, nommé
+\texttt{model\_data.py}, a été développé afin
+de centraliser le chargement et le prétraitement
+des données.
+
+Ce module permet de sélectionner dynamiquement
+la tâche de classification, la configuration
+des caractéristiques, le pipeline de
+transformation, la population d'apprentissage
+et la stratégie de pondération.
+
+Il fournit directement aux modèles les
+éléments suivants :
+
+\[
+X \in \mathbb{R}^{N \times d},
+\qquad
+y \in \{0,\ldots,K-1\}^{N},
+\qquad
+w \in \mathbb{R}_{+}^{N}
+\]
+
+où $X$ représente la matrice des caractéristiques,
+$y$ le vecteur des cibles et $w$ le vecteur
+des poids individuels.
+
+Les caractéristiques sont fournies au format
+Float32, tandis que les cibles utilisent
+des indices entiers de type Int64.
+
+Le moteur prend en charge le chargement
+complet en mémoire pour les populations
+de taille raisonnable ainsi que le
+chargement progressif par lots pour
+les populations volumineuses.
+
+\subsection{Validation de l'intégrité et de la reproductibilité}
+
+Une procédure de validation finale a été
+mise en place afin de garantir la cohérence
+entre le dataset maître, les données
+canoniques et les artefacts de préparation.
+
+\begin{table}[H]
+    \centering
+    \caption{Résultats de la validation finale des données}
+    \label{tab:final_preparation_validation}
+    \small
+    \begin{tabular}{p{8cm}r}
+        \hline
+        \textbf{Contrôle} &
+        \textbf{Résultat} \\
+        \hline
+        Étapes de préparation contrôlées & 9/9 \\
+        Dépendances entre manifests & 17/17 \\
+        Artefacts vérifiés par SHA-256 & 269/269 \\
+        Fichiers canoniques vérifiés & 189/189 \\
+        Observations comparées avec le master
+        & 44\,848\,575 \\
+        Configurations de prétraitement testées & 24/24 \\
+        Populations d'apprentissage validées & 12/12 \\
+        Tests indépendants de chargement & 5/5 \\
+        Groupes de hachage partagés résiduels & 0 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La comparaison exhaustive a confirmé la
+concordance des caractéristiques numériques,
+des identifiants sources et des variables
+cibles des observations conservées avec
+le dataset maître.
+
+Les empreintes SHA-256 permettent également
+de vérifier que les artefacts correspondent
+aux versions de référence enregistrées
+pendant la préparation.
+
+\subsection{Limites méthodologiques}
+
+Malgré les contrôles réalisés, plusieurs
+limites doivent être prises en considération.
+
+L'absence de vecteurs identiques entre les
+partitions auditées ne garantit pas
+l'indépendance entre les captures réseau
+d'origine.
+
+De plus, certaines caractéristiques peuvent
+refléter les méthodes de collecte et
+d'agrégation propres à CICIoT2023.
+Les contradictions entre labels associées
+à des vecteurs identiques constituent
+également une limite intrinsèque à
+la classification.
+
+Les exclusions réalisées dans les ensembles
+d'évaluation ont légèrement modifié leurs
+distributions initiales. Les performances
+obtenues devront donc être interprétées
+dans le cadre de ce protocole expérimental.
+
+Enfin, une évaluation sur CICIoT2023 ne
+suffit pas à démontrer la capacité de
+généralisation du système sur un réseau
+agricole réel. Une validation sur du trafic
+représentatif de cet environnement serait
+nécessaire.
+
+\subsection{Bilan de la préparation des données}
+
+La chaîne de préparation mise en place a
+permis d'obtenir un jeu de données de
+44\,848\,575 observations, structuré et
+validé pour trois niveaux de classification.
+
+Les différentes configurations de
+caractéristiques, transformations numériques,
+stratégies de déduplication, d'échantillonnage
+et de pondération constituent désormais
+une base expérimentale reproductible.
+
+La prochaine étape consiste à entraîner
+plusieurs modèles supervisés et à comparer
+leurs performances, notamment à travers
+le Macro F1-score, les métriques par classe,
+le taux de faux positifs et les coûts
+computationnels.
+
+
+% ==========================================================
+% PHASE 4 : MACHINE LEARNING
+% ==========================================================
+
+\section{Modélisation par apprentissage automatique}
+\label{sec:machine_learning}
+
+Cette phase vise à développer et à comparer plusieurs modèles
+d'apprentissage automatique pour la détection et la classification
+des intrusions dans les communications IoT. Elle constitue une
+étape centrale du système AgriShield AI, destiné à renforcer
+la sécurité du réseau agricole intelligent.
+
+L'objectif est d'identifier les modèles offrant le meilleur
+compromis entre performances prédictives, capacité de détection
+des attaques minoritaires et contraintes computationnelles.
+
+% ==========================================================
+
+\subsection{Protocole expérimental}
+
+Les expérimentations s'appuient sur le jeu de données CICIoT2023
+préparé précédemment, comprenant 44\,848\,575 observations.
+Trois niveaux de classification sont étudiés : la classification
+binaire (2 classes), la classification par famille (8 classes)
+et la classification détaillée (34 classes).
+
+L'apprentissage est réalisé exclusivement sur les données
+d'entraînement. Les différentes configurations sont comparées
+sur une partition de validation commune de 6\,642\,520 observations,
+sans rééchantillonnage ni modification supplémentaire de sa
+distribution. La partition de test demeure réservée à
+l'évaluation finale.
+
+Les modèles de référence sont initialement entraînés avec
+la configuration FS39, la population DEDUP\_CAP et la pondération
+UNIFORM. Une graine aléatoire fixée à 42 est utilisée afin
+de favoriser la reproductibilité des expérimentations.
+
+\subsubsection{Métriques d'évaluation}
+
+Compte tenu du déséquilibre important entre les classes,
+l'accuracy seule ne constitue pas un indicateur suffisant.
+Le Macro F1-score est donc retenu comme métrique principale,
+car il attribue la même importance à chaque classe,
+indépendamment de son effectif.
+
+Pour une classe $c$, le F1-score est défini par :
+
+\begin{equation}
+    F1_c =
+    2 \times
+    \frac{\mathrm{Precision}_c \times \mathrm{Recall}_c}
+    {\mathrm{Precision}_c + \mathrm{Recall}_c}
+\end{equation}
+
+Le Macro F1-score correspond à la moyenne arithmétique
+des F1-scores des différentes classes :
+
+\begin{equation}
+    F1_{\mathrm{macro}}
+    = \frac{1}{K}\sum_{c=1}^{K} F1_c
+\end{equation}
+
+où $K$ représente le nombre de classes.
+
+L'évaluation est complétée par l'accuracy, la balanced
+accuracy, le Weighted F1-score, les matrices de confusion
+et les métriques individuelles par classe.
+
+Dans le contexte de la détection d'intrusions, une attention
+particulière est accordée au taux de faux positifs (FPR)
+et au taux de faux négatifs (FNR) :
+
+\begin{equation}
+    FPR = \frac{FP}{FP+TN}
+    \qquad
+    FNR = \frac{FN}{FN+TP}
+\end{equation}
+
+Pour les tâches multiclasses, ces deux taux sont calculés
+en regroupant les différentes classes malveillantes dans
+une catégorie commune. Cette approche permet de distinguer
+les erreurs de détection des erreurs d'identification
+du type d'attaque.
+
+% ==========================================================
+
+\subsection{Sélection et configuration des modèles}
+
+Les modèles classiques sont implémentés avec scikit-learn \cite{sklearn}. Plusieurs approches d’apprentissage supervisé sont étudiées
+afin de comparer des mécanismes de décision complémentaires.
+
+\paragraph{Dummy Classifier.}
+
+Le Dummy Classifier constitue une référence non informative
+permettant d'évaluer l'intérêt réel des modèles supervisés.
+Il produit des prédictions sans exploiter les caractéristiques
+du trafic réseau. Plusieurs stratégies de prédiction sont
+évaluées afin d'établir des références pour les trois tâches.
+
+\paragraph{Régression logistique.}
+
+La régression logistique constitue une référence fondée
+sur l'apprentissage de frontières de décision linéaires
+dans l'espace des caractéristiques transformées.
+
+Le pipeline LOG\_STD32 est retenu afin de réduire les
+différences d'échelle et de faciliter l'optimisation numérique.
+
+\paragraph{Arbre de décision.}
+
+L'arbre de décision permet de modéliser des relations
+non linéaires et des interactions entre les caractéristiques
+du trafic réseau. Son fonctionnement repose sur des divisions
+successives de l'espace des données selon un critère
+de réduction de l'impureté.
+
+Sa profondeur est limitée afin de contrôler la complexité
+du modèle et de réduire le risque de surapprentissage.
+
+\paragraph{Forêt aléatoire.}
+
+Random Forest \cite{breiman} combine plusieurs arbres de décision entraînés
+sur des échantillons bootstrap. La sélection aléatoire
+de caractéristiques candidates lors des divisions contribue
+à diversifier les arbres et à réduire la variance du modèle.
+
+Les probabilités de classification sont obtenues par
+agrégation des probabilités individuelles :
+
+\begin{equation}
+    \widehat{P}(y=c \mid x)
+    =
+    \frac{1}{T}
+    \sum_{t=1}^{T} P_t(y=c \mid x)
+\end{equation}
+
+où $T$ désigne le nombre d'arbres de la forêt.
+
+Les modèles fondés sur les arbres utilisent le pipeline RAW32,
+car leur mécanisme de décision ne nécessite pas de
+standardisation préalable des caractéristiques.
+
+\begin{table}[H]
+    \centering
+    \caption{Principaux hyperparamètres des modèles étudiés}
+    \label{tab:ml_hyperparameters}
+    \small
+    \begin{tabularx}{\textwidth}{lXl}
+        \toprule
+        \textbf{Modèle} &
+        \textbf{Hyperparamètre} &
+        \textbf{Valeur} \\
+        \midrule
+
+        Logistic Regression
+        & Solveur & L-BFGS \\
+        & Régularisation & L2 \\
+        & Paramètre $C$ & 1 \\
+        & Itérations maximales & 300 / 1\,000 \\
+
+        \midrule
+
+        Decision Tree
+        & Critère de division & Gini \\
+        & Profondeur maximale & 20 \\
+        & Taille minimale d'une feuille & 5 \\
+        & Taille minimale de division & 10 \\
+
+        \midrule
+
+        Random Forest
+        & Nombre d'arbres & 100 \\
+        & Profondeur maximale & 20 \\
+        & Nombre maximal de feuilles & 4\,096 \\
+        & Taille minimale d'une feuille & 5 \\
+        & Taille minimale de division & 10 \\
+        & Caractéristiques candidates & sqrt \\
+        & Fraction bootstrap & 0,5 \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Ces paramètres constituent les configurations expérimentales de référence. Une optimisation du seuil de décision binaire est étudiée à la section consacrée à l'optimisation ; la recherche exhaustive des hyperparamètres reste hors du périmètre final.
+
+% ==========================================================
+
+\subsection{Comparaison des performances prédictives}
+
+Le tableau~\ref{tab:ml_global_performance} présente les résultats
+des modèles représentatifs évalués sur la partition de validation.
+
+La configuration Random Forest FS38 correspond aux meilleurs
+candidats obtenus après les études d'ablation et de stratégies
+d'entraînement.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison des modèles en Macro F1-score (\%)}
+    \label{tab:ml_global_performance}
+    \small
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Modèle} &
+        \textbf{Binaire} &
+        \textbf{Famille} &
+        \textbf{Détaillée} \\
+        \midrule
+
+        Dummy Classifier
+        & 49,99 & 12,52 & 2,94 \\
+
+        Logistic Regression
+        & 83,65 & 57,78 & 52,80 \\
+
+        Decision Tree
+        & \textbf{88,57} & 66,60 & 58,80 \\
+
+        Random Forest (FS39)
+        & 87,62 & 69,60 & 59,27 \\
+
+        Random Forest (FS38)
+        & 87,61 & \textbf{69,82} & \textbf{59,56} \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        keepaspectratio
+    ]{figures/94_global_ml_model_comparison.png}
+    \caption{Comparaison globale des performances des modèles
+    d'apprentissage automatique}
+    \label{fig:ml_global_performance}
+\end{figure}
+
+Les résultats montrent une amélioration importante par rapport
+aux références Dummy pour les trois tâches de classification.
+
+L'arbre de décision obtient le meilleur Macro F1-score
+en classification binaire, avec 88,57\,\% et une accuracy
+de 98,66\,\%.
+
+Random Forest obtient les meilleures performances pour
+les classifications par famille et détaillée, avec des
+Macro F1-scores respectifs de 69,82\,\% et 59,56\,\%.
+
+La diminution des performances lorsque le nombre de classes
+augmente peut notamment s'expliquer par la similarité
+comportementale entre certaines attaques, le déséquilibre
+des classes et les ambiguïtés présentes dans les données.
+
+La comparaison entre les algorithmes doit toutefois être
+interprétée comme une comparaison de configurations complètes,
+puisque leurs pipelines de prétraitement ne sont pas identiques.
+
+Par ailleurs, les deux modèles multiclasses de régression
+logistique n'ont pas atteint leur critère de convergence
+après 1\,000 itérations. Leurs résultats sont conservés
+comme références expérimentales, avec cette limitation.
+
+% ==========================================================
+
+\subsection{Étude d'ablation des caractéristiques}
+
+L'analyse exploratoire a mis en évidence plusieurs redondances
+entre les caractéristiques ainsi qu'un risque de dépendance
+à la variable \texttt{Number}, susceptible de refléter
+le mécanisme d'agrégation des paquets dans CICIoT2023.
+
+L'analyse de l'importance des caractéristiques montre que
+cette variable représente 93,20\,\% de l'importance totale
+calculée pour l'arbre de décision binaire, contre 17,34\,\%
+pour Random Forest.
+
+Ces résultats motivent une étude d'ablation visant à mesurer
+les conséquences de la suppression de certaines caractéristiques.
+
+Les six configurations définies pendant la préparation des
+données sont comparées en maintenant constants les
+hyperparamètres de Random Forest, la population DEDUP\_CAP,
+le pipeline RAW32 et la pondération UNIFORM.
+
+Au total, 18 configurations expérimentales sont évaluées,
+dont trois modèles de référence réutilisés et quinze
+nouveaux modèles entraînés.
+
+\begin{table}[H]
+    \centering
+    \caption{Influence des configurations de caractéristiques
+    sur le Macro F1-score (\%)}
+    \label{tab:ml_feature_ablation}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Configuration} &
+        \textbf{Binaire} &
+        \textbf{Famille} &
+        \textbf{Détaillée} \\
+        \midrule
+
+        FS39
+        & 87,623 & 69,601 & 59,272 \\
+
+        FS38
+        & 87,613 & \textbf{69,817} & 59,294 \\
+
+        FS36
+        & \textbf{87,645} & 69,627 & \textbf{59,349} \\
+
+        FS35
+        & 87,391 & 69,418 & 59,165 \\
+
+        FS35-R
+        & 87,480 & 69,462 & 59,194 \\
+
+        FS34
+        & 87,527 & 69,471 & 59,059 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La comparaison directe entre FS39 et FS38 permet d'isoler
+l'effet de la suppression de la caractéristique \texttt{Number}.
+
+Cette suppression entraîne une diminution de seulement
+0,011 point de pourcentage en classification binaire,
+tandis que les performances augmentent respectivement
+de 0,216 et 0,022 point pour les classifications par famille
+et détaillée.
+
+L'écart entre FS38 et la meilleure configuration observée
+reste inférieur à 0,06 point de pourcentage pour chacune
+des trois tâches.
+
+La configuration FS38 est donc retenue comme représentation
+commune pour la suite des expérimentations. Elle permet
+de supprimer la dépendance directe à \texttt{Number}
+tout en préservant des performances prédictives comparables.
+
+Cette étude ne permet toutefois pas de conclure à
+l'élimination complète des biais d'agrégation, puisque
+d'autres caractéristiques peuvent contenir des informations
+similaires.
+
+% ==========================================================
+
+\subsection{Influence des stratégies d'entraînement}
+
+Afin d'étudier l'influence de la déduplication et de
+la pondération des classes, les populations FULL\_CAP
+et DEDUP\_CAP sont comparées en utilisant la configuration
+FS38 et le pipeline RAW32.
+
+Les stratégies UNIFORM, BALANCED et SQRT\_BALANCED,
+définies précédemment, sont appliquées aux différentes
+populations d'apprentissage.
+
+Dix-huit configurations sont ainsi comparées.
+La réutilisation des modèles existants et l'équivalence
+des poids pour les populations binaires équilibrées
+permettent de limiter le nombre de nouveaux entraînements
+à onze.
+
+\begin{table}[H]
+    \centering
+    \caption{Influence des stratégies d'entraînement
+    sur le Macro F1-score (\%)}
+    \label{tab:ml_training_strategies}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{llccc}
+        \toprule
+        \textbf{Population} &
+        \textbf{Pondération} &
+        \textbf{Binaire} &
+        \textbf{Famille} &
+        \textbf{Détaillée} \\
+        \midrule
+
+        DEDUP\_CAP & UNIFORM
+        & \textbf{87,613}
+        & \textbf{69,817}
+        & 59,294 \\
+
+        DEDUP\_CAP & BALANCED
+        & \textbf{87,613}
+        & 63,428
+        & 56,000 \\
+
+        DEDUP\_CAP & SQRT\_BALANCED
+        & \textbf{87,613}
+        & 68,062
+        & 59,346 \\
+
+        \midrule
+
+        FULL\_CAP & UNIFORM
+        & 86,989
+        & 68,666
+        & \textbf{59,565} \\
+
+        FULL\_CAP & BALANCED
+        & 86,989
+        & 62,700
+        & 56,340 \\
+
+        FULL\_CAP & SQRT\_BALANCED
+        & 86,989
+        & 66,874
+        & 59,556 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La pondération UNIFORM permet d'obtenir le meilleur Macro F1 pour chaque tâche lorsque toutes les populations étudiées sont considérées. Pour la classification détaillée avec \texttt{DEDUP\_CAP}, \texttt{SQRT\_BALANCED} dépasse toutefois légèrement UNIFORM.
+
+La pondération BALANCED entraîne une diminution significative
+des performances multiclasses. Ce comportement peut
+notamment s'expliquer par une surcompensation du déséquilibre,
+déjà partiellement corrigé par le plafonnement des classes.
+
+Les résultats montrent également que DEDUP\_CAP est
+plus favorable aux classifications binaire et par famille,
+tandis que FULL\_CAP obtient le meilleur résultat
+en classification détaillée.
+
+Cette comparaison porte sur deux stratégies complètes
+de construction des populations d'apprentissage.
+Elle ne permet donc pas d'isoler strictement l'effet
+de la seule suppression des doublons.
+
+\subsubsection{Analyse des attaques minoritaires}
+
+Une analyse spécifique est réalisée sur les dix classes
+les moins représentées dans la population d'entraînement
+originale de la classification détaillée.
+
+Le Macro F1-score et le Macro Recall de ces classes
+permettent d'évaluer leur reconnaissance indépendamment
+des classes majoritaires.
+
+\begin{table}[H]
+    \centering
+    \caption{Performances sur les dix classes minoritaires
+    avec la population FULL\_CAP (\%)}
+    \label{tab:ml_minority_performance}
+    \small
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Pondération} &
+        \textbf{Macro F1} &
+        \textbf{Macro Recall} &
+        \textbf{F1 minimal} \\
+        \midrule
+
+        UNIFORM
+        & \textbf{26,29}
+        & 25,59
+        & 0,00 \\
+
+        BALANCED
+        & 17,53
+        & \textbf{46,83}
+        & 1,35 \\
+
+        SQRT\_BALANCED
+        & 26,17
+        & 31,63
+        & \textbf{3,13} \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        keepaspectratio
+    ]{figures/90_minority_class_strategy_comparison.png}
+    \caption{Influence des stratégies d'entraînement
+    sur la classification des attaques minoritaires}
+    \label{fig:ml_minority_performance}
+\end{figure}
+
+La pondération BALANCED améliore fortement le rappel
+moyen des classes minoritaires, mais entraîne une
+diminution importante de leur Macro F1-score.
+
+La stratégie SQRT\_BALANCED constitue un compromis
+plus intéressant. Elle améliore le rappel moyen
+des classes minoritaires de 6,04 points de pourcentage
+par rapport à UNIFORM, pour une diminution du
+Macro F1-score global de seulement 0,0084 point.
+De plus, certaines attaques non reconnues avec la pondération uniforme, notamment \texttt{UPLOADING\_ATTACK}
+et \texttt{XSS}, obtiennent des F1-scores non nuls
+avec la pondération modérée.
+
+Leurs performances restent néanmoins insuffisantes
+pour envisager une classification fiable en production.
+
+La configuration SQRT\_BALANCED est donc conservée
+comme candidate alternative pour les prochaines phases
+d'optimisation.
+
+% ==========================================================
+
+\subsection{Analyse des performances opérationnelles}
+
+Le choix d'un modèle de détection d'intrusions ne doit
+pas reposer exclusivement sur ses performances prédictives.
+Il doit également tenir compte du coût computationnel
+et des conséquences opérationnelles des erreurs.
+
+Dans un réseau agricole intelligent, un faux positif
+peut générer une alerte injustifiée concernant une
+communication légitime entre des équipements IoT.
+
+À l'inverse, un faux négatif peut laisser passer une
+communication malveillante sans déclencher d'alerte.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison opérationnelle des modèles binaires}
+    \label{tab:ml_operational_performance}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Modèle} &
+        \textbf{FPR (\%)} &
+        \textbf{FNR (\%)} &
+        \textbf{Temps (s)} &
+        \textbf{Taille (Mio)} \\
+        \midrule
+
+        Logistic Regression
+        & 0,1271
+        & 2,2331
+        & 4,12
+        & 0,0012 \\
+
+        Decision Tree
+        & 0,8316
+        & \textbf{1,3518}
+        & 7,98
+        & 0,0808 \\
+
+        Random Forest (FS39)
+        & \textbf{0,0839}
+        & 1,5281
+        & 16,58
+        & 5,3330 \\
+
+        Random Forest (FS38)
+        & 0,0985
+        & 1,5293
+        & 19,78
+        & 5,0816 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Le temps présenté correspond à la durée d'entraînement,
+tandis que la taille représente l'espace occupé par
+le modèle sérialisé sur le disque.
+
+Bien que l'arbre de décision obtienne le meilleur
+Macro F1-score en classification binaire, Random Forest
+FS38 présente un taux de faux positifs nettement inférieur.
+
+Le passage d'un FPR de 0,8316\,\% à 0,0985\,\%
+correspond à une réduction relative d'environ 88,2\,\%
+du taux de fausses alertes.
+
+En revanche, Random Forest nécessite davantage de
+ressources et présente un taux de faux négatifs
+légèrement supérieur.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        keepaspectratio
+    ]{figures/96_ml_computational_comparison.png}
+    \caption{Comparaison des temps d'entraînement
+    et des débits d'inférence}
+    \label{fig:ml_computational_performance}
+\end{figure}
+
+Les mesures computationnelles sont issues des
+expérimentations réalisées pendant cette phase.
+Elles constituent des indicateurs de comparaison,
+mais ne correspondent pas à un benchmark matériel
+strictement contrôlé.
+
+Le débit d'inférence mesuré par lots ne représente
+pas non plus la latence complète d'un système de
+détection en temps réel.
+
+\subsubsection{Analyse multicritère de Pareto}
+
+Une analyse de Pareto est réalisée afin d'identifier
+les configurations non dominées selon plusieurs
+objectifs potentiellement contradictoires :
+
+\begin{itemize}
+    \item maximiser le Macro F1-score ;
+    \item minimiser le taux de faux positifs ;
+    \item minimiser le taux de faux négatifs ;
+    \item limiter la taille du modèle sérialisé.
+\end{itemize}
+
+Un modèle est considéré comme non dominé lorsqu'aucun
+autre modèle ne présente des performances au moins
+équivalentes sur tous les critères et strictement
+meilleures sur au moins un critère.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        keepaspectratio
+    ]{figures/99_ml_pareto_front.png}
+    \caption{Fronts de Pareto selon le Macro F1-score
+    et le taux de faux positifs}
+    \label{fig:ml_pareto_analysis}
+\end{figure}
+
+Cette démarche permet d'identifier les compromis
+entre qualité prédictive et contraintes de détection,
+sans imposer prématurément un modèle unique.
+
+% ==========================================================
+
+\subsection{Sélection des modèles candidats}
+
+À l'issue des expérimentations, Random Forest associé
+à la configuration FS38 est retenu comme référence
+commune pour les phases suivantes.
+
+\begin{table}[H]
+    \centering
+    \caption{Configurations de référence retenues
+    pour la poursuite du projet}
+    \label{tab:ml_selected_candidates}
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Tâche} &
+        \textbf{Population} &
+        \textbf{Accuracy} &
+        \textbf{Macro F1} &
+        \textbf{FPR} \\
+        \midrule
+
+        Binaire
+        & DEDUP\_CAP
+        & 98,50\,\%
+        & 87,61\,\%
+        & 0,10\,\% \\
+
+        Famille
+        & DEDUP\_CAP
+        & 79,82\,\%
+        & 69,82\,\%
+        & 17,56\,\% \\
+
+        Détaillée
+        & FULL\_CAP
+        & 76,57\,\%
+        & 59,56\,\%
+        & 25,25\,\% \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ces trois configurations utilisent le pipeline RAW32,
+la pondération UNIFORM et une forêt de 100 arbres.
+
+Deux modèles supplémentaires sont conservés :
+
+\begin{itemize}
+    \item l'arbre de décision binaire FS39, qui obtient
+    le meilleur Macro F1-score global pour cette tâche ;
+
+    \item Random Forest FS38 avec FULL\_CAP et
+    SQRT\_BALANCED, qui présente un compromis intéressant
+    pour la reconnaissance des attaques minoritaires.
+\end{itemize}
+
+Ces cinq modèles candidats constituent des références
+pour les expérimentations ultérieures. Ils ne représentent
+pas encore la sélection définitive du système.
+
+% ==========================================================
+
+\subsection{Reproductibilité et validation technique}
+
+La phase d'apprentissage automatique a permis de constituer
+un ensemble de 35 modèles prédictifs distincts.
+
+Les configurations, métriques, matrices de confusion
+et résultats expérimentaux sont conservés dans des
+rapports structurés. Les modèles sont sérialisés
+au format Joblib et référencés dans un registre centralisé.
+
+Des empreintes SHA-256 sont utilisées pour vérifier
+l'intégrité des fichiers et assurer la traçabilité
+des dépendances entre les différentes étapes.
+
+Les cinq modèles candidats ont également fait l'objet
+de tests d'inférence après leur rechargement depuis
+les fichiers sauvegardés.
+
+Ces tests ont permis de vérifier la compatibilité
+des caractéristiques d'entrée, des classes de sortie,
+des prédictions et des probabilités produites.
+
+L'ensemble de ces contrôles a été réalisé avec succès,
+sans réentraînement des modèles ni utilisation de
+la partition de test.
+
+% ==========================================================
+
+\subsection{Analyse critique et limites}
+
+Malgré les performances obtenues, plusieurs limites
+expérimentales doivent être prises en considération :
+
+\begin{itemize}
+
+    \item \textbf{Convergence des modèles :}
+    les deux configurations multiclasses de régression
+    logistique n'ont pas atteint leur critère de convergence.
+
+    \item \textbf{Déséquilibre des classes :}
+    certaines attaques minoritaires présentent encore
+    des performances de classification insuffisantes,
+    malgré les stratégies de pondération étudiées.
+
+    \item \textbf{Contraintes computationnelles :}
+    les populations d'apprentissage FULL et DEDUP
+    non plafonnées n'ont pas été comparées pendant
+    cette phase.
+
+    \item \textbf{Robustesse expérimentale :}
+    les expérimentations Random Forest reposent sur
+    une seule graine aléatoire. La variabilité des
+    résultats entre plusieurs initialisations n'a
+    donc pas été quantifiée.
+
+    \item \textbf{Biais du jeu de données :}
+    la suppression de la caractéristique \texttt{Number}
+    ne garantit pas l'élimination de tous les raccourcis
+    prédictifs liés à la construction de CICIoT2023.
+    De plus, l'indépendance entre les captures réseau
+    d'origine n'est pas démontrée.
+
+    \item \textbf{Généralisation :}
+    les résultats sont obtenus dans le cadre du
+    protocole expérimental CICIoT2023. Une validation
+    externe sur du trafic représentatif d'un réseau
+    agricole réel demeure nécessaire.
+
+\end{itemize}
+
+Les résultats présentés correspondent exclusivement
+aux performances de validation. Ils ne doivent donc
+pas être considérés comme des estimations définitives
+des performances du système en production.
+
+% ==========================================================
+
+\subsection{Synthèse}
+
+Cette phase a permis d'établir une base expérimentale
+structurée pour la détection intelligente des intrusions
+dans les communications IoT.
+
+Les résultats mettent en évidence l'intérêt des modèles
+fondés sur les arbres, notamment Random Forest, pour
+la classification du trafic réseau.
+
+L'étude d'ablation a permis de justifier le choix
+de la configuration FS38, tandis que la comparaison
+des stratégies d'entraînement a mis en évidence les
+compromis entre performances globales et reconnaissance
+des attaques minoritaires.
+
+Les modèles candidats constituent des références pour la comparaison avec les réseaux neuronaux, l'optimisation du seuil binaire et la sélection finale.
+
+La sélection définitive sera réalisée à l'issue de ces
+expérimentations, avant l'évaluation finale sur la
+partition de test.
+
+
+
+% ==========================================================
+% PHASE 5 — DEEP LEARNING
+% ==========================================================
+
+\section{Modélisation par apprentissage profond}
+\label{sec:deep_learning}
+
+\subsection{Objectifs et démarche expérimentale}
+
+Cette phase vise à étudier la pertinence des méthodes
+d'apprentissage profond pour la détection et la classification
+des intrusions dans les réseaux IoT.
+
+Deux architectures neuronales adaptées aux données tabulaires
+ont été développées : le perceptron multicouche (MLP) et le
+réseau neuronal résiduel (ResNet).
+
+L'objectif est de comparer leurs performances aux modèles
+d'apprentissage automatique précédemment étudiés, en prenant
+en considération la reconnaissance des attaques minoritaires,
+les erreurs de détection et les contraintes computationnelles.
+
+La démarche expérimentale comprend quatre axes principaux :
+
+\begin{itemize}
+    \item la comparaison des architectures neuronales ;
+    \item l'étude des fonctions de perte et de la pondération
+    des classes ;
+    \item la comparaison des populations d'entraînement ;
+    \item l'analyse des performances prédictives et
+    computationnelles.
+\end{itemize}
+
+% ==========================================================
+\subsection{Environnement et préparation des données}
+
+Les expérimentations ont été réalisées avec PyTorch 2.5.1 \cite{pytorch},
+Python 3.11.9 et une accélération matérielle CUDA 12.1,
+sur un GPU NVIDIA GeForce RTX 4060 Laptop disposant
+de 8 Gio de mémoire vidéo.
+
+Le jeu de caractéristiques FS38 a été conservé afin de
+limiter la dépendance potentielle à la variable
+\texttt{Number}.
+
+Le pipeline \texttt{LOG\_STD32}, ajusté exclusivement sur
+les données d'entraînement, produit 43 caractéristiques
+numériques après encodage, transformation logarithmique
+des variables sélectionnées et standardisation.
+
+Afin de limiter la consommation de mémoire, les populations
+d'entraînement plafonnées sont chargées en RAM, puis
+parcourues par mini-lots mélangés à chaque époque.
+
+La partition de validation, composée de 6\,642\,520
+observations, est parcourue intégralement par chargement
+progressif.
+
+La partition de test, contenant 6\,701\,751 observations,
+reste réservée à l'évaluation finale.
+
+% ==========================================================
+\subsection{Protocole d'entraînement}
+
+L’optimiseur AdamW est fondé sur une régularisation par décroissance des poids découplée \cite{adamw}. 
+Un moteur d'entraînement commun a été développé afin de
+garantir la cohérence des expérimentations.
+
+Le tableau~\ref{tab:dl_protocol} présente les principaux
+hyperparamètres retenus.
+
+\begin{table}[H]
+    \centering
+    \caption{Configuration expérimentale des réseaux neuronaux}
+    \label{tab:dl_protocol}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Paramètre} & \textbf{Valeur} \\
+        \midrule
+        Optimiseur & AdamW \\
+        Learning rate & $10^{-3}$ \\
+        Weight decay & $10^{-4}$ \\
+        Batch size d'entraînement & 4\,096 \\
+        Batch size de validation & 8\,192 \\
+        Nombre maximal d'époques & 30 \\
+        Patience de l'Early Stopping & 5 \\
+        Gradient clipping & 5 \\
+        Précision numérique & FP32 \\
+        Graine aléatoire & 42 \\
+        Threads CPU & 4 \\
+        Métrique de sélection & Macro F1-score \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+À chaque époque, le modèle est évalué sur l'intégralité
+de la partition de validation.
+
+Les métriques sont calculées à partir d'une matrice de
+confusion globale, obtenue par accumulation des matrices
+de confusion de chaque mini-lot :
+
+\begin{equation}
+    C_{\mathrm{global}}
+    =
+    \sum_{b=1}^{B} C_b
+\end{equation}
+
+Cette méthode évite les biais associés à une moyenne
+directe des F1-scores calculés indépendamment sur les
+mini-lots.
+
+Le meilleur état du modèle est sélectionné selon le
+Macro F1 de validation. Un mécanisme d'Early Stopping
+interrompt l'entraînement après cinq époques consécutives
+sans amélioration.
+
+Des checkpoints sont sauvegardés après chaque époque,
+permettant la reprise d'un entraînement interrompu.
+
+% ==========================================================
+\subsection{Perceptron multicouche (MLP)}
+
+Le premier modèle neuronal est un perceptron multicouche
+constitué de trois couches cachées comprenant respectivement
+256, 128 et 64 neurones.
+
+Son architecture générale est définie par :
+
+\begin{equation}
+    43 \longrightarrow 256
+    \longrightarrow 128
+    \longrightarrow 64
+    \longrightarrow K
+\end{equation}
+
+où $K$ représente le nombre de classes de la tâche étudiée :
+
+\begin{equation}
+    K \in \{2,8,34\}
+\end{equation}
+
+Chaque couche cachée combine une transformation linéaire,
+une normalisation par mini-lot (Batch Normalization),
+une activation ReLU et une régularisation Dropout.
+
+Les taux de Dropout retenus sont respectivement
+0,2, 0,2 et 0,1.
+
+Trois modèles indépendants ont été entraînés pour les
+classifications binaire, par famille et détaillée.
+
+Le nombre de paramètres entraînables varie entre
+53\,442 et 55\,522 selon la tâche.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/102_mlp_fine_grained_learning_curves.png}
+    \caption{Évolution de l'apprentissage du MLP pour
+    la classification détaillée}
+    \label{fig:mlp_learning_curves}
+\end{figure}
+
+% ==========================================================
+\subsection{Réseau neuronal résiduel tabulaire}
+
+La seconde architecture s’inspire du principe des connexions résiduelles \cite{resnet} ; elle est adaptée aux données tabulaires. Les connexions résiduelles permettent de transmettre directement
+l'information d'entrée d'un bloc vers sa sortie.
+
+Un bloc résiduel est défini par :
+
+\begin{equation}
+    H(x)=\operatorname{ReLU}\left(x+F(x)\right)
+\end{equation}
+
+où $F(x)$ désigne la transformation neuronale apprise.
+
+L'architecture développée comprend une projection initiale
+vers un espace de dimension 112, deux blocs résiduels
+et une couche de classification finale.
+
+Chaque bloc contient deux transformations linéaires,
+des couches de normalisation et une régularisation
+Dropout de 0,2.
+
+Le nombre de paramètres entraînables varie entre
+56\,898 et 60\,514.
+
+Cette configuration maintient une capacité relativement
+proche de celle du MLP, tout en permettant d'étudier
+l'intérêt d'une architecture résiduelle.
+
+% ==========================================================
+\subsection{Comparaison initiale des architectures}
+
+Les deux architectures ont été comparées avec une
+fonction de perte Cross Entropy, une pondération uniforme
+et les mêmes populations d'entraînement pour chaque tâche.
+
+\begin{table}[H]
+    \centering
+    \caption{Macro F1 des architectures neuronales initiales
+    et de la référence Random Forest FS38}
+    \label{tab:dl_architecture_comparison}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Classification}
+        & \textbf{Random Forest}
+        & \textbf{MLP}
+        & \textbf{ResNet} \\
+        \midrule
+        Binaire
+        & \textbf{87,61\,\%}
+        & 85,63\,\%
+        & 86,30\,\% \\
+        Par famille
+        & \textbf{69,82\,\%}
+        & 68,65\,\%
+        & 67,63\,\% \\
+        Détaillée
+        & \textbf{59,56\,\%}
+        & 58,94\,\%
+        & 58,79\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+L'architecture ResNet étudiée améliore le Macro F1 binaire de 0,67 point de pourcentage par rapport au MLP. Ce gain ne peut toutefois pas être attribué exclusivement aux connexions résiduelles, car les architectures diffèrent également par leur structure et leur nombre de paramètres.
+
+Cependant, cette amélioration n'est pas observée pour
+les deux autres tâches.
+
+Les résultats initiaux ne permettent donc pas de conclure
+à une supériorité systématique du ResNet.
+
+% ==========================================================
+\subsection{Gestion du déséquilibre des classes}
+
+\subsubsection{Fonctions de perte étudiées}
+
+Le déséquilibre important des classes, particulièrement
+dans la classification détaillée, motive l'étude de
+fonctions de perte adaptées.
+
+La Cross Entropy pondérée est définie par :
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{WCE}}
+    =
+    -\frac{1}{B}
+    \sum_{i=1}^{B}
+    w_{y_i}\log(p_{i,y_i})
+\end{equation}
+
+où $w_{y_i}$ représente le poids associé à la classe réelle
+et $p_{i,y_i}$ la probabilité attribuée à cette classe.
+
+Deux stratégies de pondération sont étudiées :
+
+\begin{itemize}
+    \item \texttt{BALANCED}, fondée sur l'inverse
+    de la fréquence des classes ;
+    \item \texttt{SQRT\_BALANCED}, fondée sur l'inverse
+    de la racine carrée de leur fréquence.
+\end{itemize}
+
+Une troisième fonction, appelée Focal Loss \cite{focal}, réduit
+la contribution des observations faciles à classifier :
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{Focal}}
+    =
+    -\frac{1}{B}
+    \sum_{i=1}^{B}
+    w_{y_i}
+    (1-p_{i,y_i})^\gamma
+    \log(p_{i,y_i})
+\end{equation}
+
+Le paramètre de focalisation est fixé à $\gamma=2$.
+
+La fonction de perte de validation reste une Cross Entropy
+non pondérée pour toutes les configurations.
+
+\subsubsection{Résultats expérimentaux}
+
+Dix configurations ont été comparées pour la classification
+détaillée, dont deux références réutilisées et huit nouveaux
+modèles entraînés.
+
+\begin{table}[H]
+    \centering
+    \caption{Influence de la fonction de perte sur
+    le Macro F1 de classification détaillée}
+    \label{tab:dl_loss_comparison}
+    \small
+    \begin{tabular}{llcc}
+        \toprule
+        \textbf{Loss}
+        & \textbf{Pondération}
+        & \textbf{MLP}
+        & \textbf{ResNet} \\
+        \midrule
+        Cross Entropy
+        & Uniform
+        & \textbf{58,94\,\%}
+        & 58,79\,\% \\
+
+        Cross Entropy
+        & Balanced
+        & 54,27\,\%
+        & 54,57\,\% \\
+
+        Cross Entropy
+        & Sqrt Balanced
+        & 58,01\,\%
+        & 58,58\,\% \\
+
+        Focal Loss
+        & Uniform
+        & 58,57\,\%
+        & \textbf{59,16\,\%} \\
+
+        Focal Loss
+        & Sqrt Balanced
+        & 57,77\,\%
+        & 58,92\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La meilleure configuration neuronale pour la classification
+détaillée est obtenue avec le ResNet utilisant la Focal Loss
+et une pondération uniforme.
+
+Son Macro F1 atteint 59,16\,\%, soit une amélioration
+de 0,37 point par rapport au ResNet initial.
+
+En revanche, la pondération Balanced entraîne une
+diminution importante du Macro F1 global.
+
+\subsubsection{Reconnaissance des attaques minoritaires}
+
+L'évaluation des dix classes les moins représentées
+permet de mettre en évidence des compromis qui ne sont
+pas visibles dans les seules métriques globales.
+
+\begin{table}[H]
+    \centering
+    \caption{Performances sur les dix classes minoritaires}
+    \label{tab:dl_minority_comparison}
+    \small
+    \begin{tabularx}{\textwidth}{Xccc}
+        \toprule
+        \textbf{Configuration}
+        & \textbf{Macro F1}
+        & \textbf{Rappel}
+        & \textbf{Rappel nul} \\
+        \midrule
+        RF Uniform
+        & 26,29\,\% & 25,59\,\% & 2 \\
+        RF Balanced
+        & 17,53\,\% & \textbf{46,83\,\%} & 0 \\
+        RF Sqrt Balanced
+        & 26,17\,\% & 31,63\,\% & 0 \\
+        MLP CE Uniform
+        & 26,10\,\% & 26,70\,\% & 2 \\
+        ResNet CE Uniform
+        & 26,68\,\% & 25,89\,\% & 1 \\
+        ResNet Focal Uniform
+        & \textbf{27,05\,\%} & 28,06\,\% & 1 \\
+        ResNet Focal Sqrt Balanced
+        & 25,20\,\% & 33,78\,\% & 0 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+La colonne « Rappel nul » indique le nombre de classes
+minoritaires pour lesquelles aucune observation n'a été
+correctement reconnue dans sa classe spécifique.
+
+Le ResNet avec Focal Loss et pondération uniforme
+obtient le meilleur Macro F1 minoritaire parmi les
+configurations comparées.
+
+La pondération Sqrt Balanced permet, quant à elle,
+d'obtenir un rappel non nul pour les dix classes
+minoritaires, au prix d'une légère diminution des
+performances globales.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/118_dl_loss_minority_heatmap.png}
+    \caption{Influence des fonctions de perte sur
+    la reconnaissance des attaques minoritaires}
+    \label{fig:dl_minority_heatmap}
+\end{figure}
+
+Un rappel non nul ne constitue toutefois pas une garantie
+de fiabilité opérationnelle.
+
+% ==========================================================
+\subsection{Influence de la population d'entraînement}
+
+Deux stratégies de constitution des populations
+d'entraînement ont été comparées :
+
+\begin{itemize}
+    \item \texttt{FULL\_CAP} : population plafonnée
+    issue des observations d'entraînement complètes ;
+    \item \texttt{DEDUP\_CAP} : population plafonnée
+    après déduplication des vecteurs identiques associés
+    à une même classe.
+\end{itemize}
+
+Cette étude comprend huit configurations, dont quatre
+modèles réutilisés et quatre nouveaux entraînements.
+
+\begin{table}[H]
+    \centering
+    \caption{Influence des populations d'entraînement
+    sur le Macro F1}
+    \label{tab:dl_training_population}
+    \small
+    \begin{tabularx}{\textwidth}{Xcc}
+        \toprule
+        \textbf{Configuration}
+        & \textbf{FULL\_CAP}
+        & \textbf{DEDUP\_CAP} \\
+        \midrule
+        Binary -- ResNet CE
+        & 85,35\,\% & \textbf{86,30\,\%} \\
+
+        Family -- MLP CE
+        & 67,43\,\% & \textbf{68,65\,\%} \\
+
+        Fine-grained -- ResNet Focal Uniform
+        & \textbf{59,16\,\%} & 58,55\,\% \\
+
+        Fine-grained -- ResNet Focal Sqrt Balanced
+        & \textbf{58,92\,\%} & 57,99\,\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Les résultats favorisent DEDUP\_CAP pour les
+classifications binaire et par famille, tandis que
+FULL\_CAP reste préférable pour la classification détaillée.
+
+Cette tendance est cohérente avec les résultats obtenus
+pendant la phase Machine Learning.
+
+Elle concerne néanmoins les configurations testées et
+ne permet pas d'isoler strictement l'effet de la
+déduplication de celui de la constitution des populations.
+
+% ==========================================================
+\subsection{Comparaison globale entre Machine Learning
+et Deep Learning}
+
+Les résultats des 35 modèles classiques et des 18 réseaux
+neuronaux ont été consolidés dans un registre expérimental
+unique.
+
+Les trois références Dummy sont également conservées,
+portant le nombre total de résultats comparables à 56.
+
+\begin{table}[H]
+    \centering
+    \caption{Meilleurs modèles ML et DL par tâche}
+    \label{tab:best_ml_dl}
+    \small
+    \begin{tabular}{llclc}
+        \toprule
+        \textbf{Tâche}
+        & \textbf{ML}
+        & \textbf{F1}
+        & \textbf{DL}
+        & \textbf{F1} \\
+        \midrule
+        Binary
+        & DT FS39
+        & \textbf{88,57\,\%}
+        & ResNet
+        & 86,30\,\% \\
+
+        Family
+        & RF FS38
+        & \textbf{69,82\,\%}
+        & MLP
+        & 68,65\,\% \\
+
+        Fine-grained
+        & RF FS38
+        & \textbf{59,56\,\%}
+        & ResNet Focal
+        & 59,16\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/122_ml_dl_global_comparison.png}
+    \caption{Comparaison globale des meilleurs modèles
+    Machine Learning et Deep Learning}
+    \label{fig:global_ml_dl_comparison}
+\end{figure}
+
+Les modèles classiques restent les plus performants selon
+le Macro F1 global pour les trois tâches.
+
+Toutefois, l'écart entre les deux paradigmes diminue
+lorsque la granularité de classification augmente,
+atteignant seulement 0,41 point de pourcentage pour
+la classification détaillée.
+
+Cette comparaison porte sur des configurations complètes.
+Les pipelines de prétraitement et les budgets de recherche
+n'étant pas strictement identiques, elle ne démontre pas
+une supériorité intrinsèque d'un paradigme.
+
+% ==========================================================
+\subsection{Analyse computationnelle}
+
+Neuf candidats distincts ont été sélectionnés pour
+une évaluation computationnelle contrôlée.
+
+Les benchmarks ont été réalisés sur CPU pour les neuf
+modèles et sur GPU pour les trois candidats neuronaux.
+
+Cinq tailles de mini-lots ont été étudiées :
+1, 32, 256, 1\,024 et 8\,192 observations.
+
+Chaque configuration comprend cinq passages de
+préchauffage et vingt mesures de latence, soit
+1\,200 mesures chronométrées au total. Les latences sont estimées à partir de vingt répétitions sur un seul environnement matériel, sur des entrées prétraitées. Le surcoût du parallélisme Random Forest à quatre threads est inclus ; aucune comparaison à un thread n’a été réalisée.
+
+\begin{table}[H]
+    \centering
+    \caption{Performances computationnelles CPU des
+    principaux candidats}
+    \label{tab:dl_computational_performance}
+    \small
+    \begin{tabularx}{\textwidth}{Xrrr}
+        \toprule
+        \textbf{Modèle}
+        & \textbf{P95 (ms)}
+        & \textbf{Obs./s}
+        & \textbf{Mio} \\
+        \midrule
+        DT Binary
+        & 0,127 & 5\,601\,751 & 0,081 \\
+
+        RF Binary
+        & 24,645 & 39\,173 & 5,082 \\
+
+        ResNet Binary
+        & 0,459 & 590\,963 & 0,239 \\
+
+        RF Family
+        & 24,938 & 39\,859 & 25,214 \\
+
+        MLP Family
+        & 0,500 & 877\,971 & 0,220 \\
+
+        RF Fine Uniform
+        & 24,832 & 36\,786 & 38,443 \\
+
+        ResNet Fine Focal
+        & 0,625 & 294\,790 & 0,254 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+La latence P95 est mesurée pour une observation
+individuelle, tandis que le débit correspond à des
+mini-lots de 1\,024 observations.
+
+Le ResNet Fine-grained est environ 151 fois plus compact
+que le Random Forest correspondant.
+
+Il atteint également un débit d'environ 724\,363
+observations par seconde sur GPU pour un mini-lot
+de 1\,024 observations.
+
+Ces résultats mettent en évidence l'intérêt des réseaux
+neuronaux lorsque les contraintes de stockage et de
+traitement groupé sont importantes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/128_dl_gpu_speedup.png}
+    \caption{Influence de la taille des mini-lots
+    sur l'accélération GPU}
+    \label{fig:dl_gpu_speedup}
+\end{figure}
+
+Les mesures montrent que le GPU n'est pas systématiquement
+plus rapide que le CPU, notamment pour les prédictions
+individuelles.
+
+Les temps mesurés excluent l'extraction initiale des
+caractéristiques et le prétraitement des données.
+Ils ne correspondent donc pas à la latence complète
+d'un IDS déployé.
+
+% ==========================================================
+\subsection{Analyse probabiliste de la détection binaire}
+
+Les probabilités de classification des trois candidats
+binaires ont été évaluées sur l'intégralité de la
+partition de validation.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison probabiliste des candidats binaires}
+    \label{tab:binary_probability_metrics}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Modèle}
+        & \textbf{ROC-AUC}
+        & \textbf{AP Attack}
+        & \textbf{AP Benign} \\
+        \midrule
+        Decision Tree
+        & 0,995005 & 0,999853 & 0,724376 \\
+
+        Random Forest
+        & \textbf{0,997909}
+        & \textbf{0,999950}
+        & \textbf{0,898332} \\
+
+        ResNet
+        & 0,997166 & 0,999932 & 0,870313 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\textwidth]
+    {figures/130_candidate_binary_roc_curves.png}
+    \caption{Courbes ROC des trois candidats binaires}
+    \label{fig:binary_roc_comparison}
+\end{figure}
+
+Random Forest présente les meilleures performances
+probabilistes, malgré un Macro F1 inférieur à celui
+du Decision Tree au seuil de décision actuel.
+
+Cette observation justifie l'étude ultérieure des
+seuils de classification.
+
+La classe Attack représentant environ 97,63\,\% de
+la partition de validation, les valeurs élevées de
+l'Average Precision doivent être interprétées en tenant
+compte de cette prévalence.
+
+% ==========================================================
+\subsection{Sélection multicritère des candidats}
+
+Une analyse de Pareto a été réalisée afin d'étudier
+les compromis entre les performances prédictives et
+computationnelles.
+
+Six objectifs ont été considérés :
+
+\begin{itemize}
+    \item maximiser le Macro F1-score ;
+    \item minimiser le taux de faux positifs ;
+    \item minimiser le taux de faux négatifs ;
+    \item minimiser la latence individuelle P95 ;
+    \item maximiser le débit de prédiction ;
+    \item minimiser la taille du modèle sérialisé.
+\end{itemize}
+
+Les neuf candidats étudiés sont non dominés selon
+ces critères au sein de leurs tâches respectives.
+
+Ils sont donc conservés pour les phases suivantes,
+sans effectuer de sélection définitive du modèle
+de production.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/131_candidate_operational_pareto.png}
+    \caption{Projection de l'analyse de Pareto
+    des candidats sur CPU}
+    \label{fig:dl_operational_pareto}
+\end{figure}
+
+% ==========================================================
+\subsection{Validation finale et reproductibilité}
+
+La phase Deep Learning a été clôturée par un audit
+d'intégrité des artefacts expérimentaux et des modèles
+sauvegardés.
+
+\begin{table}[H]
+    \centering
+    \caption{Bilan de validation de la phase Deep Learning}
+    \label{tab:dl_final_validation}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Indicateur}
+        & \textbf{Résultat} \\
+        \midrule
+        Étapes validées & 10/10 \\
+        Modèles neuronaux distincts & 18 \\
+        Époques cumulées & 379 \\
+        Artefacts vérifiés & 155 \\
+        Tests d'inférence CPU & 24/24 \\
+        Tests d'inférence GPU & 18/18 \\
+        Checkpoints validés & 18/18 \\
+        Candidats ML et DL retenus & 9 \\
+        Observations de test utilisées & 0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Les 18 modèles neuronaux occupent au total environ
+4,30 Mio sous leur forme sérialisée.
+
+La compatibilité des modèles a été vérifiée sur
+1\,024 observations de validation par modèle.
+
+Les classes prédites sur CPU et GPU concordent
+pour l'ensemble des observations de contrôle
+des 18 réseaux neuronaux.
+
+Un registre centralisé des modèles et un manifest
+final assurent la traçabilité des expérimentations
+et la préparation de la phase suivante.
+
+% ==========================================================
+\subsection{Limites et perspectives}
+
+Malgré les résultats obtenus, plusieurs limites doivent
+être considérées :
+
+\begin{itemize}
+    \item les expérimentations reposent sur une seule
+    graine aléatoire ;
+    \item seules des populations d'entraînement
+    plafonnées ont été étudiées ;
+    \item les architectures et hyperparamètres neuronaux
+    n'ont pas fait l'objet d'une optimisation exhaustive ;
+    \item les sélections successives exploitent la même
+    partition de validation ;
+    \item certaines attaques minoritaires restent
+    difficilement reconnaissables ;
+    \item la généralisation à un réseau agricole réel
+    n'a pas encore été démontrée.
+\end{itemize}
+
+La partition de test demeure intégralement réservée
+à l'évaluation finale afin de limiter les biais liés
+à la sélection des modèles.
+
+% ==========================================================
+\subsection{Synthèse de la phase Deep Learning}
+
+Cette phase a permis de développer et de comparer
+18 réseaux neuronaux adaptés à la classification
+du trafic réseau IoT.
+
+Les résultats montrent que les méthodes classiques
+conservent actuellement un avantage en Macro F1 global.
+
+Cependant, les réseaux neuronaux présentent des
+avantages significatifs en matière de compacité,
+de rapidité d'inférence et, pour certaines configurations,
+de reconnaissance des attaques minoritaires.
+
+Le ResNet utilisant la Focal Loss constitue notamment
+une alternative pertinente pour la classification
+détaillée, grâce à un compromis favorable entre
+performances prédictives et coût computationnel.
+
+Ces résultats constituent une base expérimentale pour l'optimisation du seuil de décision, la sélection des modèles définitifs et leur évaluation finale sur la partition de test.
+
+
+
+
+
+% ==========================================================
+% OPTIMISATION ET ÉVALUATION FINALE
+% ==========================================================
+\section{Optimisation du seuil de décision}
+\label{sec:threshold_optimization}
+
+L'analyse probabiliste de la section précédente a montré que le Random Forest
+binaire FS38 présente une excellente capacité de discrimination
+(ROC-AUC de 0,997909 sur la validation). Une étude complémentaire a donc été
+menée pour déterminer si l'ajustement de son seuil de décision pouvait
+améliorer les performances sans réentraîner le modèle.
+
+\subsection{Méthodologie}
+
+Soit $s(x)$ le score attribué par le modèle à la classe Attack pour une
+observation $x$. La règle étudiée est définie par :
+\begin{equation}
+    \widehat{y}_{\tau}(x)=
+    \begin{cases}
+        \mathrm{Attack}, & s(x)\geq\tau,\\
+        \mathrm{Benign}, & s(x)<\tau.
+    \end{cases}
+\end{equation}
+La recherche du seuil a été réalisée uniquement sur les 6\,642\,520
+observations de validation. Les 305\,898 seuils distincts admissibles,
+issus des scores, ont été comparés à partir des taux de la courbe ROC
+et des matrices de confusion correspondantes. Le critère principal est
+la maximisation du Macro F1, puis la minimisation du FPR en cas d'égalité.
+La partition de test n'a pas été consultée durant cette étude.
+
+\subsection{Résultats et choix opérationnel}
+
+Le seuil sélectionné par ce critère est $\tau=0{,}0729887662$.
+Le tableau~\ref{tab:final_threshold_optimization} compare la règle native
+\texttt{predict} du modèle et la règle à seuil ajusté.
+
+\begin{table}[H]
+    \centering
+    \caption{Effet de l'optimisation du seuil binaire sur la validation}
+    \label{tab:final_threshold_optimization}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Métrique} & \textbf{RF original} & \textbf{RF optimisé} \\
+        \midrule
+        Accuracy & 98,5046\,\% & \textbf{99,2039\,\%} \\
+        Macro F1 & 87,6125\,\% & \textbf{91,8194\,\%} \\
+        FPR & \textbf{0,0985\,\%} & 11,4944\,\% \\
+        FNR & 1,5293\,\% & \textbf{0,5365\,\%} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Le gain de Macro F1 est de 4,2069 points de pourcentage. Le taux de faux
+négatifs diminue, mais le taux de faux positifs est multiplié par environ
+117. Ainsi, un gain global en classification ne correspond pas
+nécessairement à une amélioration du fonctionnement d'un système de
+supervision, pour lequel une accumulation de fausses alertes peut être
+problématique.
+
+Pour la sélection finale, une limite indicative de FPR binaire de 1\,\%
+a été fixée sur la validation. Cette limite constitue un choix de conception
+pour le projet et non une exigence validée sur une exploitation réelle.
+Le seuil optimisé ne respecte pas ce critère. La règle native du Random Forest
+est donc conservée. L'étude reste documentée en tant qu'expérimentation
+complémentaire ; aucun modèle n'a été réentraîné ou modifié.
+
+Les résultats et leur traçabilité sont conservés dans
+\texttt{49\_model\_optimization\_results.csv} et
+\texttt{49\_model\_optimization\_manifest.json}.
+
+% ==========================================================
+\section{Sélection et évaluation finale des modèles}
+\label{sec:final_test_evaluation}
+
+\subsection{Sélection avant consultation du test}
+
+La sélection finale est réalisée à partir des neuf candidats issus des
+comparaisons précédentes, exclusivement selon les résultats de validation.
+Le jeu FS38 est retenu pour exclure la caractéristique \texttt{Number},
+identifiée comme un raccourci potentiel lié à la construction du dataset.
+Parmi les Random Forest FS38 utilisant le pipeline \texttt{RAW32}, le
+meilleur Macro F1 est recherché pour chaque tâche, sous la contrainte
+supplémentaire de FPR inférieur ou égal à 1\,\% pour la classification binaire.
+Ce périmètre de sélection favorise des modèles classiques homogènes et
+rechargeables sur CPU ; il ne constitue pas une recherche exhaustive du
+meilleur compromis parmi toutes les configurations possibles.
+
+\begin{table}[H]
+    \centering
+    \caption{Configurations finales figées avant l'évaluation sur test}
+    \label{tab:final_selected_models}
+    \small
+    \begin{tabularx}{\textwidth}{lXXr}
+        \toprule
+        \textbf{Tâche} & \textbf{Modèle} & \textbf{Population} & \textbf{Macro F1 (val.)} \\
+        \midrule
+        Binaire & Random Forest FS38 & \texttt{DEDUP\_CAP} & 87,6125\,\% \\
+        Par famille & Random Forest FS38 & \texttt{DEDUP\_CAP} & 69,8173\,\% \\
+        Détaillée & Random Forest FS38 & \texttt{FULL\_CAP} & 59,5646\,\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Les trois modèles utilisent la pondération \texttt{UNIFORM} et la règle
+native de prédiction. La sélection est enregistrée avec les références des
+modèles et leurs empreintes SHA-256 dans
+\texttt{50\_final\_model\_selection.json} avant le chargement des
+observations de test. Aucun seuil ni modèle n'est ajusté après consultation
+des résultats de cette partition.
+
+\subsection{Protocole d'évaluation finale}
+
+Les 6\,701\,751 observations de test sont évaluées intégralement pour
+chacune des trois tâches, sans sous-échantillonnage et sans pondération de
+l'évaluation. Les modèles sont rechargés depuis leurs fichiers sauvegardés
+et les données sont lues par blocs via le moteur de chargement commun.
+Les matrices de confusion sont accumulées sur la partition entière.
+Au total, 20\,105\,253 prédictions modèle-observation sont réalisées,
+correspondant à trois passages sur la même partition de test et non à
+20 millions d'observations distinctes.
+
+\subsection{Performances sur la partition de test}
+
+\begin{table}[H]
+    \centering
+    \caption{Performances finales des modèles Random Forest sur test}
+    \label{tab:final_test_metrics}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Métrique} & \textbf{Binaire} & \textbf{Famille} & \textbf{Détaillée} \\
+        \midrule
+        Accuracy & 98,5046\,\% & 80,0677\,\% & 76,7690\,\% \\
+        Macro F1 & 87,5246\,\% & 69,9266\,\% & 59,4244\,\% \\
+        FPR & 0,1100\,\% & 17,3270\,\% & 25,0469\,\% \\
+        FNR & 1,5287\,\% & 0,3496\,\% & 0,2785\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Stabilité du Macro F1 entre validation et test}
+    \label{tab:final_validation_test}
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Tâche} & \textbf{Validation} & \textbf{Test} & \textbf{Écart (points)} \\
+        \midrule
+        Binaire & 87,6125\,\% & 87,5246\,\% & $-0{,}0879$ \\
+        Par famille & 69,8173\,\% & 69,9266\,\% & $+0{,}1093$ \\
+        Détaillée & 59,5646\,\% & 59,4244\,\% & $-0{,}1403$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]
+    {figures/132_final_validation_test_comparison.png}
+    \caption{Comparaison du Macro F1 sur validation et test après fixation des modèles}
+    \label{fig:final_validation_test}
+\end{figure}
+
+Les écarts absolus de Macro F1 restent inférieurs à 0,15 point pour les
+trois tâches. Cette stabilité témoigne d'une cohérence des performances
+sur les partitions internes du corpus. Elle ne démontre pas une capacité
+de généralisation à de nouvelles captures indépendantes ni au trafic réel
+d'une exploitation agricole.
+
+\subsection{Analyse des erreurs de sécurité}
+
+Pour la classification binaire, le rappel de la classe Attack est de
+98,4713\,\% et la spécificité (reconnaissance du trafic légitime) est de
+99,8900\,\%. Ces valeurs correspondent respectivement à $1-\mathrm{FNR}$
+et $1-\mathrm{FPR}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]
+    {figures/133_final_binary_confusion_matrix.png}
+    \caption{Matrice de confusion binaire normalisée sur la partition de test}
+    \label{fig:final_binary_cm}
+\end{figure}
+
+Pour les tâches multiclasse, les FPR et FNR sont calculés après regroupement
+des classes malveillantes en une seule catégorie. Une erreur entre deux
+familles d'attaques est donc une erreur de classification, mais pas
+nécessairement une erreur de détection binaire. Les FPR élevés des modèles
+Family et Fine-grained limitent leur utilisation autonome comme systèmes
+d'alerte. Les trois modèles ont été évalués indépendamment ; une cascade
+combinant leurs décisions n'a pas été évaluée.
+
+\subsection{Reconnaissance des attaques minoritaires}
+
+\begin{table}[H]
+    \centering
+    \caption{Performances des dix classes minoritaires sur le test détaillé}
+    \label{tab:final_minority_test}
+    \small
+    \begin{tabularx}{\textwidth}{Xrrr}
+        \toprule
+        \textbf{Type d'attaque} & \textbf{Effectif} & \textbf{Rappel} & \textbf{F1} \\
+        \midrule
+        Backdoor Malware & 457 & 3,94\,\% & 7,47\,\% \\
+        Browser Hijacking & 856 & 20,56\,\% & 32,26\,\% \\
+        Command Injection & 700 & 21,71\,\% & 33,55\,\% \\
+        DDoS HTTP Flood & 4\,028 & 72,77\,\% & 77,83\,\% \\
+        DDoS Slowloris & 3\,324 & 97,08\,\% & 54,47\,\% \\
+        Dictionary Brute Force & 1\,843 & 28,38\,\% & 37,42\,\% \\
+        Recon Ping Sweep & 325 & 2,46\,\% & 4,46\,\% \\
+        SQL Injection & 751 & 5,19\,\% & 9,63\,\% \\
+        Uploading Attack & 180 & 0,00\,\% & 0,00\,\% \\
+        XSS & 519 & 0,19\,\% & 0,38\,\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+La reconnaissance détaillée de certaines attaques reste insuffisante,
+notamment pour Uploading Attack, XSS et Recon Ping Sweep. L'absence de
+rappel pour Uploading Attack signifie qu'aucune observation de cette classe
+n'a été reconnue sous son étiquette exacte ; elle ne permet pas de conclure
+que toutes ces observations échappent également au modèle binaire.
+Le déséquilibre des classes et la proximité de certaines représentations
+limitent la capacité de discrimination fine. Une amélioration ciblée de
+ces classes constitue une perspective prioritaire.
+
+% ==========================================================
+\section{Interprétabilité des modèles et traçabilité}
+\label{sec:final_explainability}
+
+L'importance des caractéristiques des trois Random Forest a été extraite
+à partir de la diminution moyenne d'impureté (Mean Decrease in Impurity,
+MDI). Cette mesure agrège la contribution des variables aux séparations
+réalisées dans les arbres de décision, puis normalise les contributions.
+Les dix caractéristiques les mieux classées par tâche sont présentées
+à la figure~\ref{fig:final_feature_importance}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/136_final_feature_importance.png}
+    \caption{Importance globale des dix premières caractéristiques des modèles finaux}
+    \label{fig:final_feature_importance}
+\end{figure}
+
+La figure met en évidence une importance élevée de HTTPS pour la tâche binaire. Les statistiques de tailles de paquets, les indicateurs TCP et les informations de protocole occupent également une place notable dans les classifications plus détaillées. Ces résultats décrivent les variables exploitées par les modèles, et non des relations causales.
+
+Cette analyse renseigne sur les variables utilisées par les modèles déjà
+entraînés. La MDI peut toutefois favoriser certaines variables continues ou
+à forte cardinalité et répartir l'importance entre variables corrélées. Elle
+ne démontre pas un lien causal et ne fournit pas une explication individuelle
+de chaque prédiction. Aucun calcul SHAP ou LIME n'est revendiqué.
+
+Le tableau~\ref{tab:final_artifacts} synthétise les fichiers de référence
+produits lors de la clôture expérimentale.
+
+\begin{table}[H]
+    \centering
+    \caption{Artefacts de référence de l'évaluation finale}
+    \label{tab:final_artifacts}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.55\textwidth}X}
+        \toprule
+        \textbf{Fichier} & \textbf{Rôle} \\
+        \midrule
+        \texttt{50\_final\_model\_selection.json} & Sélection figée avant test \\
+        \texttt{50\_final\_test\_results.csv} & Métriques globales \\
+        \texttt{50\_final\_test\_per\_class.csv} & Métriques par classe \\
+        \texttt{50\_final\_test\_confusion\_matrices.csv} & Matrices de confusion \\
+        \texttt{50\_final\_feature\_importance.csv} & Importance MDI \\
+        \texttt{50\_final\_minority\_performance.csv} & Analyse des classes rares \\
+        \texttt{50\_final\_evaluation\_manifest.json} & Clôture et empreintes d'intégrité \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Le manifest final confirme l'évaluation des trois modèles, l'absence de
+nouvel entraînement et la vérification des artefacts expérimentaux.
+Le code source, les configurations, les modèles sauvegardés et les
+rapports permettent de retracer la démarche et de préparer une démonstration
+à partir des notebooks.
+
+% ==========================================================
+\section{Périmètre final, limites et perspectives}
+
+Les deux volets du projet sont complémentaires : la simulation Packet
+Tracer répond aux besoins de connectivité et de sécurisation de
+l'exploitation, tandis qu'AgriShield AI étudie la détection d'intrusions à
+partir du corpus de référence CICIoT2023. Ils n'ont pas été reliés à un
+flux réel de capture et de prédiction. L'application web, le déploiement en
+production et l'étude de modèles de boosting avancés ont été écartés du
+périmètre de livraison. Les exigences de modélisation, d'évaluation et
+d'analyse critique sont traitées dans les notebooks et ce rapport.
+
+Les principales limites sont la dépendance à un seul corpus et à une
+seule graine aléatoire, l'absence d'une séparation garantie par capture,
+le déséquilibre du trafic, les populations d'entraînement plafonnées,
+les performances faibles sur certaines classes rares et l'absence de
+validation opérationnelle sur un réseau agricole réel. L'élimination des
+chevauchements exacts entre partitions ne garantit pas l'indépendance des
+observations au niveau des captures. Les benchmarks excluent également
+l'extraction des caractéristiques du trafic.
+
+À terme, une validation sur des captures indépendantes et représentatives,
+une amélioration des classes minoritaires et l'étude d'un pipeline de
+surveillance intégrant la capture réseau et la détection constituent des
+perspectives pertinentes. Toute modification des modèles ou des seuils
+nécessiterait un nouveau protocole d'évaluation indépendant.
+
+% ==========================================================
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Ce projet de fin de module a permis de concevoir une infrastructure réseau
+agricole intelligente et d'étudier une approche d'intelligence artificielle
+pour la détection des attaques ciblant les communications IoT.
+
+La première partie s'appuie sur Cisco Packet Tracer et comprend la
+segmentation de cinq VLAN, le routage inter-VLAN, la configuration DHCP
+et Wi-Fi, la supervision de neuf objets IoT et la mise en place de mesures
+de sécurité. Les tests décrits dans le premier chapitre valident le
+fonctionnement de l'infrastructure dans le cadre de la simulation.
+
+La seconde partie, AgriShield AI, repose sur un corpus initial de
+45\,019\,243 observations et un dataset canonique de 44\,848\,575
+observations. Une démarche progressive a conduit à comparer 35 modèles
+classiques et 18 réseaux neuronaux, complétés par trois références Dummy.
+L'analyse des caractéristiques, des stratégies d'entraînement, des fonctions
+de perte, des performances computationnelles et du seuil de décision a
+permis de sélectionner trois Random Forest avant l'évaluation finale.
+
+Sur le test réservé, le Macro F1 atteint 87,5246\,\% en binaire,
+69,9266\,\% par famille et 59,4244\,\% en classification détaillée.
+Le modèle binaire présente un FPR de 0,1100\,\% et un rappel des attaques
+de 98,4713\,\%. Les résultats détaillés soulignent néanmoins la difficulté
+de reconnaître certaines attaques rares et justifient une analyse critique
+plutôt qu'une interprétation fondée uniquement sur l'Accuracy.
+
+L'apport principal du travail réside dans la complémentarité entre la
+conception réseau et une démarche expérimentale de détection, reproductible
+à partir des artefacts conservés. Il constitue une preuve de concept
+académique et non un IDS opérationnel validé en conditions réelles.
+La capture de trafic agricole, l'intégration des modèles et leur validation
+sur une infrastructure indépendante restent des perspectives futures.
+
+
+
+
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{Bibliographie}
+\begin{thebibliography}{99}
+\bibitem{cahier} I. Boukrouh, \emph{Projet de fin de module : Réseaux et protocoles de communication}, ENSA Tétouan, année universitaire 2026--2027. Cahier des charges fourni, pp. 1--2 et sujet 7.
+\bibitem{ciciot} E. C. Pinto Neto, S. Dadkhah, R. Ferreira, A. Zohourian, R. Lu et A. A. Ghorbani, « CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment », \emph{Sensors}, vol. 23, n\textsuperscript{o} 13, art. 5941, 2023. \url{https://doi.org/10.3390/s23135941}.
+\bibitem{unb} Canadian Institute for Cybersecurity, University of New Brunswick, \emph{CICIoT2023 Dataset}. \url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}.
+\bibitem{cisco} Cisco, \emph{Catalyst 2960 Series Switches --- Software Configuration Guide}. Documentation des VLAN, ACL et mécanismes de sécurité des ports. \url{https://www.cisco.com/c/en/us/support/switches/catalyst-2960-series-switches/series.html}.
+\bibitem{parquet} Apache Software Foundation, \emph{Apache Parquet Documentation}. \url{https://parquet.apache.org/docs/}.
+\bibitem{breiman} L. Breiman, « Random Forests », \emph{Machine Learning}, vol. 45, pp. 5--32, 2001. \url{https://doi.org/10.1023/A:1010933404324}.
+\bibitem{sklearn} Scikit-learn developers, \emph{Scikit-learn User Guide}. Modèles supervisés, prétraitement et métriques. \url{https://scikit-learn.org/stable/user_guide.html}.
+\bibitem{pytorch} PyTorch contributors, \emph{PyTorch 2.5 Documentation}. \url{https://docs.pytorch.org/docs/2.5/}.
+\bibitem{adamw} I. Loshchilov et F. Hutter, « Decoupled Weight Decay Regularization », \emph{International Conference on Learning Representations}, 2019. \url{https://arxiv.org/abs/1711.05101}.
+\bibitem{resnet} K. He, X. Zhang, S. Ren et J. Sun, « Deep Residual Learning for Image Recognition », \emph{IEEE Conference on Computer Vision and Pattern Recognition}, 2016, pp. 770--778. \url{https://doi.org/10.1109/CVPR.2016.90}.
+\bibitem{focal} T.-Y. Lin, P. Goyal, R. Girshick, K. He et P. Dollár, « Focal Loss for Dense Object Detection », \emph{IEEE International Conference on Computer Vision}, 2017, pp. 2980--2988. \url{https://doi.org/10.1109/ICCV.2017.324}.
+\end{thebibliography}
+\appendix
+\chapter{Guide de démonstration}\small
+\section{Vérification de l'infrastructure réseau}
+Les commandes ci-dessous constituent un aide-mémoire de vérification, issu des opérations décrites dans le chapitre réseau. Les configurations complètes sont à consulter dans le fichier Packet Tracer, à joindre séparément à la livraison.
+\begin{table}[H]
+\centering\small
+\caption{Commandes de contrôle et objectifs}
+\begin{tabularx}{\textwidth}{@{}p{0.48\textwidth}X@{}}
+\toprule\textbf{Commande} & \textbf{Objectif}\\\midrule
+\texttt{show vlan brief} & VLAN et affectation des ports\\
+\texttt{show interfaces trunk} & État et VLAN transportés sur le trunk\\
+\texttt{show ip interface brief} & Adresses et état des interfaces\\
+\texttt{show ip dhcp pool} & Configuration des pools DHCP\\
+\texttt{show access-lists} & Règles et compteurs des ACL\\
+\texttt{show interfaces status} & État des ports du switch\\
+\texttt{show port-security address} & Adresses MAC sécurisées\\
+\texttt{ping 192.168.40.10} & Vérification de la connectivité vers le serveur IoT\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Pour la soutenance, la démonstration réseau peut présenter la topologie, les objets enregistrés, la commande manuelle d'un arroseur et les communications permises ou refusées par les ACL.
+\section{Reproduction des résultats IA}
+Les notebooks sont organisés suivant l'ordre expérimental : initialisation, acquisition, analyse exploratoire, préparation, Machine Learning, Deep Learning, optimisation et évaluation finale. L'exécution suppose l'installation des dépendances Python, l'accès au corpus CICIoT2023 \cite{unb} et la disponibilité des données prétraitées et artefacts attendus par le moteur \texttt{src/model\_data.py}.
+
+Pour une démonstration sans réentraînement, utiliser les notebooks déjà exécutés et les modèles sauvegardés. Le manifest \texttt{50\_final\_evaluation\_manifest.json} et les rapports de test décrits au chapitre 2 documentent les résultats définitifs. Les empreintes SHA-256 permettent de vérifier l'intégrité des artefacts ; elles ne dispensent pas de vérifier la compatibilité des dépendances et des chemins sur une nouvelle machine.
+
+
+\end{document}

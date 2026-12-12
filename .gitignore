@@ -42,3 +42,5 @@ Thumbs.db
 rapport/*
 !rapport/rapport_reseau_ai.pdf
 !rapport/rapport_reseau_ai.tex
+
+.release/git-verification/
