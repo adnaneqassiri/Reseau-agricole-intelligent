@@ -109,7 +109,19 @@ Ce projet porte sur la conception, la simulation et la sécurisation d'un résea
 
 Le premier volet consiste à concevoir et à valider une infrastructure sous Cisco Packet Tracer. Elle comprend cinq VLAN, le routage inter-VLAN, les services DHCP, les communications Wi-Fi, la supervision de neuf objets connectés et des mécanismes de protection des accès. Six règles fondées sur des seuils de température permettent de configurer l'automatisation de l'irrigation.
 
-Le second volet, AgriShield AI, étudie la détection d'intrusions à partir du corpus CICIoT2023. Une chaîne de préparation des données aboutit à 44\,848\,575 observations réparties en ensembles d'entraînement, de validation et de test. Les expérimentations comparent 35 modèles classiques et 18 réseaux neuronaux, complétés par trois références Dummy. La sélection des trois Random Forest finaux repose exclusivement sur la validation.
+Le second volet, AgriShield AI, étudie la détection 
+d'intrusions à partir du corpus CICIoT2023. Une chaîne 
+de préparation des données aboutit à 44\,848\,575 
+observations réparties en ensembles d'entraînement, 
+de validation et de test. Les expérimentations reposent 
+sur trois algorithmes de Machine Learning (Logistic 
+Regression, Decision Tree et Random Forest) et deux 
+architectures de Deep Learning (MLP et ResNet), évalués 
+selon différentes configurations expérimentales et 
+comparés à des modèles de référence Dummy. La sélection 
+des trois modèles Random Forest finaux repose 
+exclusivement sur les performances obtenues sur la 
+partition de validation.
 
 L'évaluation sur les 6\,701\,751 observations de test par modèle donne des Macro F1-scores de 87,52\,\%, 69,93\,\% et 59,42\,\% pour les classifications binaire, par famille et détaillée. Le modèle binaire atteint une exactitude de 98,50\,\% et un taux de faux positifs de 0,11\,\%.
 
@@ -120,7 +132,15 @@ L'évaluation sur les 6\,701\,751 observations de test par modèle donne des Mac
 \phantomsection\addcontentsline{toc}{chapter}{Abstract}
 This project addresses the design, simulation and security of a smart agricultural network incorporating Internet of Things (IoT) devices for environmental monitoring and irrigation automation.
 
-The networking component uses Cisco Packet Tracer to simulate five VLANs, inter-VLAN routing, DHCP, Wi-Fi connectivity, nine connected devices and access protection mechanisms. The artificial intelligence component, AgriShield AI, investigates network intrusion detection using CICIoT2023. A reproducible data preparation pipeline produces 44,848,575 observations. Thirty-five classical machine learning models and eighteen neural networks are compared, alongside three dummy baselines.
+The networking component uses Cisco Packet Tracer to simulate five VLANs, 
+inter-VLAN routing, DHCP, Wi-Fi connectivity, nine connected devices and access protection mechanisms. 
+The artificial intelligence component, AgriShield AI, investigates network intrusion detection using CICIoT2023. 
+A reproducible data preparation pipeline produces 44,848,575 observations. 
+Three machine learning algorithms (Logistic Regression, 
+Decision Tree and Random Forest) and two deep learning 
+architectures (MLP and ResNet) are evaluated under 
+different experimental configurations and compared 
+against dummy baselines.
 
 Three Random Forest models are selected on the validation partition before final testing. Each is evaluated on 6,701,751 held-out observations. The binary, attack-family and fine-grained tasks achieve Macro F1-scores of 87.52\%, 69.93\% and 59.42\%, respectively. Binary classification reaches 98.50\% accuracy and a 0.11\% false positive rate.
 
@@ -3562,8 +3582,11 @@ de production.
 \subsection{Synthèse de la phase Deep Learning}
 
 Cette phase a permis de développer et de comparer
-18 réseaux neuronaux adaptés à la classification
-du trafic réseau IoT.
+deux architectures neuronales, MLP et ResNet,
+adaptées à la classification du trafic réseau IoT.
+Ces architectures ont été évaluées selon différentes
+configurations de fonctions de perte, de pondération
+des classes et de populations d'entraînement.
 
 Les résultats montrent que les méthodes classiques
 conservent actuellement un avantage en Macro F1 global.
@@ -3883,13 +3906,20 @@ et Wi-Fi, la supervision de neuf objets IoT et la mise en place de mesures
 de sécurité. Les tests décrits dans le premier chapitre valident le
 fonctionnement de l'infrastructure dans le cadre de la simulation.
 
-La seconde partie, AgriShield AI, repose sur un corpus initial de
-45\,019\,243 observations et un dataset canonique de 44\,848\,575
-observations. Une démarche progressive a conduit à comparer 35 modèles
-classiques et 18 réseaux neuronaux, complétés par trois références Dummy.
-L'analyse des caractéristiques, des stratégies d'entraînement, des fonctions
-de perte, des performances computationnelles et du seuil de décision a
-permis de sélectionner trois Random Forest avant l'évaluation finale.
+La seconde partie, AgriShield AI, repose sur un corpus
+initial de 45\,019\,243 observations et un dataset
+canonique de 44\,848\,575 observations.
+La démarche expérimentale s'appuie sur trois algorithmes
+de Machine Learning (Logistic Regression, Decision Tree
+et Random Forest) et deux architectures de Deep Learning
+(MLP et ResNet), comparés à des références Dummy.
+L'analyse des caractéristiques, des stratégies
+d'entraînement, des fonctions de perte, des performances
+computationnelles et du seuil de décision a permis de
+retenir Random Forest avec la configuration FS38 pour
+les trois niveaux de classification : binaire, par famille
+et détaillée, avant l'évaluation finale sur la partition
+de test.
 
 Sur le test réservé, le Macro F1 atteint 87,5246\,\% en binaire,
 69,9266\,\% par famille et 59,4244\,\% en classification détaillée.
