@@ -39,8 +39,8 @@ Thumbs.db
 
 
 # LaTeX report
-rapport/*
-!rapport/rapport_reseau_ai.pdf
-!rapport/rapport_reseau_ai.tex
+rapport_de_projet/*
+!rapport_de_projet/rapport_reseau_ai.pdf
+!rapport_de_projet/rapport_reseau_ai.tex
 
 .release/git-verification/
