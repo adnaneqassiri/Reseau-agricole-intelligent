@@ -1222,6 +1222,12 @@ utilisés conjointement afin d'identifier les relations
 linéaires et monotones entre les caractéristiques
 numériques.
 
+La variable \texttt{Protocol Type} a été exclue de
+l'analyse des corrélations, car ses codes représentent
+des catégories nominales sans ordre numérique.
+L'analyse porte ainsi sur 38 caractéristiques,
+soit $\binom{38}{2}=703$ paires distinctes.
+
 L'analyse de 703 paires de variables a permis d'identifier
 21 paires présentant une corrélation absolue supérieure
 ou égale à 0,90 selon au moins l'une des deux méthodes.
@@ -1314,6 +1320,11 @@ Les résultats mettent notamment en évidence le
 potentiel discriminant des variables \texttt{Number},
 \texttt{IAT}, \texttt{Rate}, \texttt{HTTPS} et des
 statistiques relatives aux tailles de paquets.
+
+Cette analyse est réalisée sur l'échantillon représentatif
+de 300\,000 observations issu de l'ensemble d'entraînement.
+La variable \texttt{Protocol Type} est exclue en raison
+de sa nature catégorielle nominale.
 
 \subsection{Profils comportementaux des familles d'attaques}
 
@@ -1523,8 +1534,7 @@ Compte tenu du déséquilibre important des classes,
 l'accuracy seule ne constitue pas un indicateur suffisant.
 
 En effet, un classificateur prédisant systématiquement
-la classe majoritaire obtiendrait une accuracy de
-environ 97,6\,\% sur la population d'entraînement binaire.
+la classe majoritaire obtiendrait une accuracy d'environ 97,6\,\% sur la population d'entraînement binaire.
 
 Le Macro F1-score est donc retenu comme métrique
 principale de comparaison, complété par la Balanced
@@ -3026,6 +3036,15 @@ La démarche expérimentale comprend quatre axes principaux :
 % ==========================================================
 \subsection{Protocole d'entraînement}
 
+Les deux architectures neuronales utilisent
+la configuration FS38 associée au pipeline
+\texttt{LOG\_STD32}. L'encodage One-Hot de
+la variable \texttt{Protocol Type} remplace
+une caractéristique par six variables
+indicatrices. La dimension finale des
+entrées est ainsi égale à $38-1+6=43$
+caractéristiques.
+
 L’optimiseur AdamW est fondé sur une régularisation par décroissance des poids découplée \cite{adamw}. 
 Un moteur d'entraînement commun a été développé afin de
 garantir la cohérence des expérimentations.
@@ -3424,12 +3443,15 @@ déduplication de celui de la constitution des populations.
 \subsection{Comparaison globale entre Machine Learning
 et Deep Learning}
 
-Les résultats des 35 modèles classiques et des 18 réseaux
-neuronaux ont été consolidés dans un registre expérimental
-unique.
+Les résultats des trois algorithmes de Machine Learning
+(Logistic Regression, Decision Tree et Random Forest)
+et des deux architectures de Deep Learning (MLP et ResNet)
+ont été consolidés dans un registre expérimental unique.
 
-Les trois références Dummy sont également conservées,
-portant le nombre total de résultats comparables à 56.
+Les différentes configurations expérimentales sont
+comparées sur une partition de validation commune,
+en conservant les références Dummy comme base
+de comparaison.
 
 \begin{table}[H]
     \centering
