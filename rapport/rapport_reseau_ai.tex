@@ -113,7 +113,6 @@ Le second volet, AgriShield AI, étudie la détection d'intrusions à partir du 
 
 L'évaluation sur les 6\,701\,751 observations de test par modèle donne des Macro F1-scores de 87,52\,\%, 69,93\,\% et 59,42\,\% pour les classifications binaire, par famille et détaillée. Le modèle binaire atteint une exactitude de 98,50\,\% et un taux de faux positifs de 0,11\,\%.
 
-Cette étude met en évidence les compromis entre précision de classification, reconnaissance des attaques rares et coût computationnel. Les deux volets restent indépendants sur le plan opérationnel : aucune intégration à un flux réseau réel ni validation sur une exploitation agricole réelle n'est revendiquée.
 
 \medskip\textbf{Mots-clés :} Agriculture intelligente, IoT, sécurité réseau, Cisco Packet Tracer, IDS, Machine Learning, Deep Learning, CICIoT2023, Random Forest.
 
@@ -124,8 +123,6 @@ This project addresses the design, simulation and security of a smart agricultur
 The networking component uses Cisco Packet Tracer to simulate five VLANs, inter-VLAN routing, DHCP, Wi-Fi connectivity, nine connected devices and access protection mechanisms. The artificial intelligence component, AgriShield AI, investigates network intrusion detection using CICIoT2023. A reproducible data preparation pipeline produces 44,848,575 observations. Thirty-five classical machine learning models and eighteen neural networks are compared, alongside three dummy baselines.
 
 Three Random Forest models are selected on the validation partition before final testing. Each is evaluated on 6,701,751 held-out observations. The binary, attack-family and fine-grained tasks achieve Macro F1-scores of 87.52\%, 69.93\% and 59.42\%, respectively. Binary classification reaches 98.50\% accuracy and a 0.11\% false positive rate.
-
-The results highlight trade-offs between classification performance, minority-class recognition and computational cost. The network simulation and the intrusion detection experiments are complementary but are not connected to a live traffic pipeline; external generalization to real agricultural networks remains unverified.
 
 \medskip\textbf{Keywords:} Smart agriculture, IoT, network security, intrusion detection, machine learning, deep learning, CICIoT2023, Random Forest.
 
@@ -634,64 +631,7 @@ visant à identifier les familles d'attaques, et la classification
 détaillée, permettant de reconnaître les différents types
 d'attaques.
 
-\section{Environnement technique et organisation du projet}
 
-\subsection{Technologies utilisées}
-
-La mise en œuvre de la solution repose sur un environnement
-Python modulaire, adapté au traitement de données volumineuses
-et au développement de modèles d'intelligence artificielle.
-
-Le tableau \ref{tab:ai_technologies} présente les principales
-technologies mobilisées durant les premières phases du projet.
-
-\begin{table}[H]
-    \centering
-    \caption{Principales technologies utilisées}
-    \label{tab:ai_technologies}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|l|p{9cm}|}
-        \hline
-        \textbf{Technologie} & \textbf{Utilisation} \\
-        \hline
-        Python & Développement du pipeline de traitement
-        et d'analyse des données. \\
-        \hline
-        Pandas & Manipulation, nettoyage et agrégation
-        des données. \\
-        \hline
-        NumPy & Calcul numérique et validation des
-        caractéristiques réseau. \\
-        \hline
-        Matplotlib et Seaborn & Analyse graphique et
-        visualisation des données. \\
-        \hline
-        PyArrow & Conversion et manipulation des
-        fichiers Parquet. \\
-        \hline
-        Jupyter Notebook & Développement expérimental
-        et documentation des traitements. \\
-        \hline
-        Git & Gestion des versions du projet. \\
-        \hline
-    \end{tabular}
-\end{table}
-
-\subsection{Organisation du pipeline}
-
-Afin de garantir la modularité et la reproductibilité des
-expérimentations, le projet est organisé selon une architecture
-séparant les données brutes, les données prétraitées, les notebooks
-d'analyse, les modèles et les rapports générés.
-
-Le pipeline global comprend l'acquisition des données, leur
-validation, le nettoyage, l'analyse exploratoire, la préparation
-des ensembles d'apprentissage, la modélisation et l'évaluation
-des performances.
-
-Cette organisation permet de préserver les données originales,
-de contrôler les transformations appliquées et de faciliter la
-reproduction des résultats expérimentaux.
 
 \section{Acquisition et préparation du jeu de données}
 
@@ -1098,48 +1038,7 @@ d'entrée des modèles. Elles sont exclusivement destinées
 à la gestion des groupes d'observations et à la traçabilité
 du pipeline de traitement.
 
-\subsection{Validation de l'intégrité des données}
 
-Une validation exhaustive des fichiers Parquet a été réalisée
-après leur génération. Elle repose sur la comparaison des
-observations nettoyées avec les données sources, le contrôle
-des types numériques, la vérification des labels et le recalcul
-des identifiants de groupes.
-
-Les résultats obtenus sont synthétisés dans le
-tableau \ref{tab:final_integrity}.
-
-\begin{table}[H]
-    \centering
-    \caption{Résultats de la validation finale du dataset}
-    \label{tab:final_integrity}
-    \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|l|r|}
-        \hline
-        \textbf{Indicateur de validation} &
-        \textbf{Résultat} \\
-        \hline
-        Fichiers Parquet validés & 63/63 \\
-        Observations validées & 45\,018\,241 \\
-        Caractéristiques conservées & 39/39 \\
-        Classes préservées & 34/34 \\
-        Taux de conservation des observations & 99,99777\,\% \\
-        Valeurs numériques invalides & 0 \\
-        Divergences numériques CSV--Parquet & 0 \\
-        Divergences de labels & 0 \\
-        Divergences des positions sources & 0 \\
-        Divergences des identifiants de groupes & 0 \\
-        \hline
-        \textbf{Statut global} & \textbf{Validé} \\
-        \hline
-    \end{tabular}
-\end{table}
-
-Des empreintes cryptographiques SHA-256 ont également été
-générées pour chacun des fichiers Parquet. Associées à un
-manifest décrivant la version, la structure et les
-caractéristiques du dataset, elles permettent de contrôler
-son intégrité lors des futures expérimentations.
 
 \subsection{Bilan de la préparation des données}
 
@@ -1187,8 +1086,7 @@ d'entraînement et d'évaluation.
 Une stratégie de séparation par groupes de caractéristiques
 identiques a donc été adoptée. Chaque groupe est affecté
 de manière déterministe à un seul ensemble à l'aide d'une
-fonction de mélange SplitMix64, initialisée avec une graine
-aléatoire égale à 42.
+fonction de mélange SplitMix64.
 
 \begin{table}[H]
     \centering
@@ -2018,11 +1916,11 @@ aux besoins des différents algorithmes.
         \hline
         RAW32 &
         Conversion vers Float32 &
-        Arbres, RF, XGBoost \\
+        Arbres, RF \\
 
         OHE32 &
         One-Hot Encoding et conversion Float32 &
-        Arbres, RF, XGBoost \\
+        Arbres, RF \\
 
         STD32 &
         One-Hot Encoding et standardisation &
@@ -2041,33 +1939,7 @@ caractéristiques avec les quatre pipelines
 permet d'obtenir 24 configurations numériques
 expérimentales.
 
-Un nouvel audit exhaustif des chevauchements
-a été effectué après transformation sur la
-représentation commune FS34.
 
-\begin{table}[H]
-    \centering
-    \caption{Audit des représentations communes après transformation}
-    \label{tab:post_transform_overlap}
-    \small
-    \begin{tabular}{lrr}
-        \hline
-        \textbf{Pipeline} &
-        \textbf{Groupes distincts} &
-        \textbf{Groupes partagés} \\
-        \hline
-        RAW32      & 20\,008\,905 & 0 \\
-        OHE32      & 20\,008\,905 & 0 \\
-        STD32      & 20\,008\,904 & 0 \\
-        LOG\_STD32 & 20\,008\,905 & 0 \\
-        \hline
-    \end{tabular}
-\end{table}
-
-Aucun chevauchement entre partitions n'a été
-détecté dans les représentations auditées.
-La séparation finale a donc été conservée
-sans exclusion supplémentaire.
 
 % =========================================================
 
@@ -2341,78 +2213,6 @@ de taille raisonnable ainsi que le
 chargement progressif par lots pour
 les populations volumineuses.
 
-\subsection{Validation de l'intégrité et de la reproductibilité}
-
-Une procédure de validation finale a été
-mise en place afin de garantir la cohérence
-entre le dataset maître, les données
-canoniques et les artefacts de préparation.
-
-\begin{table}[H]
-    \centering
-    \caption{Résultats de la validation finale des données}
-    \label{tab:final_preparation_validation}
-    \small
-    \begin{tabular}{p{8cm}r}
-        \hline
-        \textbf{Contrôle} &
-        \textbf{Résultat} \\
-        \hline
-        Étapes de préparation contrôlées & 9/9 \\
-        Dépendances entre manifests & 17/17 \\
-        Artefacts vérifiés par SHA-256 & 269/269 \\
-        Fichiers canoniques vérifiés & 189/189 \\
-        Observations comparées avec le master
-        & 44\,848\,575 \\
-        Configurations de prétraitement testées & 24/24 \\
-        Populations d'apprentissage validées & 12/12 \\
-        Tests indépendants de chargement & 5/5 \\
-        Groupes de hachage partagés résiduels & 0 \\
-        \hline
-    \end{tabular}
-\end{table}
-
-La comparaison exhaustive a confirmé la
-concordance des caractéristiques numériques,
-des identifiants sources et des variables
-cibles des observations conservées avec
-le dataset maître.
-
-Les empreintes SHA-256 permettent également
-de vérifier que les artefacts correspondent
-aux versions de référence enregistrées
-pendant la préparation.
-
-\subsection{Limites méthodologiques}
-
-Malgré les contrôles réalisés, plusieurs
-limites doivent être prises en considération.
-
-L'absence de vecteurs identiques entre les
-partitions auditées ne garantit pas
-l'indépendance entre les captures réseau
-d'origine.
-
-De plus, certaines caractéristiques peuvent
-refléter les méthodes de collecte et
-d'agrégation propres à CICIoT2023.
-Les contradictions entre labels associées
-à des vecteurs identiques constituent
-également une limite intrinsèque à
-la classification.
-
-Les exclusions réalisées dans les ensembles
-d'évaluation ont légèrement modifié leurs
-distributions initiales. Les performances
-obtenues devront donc être interprétées
-dans le cadre de ce protocole expérimental.
-
-Enfin, une évaluation sur CICIoT2023 ne
-suffit pas à démontrer la capacité de
-généralisation du système sur un réseau
-agricole réel. Une validation sur du trafic
-représentatif de cet environnement serait
-nécessaire.
 
 \subsection{Bilan de la préparation des données}
 
@@ -3139,82 +2939,8 @@ Ces cinq modèles candidats constituent des références
 pour les expérimentations ultérieures. Ils ne représentent
 pas encore la sélection définitive du système.
 
-% ==========================================================
 
-\subsection{Reproductibilité et validation technique}
 
-La phase d'apprentissage automatique a permis de constituer
-un ensemble de 35 modèles prédictifs distincts.
-
-Les configurations, métriques, matrices de confusion
-et résultats expérimentaux sont conservés dans des
-rapports structurés. Les modèles sont sérialisés
-au format Joblib et référencés dans un registre centralisé.
-
-Des empreintes SHA-256 sont utilisées pour vérifier
-l'intégrité des fichiers et assurer la traçabilité
-des dépendances entre les différentes étapes.
-
-Les cinq modèles candidats ont également fait l'objet
-de tests d'inférence après leur rechargement depuis
-les fichiers sauvegardés.
-
-Ces tests ont permis de vérifier la compatibilité
-des caractéristiques d'entrée, des classes de sortie,
-des prédictions et des probabilités produites.
-
-L'ensemble de ces contrôles a été réalisé avec succès,
-sans réentraînement des modèles ni utilisation de
-la partition de test.
-
-% ==========================================================
-
-\subsection{Analyse critique et limites}
-
-Malgré les performances obtenues, plusieurs limites
-expérimentales doivent être prises en considération :
-
-\begin{itemize}
-
-    \item \textbf{Convergence des modèles :}
-    les deux configurations multiclasses de régression
-    logistique n'ont pas atteint leur critère de convergence.
-
-    \item \textbf{Déséquilibre des classes :}
-    certaines attaques minoritaires présentent encore
-    des performances de classification insuffisantes,
-    malgré les stratégies de pondération étudiées.
-
-    \item \textbf{Contraintes computationnelles :}
-    les populations d'apprentissage FULL et DEDUP
-    non plafonnées n'ont pas été comparées pendant
-    cette phase.
-
-    \item \textbf{Robustesse expérimentale :}
-    les expérimentations Random Forest reposent sur
-    une seule graine aléatoire. La variabilité des
-    résultats entre plusieurs initialisations n'a
-    donc pas été quantifiée.
-
-    \item \textbf{Biais du jeu de données :}
-    la suppression de la caractéristique \texttt{Number}
-    ne garantit pas l'élimination de tous les raccourcis
-    prédictifs liés à la construction de CICIoT2023.
-    De plus, l'indépendance entre les captures réseau
-    d'origine n'est pas démontrée.
-
-    \item \textbf{Généralisation :}
-    les résultats sont obtenus dans le cadre du
-    protocole expérimental CICIoT2023. Une validation
-    externe sur du trafic représentatif d'un réseau
-    agricole réel demeure nécessaire.
-
-\end{itemize}
-
-Les résultats présentés correspondent exclusivement
-aux performances de validation. Ils ne doivent donc
-pas être considérés comme des estimations définitives
-des performances du système en production.
 
 % ==========================================================
 
@@ -3275,33 +3001,7 @@ La démarche expérimentale comprend quatre axes principaux :
     computationnelles.
 \end{itemize}
 
-% ==========================================================
-\subsection{Environnement et préparation des données}
 
-Les expérimentations ont été réalisées avec PyTorch 2.5.1 \cite{pytorch},
-Python 3.11.9 et une accélération matérielle CUDA 12.1,
-sur un GPU NVIDIA GeForce RTX 4060 Laptop disposant
-de 8 Gio de mémoire vidéo.
-
-Le jeu de caractéristiques FS38 a été conservé afin de
-limiter la dépendance potentielle à la variable
-\texttt{Number}.
-
-Le pipeline \texttt{LOG\_STD32}, ajusté exclusivement sur
-les données d'entraînement, produit 43 caractéristiques
-numériques après encodage, transformation logarithmique
-des variables sélectionnées et standardisation.
-
-Afin de limiter la consommation de mémoire, les populations
-d'entraînement plafonnées sont chargées en RAM, puis
-parcourues par mini-lots mélangés à chaque époque.
-
-La partition de validation, composée de 6\,642\,520
-observations, est parcourue intégralement par chargement
-progressif.
-
-La partition de test, contenant 6\,701\,751 observations,
-reste réservée à l'évaluation finale.
 
 % ==========================================================
 \subsection{Protocole d'entraînement}
@@ -3767,91 +3467,7 @@ Les pipelines de prétraitement et les budgets de recherche
 n'étant pas strictement identiques, elle ne démontre pas
 une supériorité intrinsèque d'un paradigme.
 
-% ==========================================================
-\subsection{Analyse computationnelle}
 
-Neuf candidats distincts ont été sélectionnés pour
-une évaluation computationnelle contrôlée.
-
-Les benchmarks ont été réalisés sur CPU pour les neuf
-modèles et sur GPU pour les trois candidats neuronaux.
-
-Cinq tailles de mini-lots ont été étudiées :
-1, 32, 256, 1\,024 et 8\,192 observations.
-
-Chaque configuration comprend cinq passages de
-préchauffage et vingt mesures de latence, soit
-1\,200 mesures chronométrées au total. Les latences sont estimées à partir de vingt répétitions sur un seul environnement matériel, sur des entrées prétraitées. Le surcoût du parallélisme Random Forest à quatre threads est inclus ; aucune comparaison à un thread n’a été réalisée.
-
-\begin{table}[H]
-    \centering
-    \caption{Performances computationnelles CPU des
-    principaux candidats}
-    \label{tab:dl_computational_performance}
-    \small
-    \begin{tabularx}{\textwidth}{Xrrr}
-        \toprule
-        \textbf{Modèle}
-        & \textbf{P95 (ms)}
-        & \textbf{Obs./s}
-        & \textbf{Mio} \\
-        \midrule
-        DT Binary
-        & 0,127 & 5\,601\,751 & 0,081 \\
-
-        RF Binary
-        & 24,645 & 39\,173 & 5,082 \\
-
-        ResNet Binary
-        & 0,459 & 590\,963 & 0,239 \\
-
-        RF Family
-        & 24,938 & 39\,859 & 25,214 \\
-
-        MLP Family
-        & 0,500 & 877\,971 & 0,220 \\
-
-        RF Fine Uniform
-        & 24,832 & 36\,786 & 38,443 \\
-
-        ResNet Fine Focal
-        & 0,625 & 294\,790 & 0,254 \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-La latence P95 est mesurée pour une observation
-individuelle, tandis que le débit correspond à des
-mini-lots de 1\,024 observations.
-
-Le ResNet Fine-grained est environ 151 fois plus compact
-que le Random Forest correspondant.
-
-Il atteint également un débit d'environ 724\,363
-observations par seconde sur GPU pour un mini-lot
-de 1\,024 observations.
-
-Ces résultats mettent en évidence l'intérêt des réseaux
-neuronaux lorsque les contraintes de stockage et de
-traitement groupé sont importantes.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.95\textwidth]
-    {figures/128_dl_gpu_speedup.png}
-    \caption{Influence de la taille des mini-lots
-    sur l'accélération GPU}
-    \label{fig:dl_gpu_speedup}
-\end{figure}
-
-Les mesures montrent que le GPU n'est pas systématiquement
-plus rapide que le CPU, notamment pour les prédictions
-individuelles.
-
-Les temps mesurés excluent l'extraction initiale des
-caractéristiques et le prétraitement des données.
-Ils ne correspondent donc pas à la latence complète
-d'un IDS déployé.
 
 % ==========================================================
 \subsection{Analyse probabiliste de la détection binaire}
@@ -3939,73 +3555,8 @@ de production.
     \label{fig:dl_operational_pareto}
 \end{figure}
 
-% ==========================================================
-\subsection{Validation finale et reproductibilité}
 
-La phase Deep Learning a été clôturée par un audit
-d'intégrité des artefacts expérimentaux et des modèles
-sauvegardés.
 
-\begin{table}[H]
-    \centering
-    \caption{Bilan de validation de la phase Deep Learning}
-    \label{tab:dl_final_validation}
-    \begin{tabular}{lr}
-        \toprule
-        \textbf{Indicateur}
-        & \textbf{Résultat} \\
-        \midrule
-        Étapes validées & 10/10 \\
-        Modèles neuronaux distincts & 18 \\
-        Époques cumulées & 379 \\
-        Artefacts vérifiés & 155 \\
-        Tests d'inférence CPU & 24/24 \\
-        Tests d'inférence GPU & 18/18 \\
-        Checkpoints validés & 18/18 \\
-        Candidats ML et DL retenus & 9 \\
-        Observations de test utilisées & 0 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Les 18 modèles neuronaux occupent au total environ
-4,30 Mio sous leur forme sérialisée.
-
-La compatibilité des modèles a été vérifiée sur
-1\,024 observations de validation par modèle.
-
-Les classes prédites sur CPU et GPU concordent
-pour l'ensemble des observations de contrôle
-des 18 réseaux neuronaux.
-
-Un registre centralisé des modèles et un manifest
-final assurent la traçabilité des expérimentations
-et la préparation de la phase suivante.
-
-% ==========================================================
-\subsection{Limites et perspectives}
-
-Malgré les résultats obtenus, plusieurs limites doivent
-être considérées :
-
-\begin{itemize}
-    \item les expérimentations reposent sur une seule
-    graine aléatoire ;
-    \item seules des populations d'entraînement
-    plafonnées ont été étudiées ;
-    \item les architectures et hyperparamètres neuronaux
-    n'ont pas fait l'objet d'une optimisation exhaustive ;
-    \item les sélections successives exploitent la même
-    partition de validation ;
-    \item certaines attaques minoritaires restent
-    difficilement reconnaissables ;
-    \item la généralisation à un réseau agricole réel
-    n'a pas encore été démontrée.
-\end{itemize}
-
-La partition de test demeure intégralement réservée
-à l'évaluation finale afin de limiter les biais liés
-à la sélection des modèles.
 
 % ==========================================================
 \subsection{Synthèse de la phase Deep Learning}
@@ -4316,32 +3867,7 @@ Le code source, les configurations, les modèles sauvegardés et les
 rapports permettent de retracer la démarche et de préparer une démonstration
 à partir des notebooks.
 
-% ==========================================================
-\section{Périmètre final, limites et perspectives}
 
-Les deux volets du projet sont complémentaires : la simulation Packet
-Tracer répond aux besoins de connectivité et de sécurisation de
-l'exploitation, tandis qu'AgriShield AI étudie la détection d'intrusions à
-partir du corpus de référence CICIoT2023. Ils n'ont pas été reliés à un
-flux réel de capture et de prédiction. L'application web, le déploiement en
-production et l'étude de modèles de boosting avancés ont été écartés du
-périmètre de livraison. Les exigences de modélisation, d'évaluation et
-d'analyse critique sont traitées dans les notebooks et ce rapport.
-
-Les principales limites sont la dépendance à un seul corpus et à une
-seule graine aléatoire, l'absence d'une séparation garantie par capture,
-le déséquilibre du trafic, les populations d'entraînement plafonnées,
-les performances faibles sur certaines classes rares et l'absence de
-validation opérationnelle sur un réseau agricole réel. L'élimination des
-chevauchements exacts entre partitions ne garantit pas l'indépendance des
-observations au niveau des captures. Les benchmarks excluent également
-l'extraction des caractéristiques du trafic.
-
-À terme, une validation sur des captures indépendantes et représentatives,
-une amélioration des classes minoritaires et l'étude d'un pipeline de
-surveillance intégrant la capture réseau et la détection constituent des
-perspectives pertinentes. Toute modification des modèles ou des seuils
-nécessiterait un nouveau protocole d'évaluation indépendant.
 
 % ==========================================================
 \chapter*{Conclusion générale}
@@ -4397,31 +3923,6 @@ sur une infrastructure indépendante restent des perspectives futures.
 \bibitem{resnet} K. He, X. Zhang, S. Ren et J. Sun, « Deep Residual Learning for Image Recognition », \emph{IEEE Conference on Computer Vision and Pattern Recognition}, 2016, pp. 770--778. \url{https://doi.org/10.1109/CVPR.2016.90}.
 \bibitem{focal} T.-Y. Lin, P. Goyal, R. Girshick, K. He et P. Dollár, « Focal Loss for Dense Object Detection », \emph{IEEE International Conference on Computer Vision}, 2017, pp. 2980--2988. \url{https://doi.org/10.1109/ICCV.2017.324}.
 \end{thebibliography}
-\appendix
-\chapter{Guide de démonstration}\small
-\section{Vérification de l'infrastructure réseau}
-Les commandes ci-dessous constituent un aide-mémoire de vérification, issu des opérations décrites dans le chapitre réseau. Les configurations complètes sont à consulter dans le fichier Packet Tracer, à joindre séparément à la livraison.
-\begin{table}[H]
-\centering\small
-\caption{Commandes de contrôle et objectifs}
-\begin{tabularx}{\textwidth}{@{}p{0.48\textwidth}X@{}}
-\toprule\textbf{Commande} & \textbf{Objectif}\\\midrule
-\texttt{show vlan brief} & VLAN et affectation des ports\\
-\texttt{show interfaces trunk} & État et VLAN transportés sur le trunk\\
-\texttt{show ip interface brief} & Adresses et état des interfaces\\
-\texttt{show ip dhcp pool} & Configuration des pools DHCP\\
-\texttt{show access-lists} & Règles et compteurs des ACL\\
-\texttt{show interfaces status} & État des ports du switch\\
-\texttt{show port-security address} & Adresses MAC sécurisées\\
-\texttt{ping 192.168.40.10} & Vérification de la connectivité vers le serveur IoT\\
-\bottomrule
-\end{tabularx}
-\end{table}
-Pour la soutenance, la démonstration réseau peut présenter la topologie, les objets enregistrés, la commande manuelle d'un arroseur et les communications permises ou refusées par les ACL.
-\section{Reproduction des résultats IA}
-Les notebooks sont organisés suivant l'ordre expérimental : initialisation, acquisition, analyse exploratoire, préparation, Machine Learning, Deep Learning, optimisation et évaluation finale. L'exécution suppose l'installation des dépendances Python, l'accès au corpus CICIoT2023 \cite{unb} et la disponibilité des données prétraitées et artefacts attendus par le moteur \texttt{src/model\_data.py}.
-
-Pour une démonstration sans réentraînement, utiliser les notebooks déjà exécutés et les modèles sauvegardés. Le manifest \texttt{50\_final\_evaluation\_manifest.json} et les rapports de test décrits au chapitre 2 documentent les résultats définitifs. Les empreintes SHA-256 permettent de vérifier l'intégrité des artefacts ; elles ne dispensent pas de vérifier la compatibilité des dépendances et des chemins sur une nouvelle machine.
 
 
 \end{document}
